@@ -8,7 +8,7 @@ public class Car {
     private int fuelEconomy;
     private int cost;
     private String name; /* optional so may remove later */
-    ArrayList<String> upgrades = new ArrayList<String>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
+    ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
 
     /* getters and setters for the variables */
     public int getSpeed() {
@@ -48,7 +48,24 @@ public class Car {
         this.name = name;
     }
 
+    public ArrayList<String> getUpgrades() {
+        return upgrades;
+    }
 
     public static void main(String[] args){
+        Car car = new Car();
+        car.setFuelEconomy(10);
+        System.out.println(car.getFuelEconomy());
+        car.setCost(103251);
+        System.out.println(car.getCost());
+        car.setHandling(69824);
+        System.out.println(car.getHandling());
+        car.setReliability(1.5f);
+        System.out.println(car.getReliability());
+        car.setName("car");
+        System.out.println(car.getName());
+        car.setSpeed(45437);
+        System.out.println(car.getSpeed());
+        car.getUpgrades().add("upgrade");
     }
 }
