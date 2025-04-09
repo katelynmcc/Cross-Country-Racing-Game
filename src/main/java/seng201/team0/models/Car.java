@@ -51,8 +51,17 @@ public class Car {
     public ArrayList<String> getUpgrades() {
         return upgrades;
     }
+    public void setUpgrades(ArrayList<String> upgrades) {
+        this.upgrades = upgrades;
+    }
+    public void addUpgrade(String upgrade) {
+        this.upgrades.add(upgrade);
+    }
+    public void removeUpgrade(String upgrade) {
+        this.upgrades.remove(upgrade);
+    }
 
-    public static void main(String[] args){
+    public static void main(String[] args){ /*kept complaining about things not being used also useful for testing for now but will remove later*/
         Car car = new Car();
         car.setFuelEconomy(10);
         System.out.println(car.getFuelEconomy());
@@ -67,5 +76,13 @@ public class Car {
         car.setSpeed(45437);
         System.out.println(car.getSpeed());
         car.getUpgrades().add("upgrade");
+        System.out.println(car.getUpgrades());
+        car.getUpgrades().remove("upgrade");
+        System.out.println(car.getUpgrades());
+        car.getUpgrades().add("upgrade");
+        car.addUpgrade("upgrade");
+        car.removeUpgrade("upgrade");
+        car.setUpgrades(null);
+
     }
 }
