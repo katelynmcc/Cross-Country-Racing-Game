@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-public class Part {
+public class Part { /* edit later based on what is decided */
     private String name;
     private int cost;
     private String description;
