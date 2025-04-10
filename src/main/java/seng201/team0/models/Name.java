@@ -2,7 +2,7 @@ package seng201.team0.models;
 
 public class Name {
     private String name;
-    
+
     public String getName() {
         return name;
     }
