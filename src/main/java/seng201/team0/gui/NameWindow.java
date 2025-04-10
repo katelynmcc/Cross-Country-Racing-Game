@@ -8,26 +8,17 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Class starts the javaFX application window
- * @author seng201 teaching team
- */
-public class MainWindow extends Application {
+public class NameWindow extends Application {
 
-    /**
-     * Opens the gui with the fxml content specified in resources/fxml/main.fxml
-     * @param primaryStage The current fxml stage, handled by javaFX Application class
-     * @throws IOException if there is an issue loading fxml file
-     */
     @Override
     public void start(Stage primaryStage) throws IOException {
-        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/chooseAName.fxml"));
         Parent root = baseLoader.load();
 
-        MainController baseController = baseLoader.getController();
+        NameController baseController = baseLoader.getController();
         baseController.init(primaryStage);
 
-        primaryStage.setTitle("SENG201 Example App");
+        primaryStage.setTitle("Choose a Name");
         Scene scene = new Scene(root, 600, 400);
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -43,3 +34,5 @@ public class MainWindow extends Application {
     }
 
 }
+
+
