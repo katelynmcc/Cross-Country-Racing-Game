@@ -26,7 +26,7 @@ public class NameController {
     private TextField NameBox;
 
     private NameService nameService;
-    private Name name;
+    private Name name = new Name();
     private String chosenName;
     private boolean valid = false;
 
@@ -48,7 +48,7 @@ public class NameController {
 
     public void OnNameSubmitClicked() throws IOException {
         if (valid) {
-            /*name.setName(chosenName);*/
+            name.setName(chosenName);
             FXMLLoader season = new FXMLLoader();
             season.setLocation(getClass().getResource("/fxml/SelectASeasonLength.fxml"));
             Stage stage = new Stage();

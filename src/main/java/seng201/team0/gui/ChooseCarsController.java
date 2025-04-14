@@ -1,8 +1,13 @@
 package seng201.team0.gui;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class ChooseCarsController {
     public Button Car1Button;
@@ -37,7 +42,13 @@ public class ChooseCarsController {
     public void OnSelectedCar3Clicked(ActionEvent actionEvent) {
     }
 
-    public void OnCarSubmitButton(ActionEvent actionEvent) {
+    public void OnCarSubmitButton(ActionEvent actionEvent) throws IOException {
+        FXMLLoader difficulty = new FXMLLoader();
+        difficulty.setLocation(getClass().getResource("/fxml/ChooseADifficulty.fxml"));
+        Stage stage = new Stage();
+        stage.setScene(new Scene(difficulty.load()));
+        stage.setTitle("Choose Difficulty");
+        stage.show();
     }
 
     public void OnCar4Clicked(ActionEvent actionEvent) {
@@ -53,5 +64,6 @@ public class ChooseCarsController {
     }
 
     public void OnCar8Clicked(ActionEvent actionEvent) {
+        
     }
 }

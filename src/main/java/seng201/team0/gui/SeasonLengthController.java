@@ -26,7 +26,8 @@ public class SeasonLengthController {
         cars.setLocation(getClass().getResource("/fxml/ChooseCars.fxml"));
         Stage stage = new Stage();
         stage.setScene(new Scene(cars.load()));
-        stage.setTitle("Season Length");
+        stage.setTitle("Choose Cars");
         stage.show();
     }
 }
+/* should really close previous scene */
