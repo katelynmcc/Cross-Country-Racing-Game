@@ -38,17 +38,4 @@ public class Route {
         this.difficulty = difficulty;
     }
 
-    public static void main(String[] args) {
-        Route route = new Route();
-        route.setFuelStops(5);
-        route.setDistance(10);
-        route.setDifficulty(2);
-        route.setDescription("This is a route");
-        route.setName("Some name");
-        System.out.println(route.getDifficulty());
-        System.out.println(route.getDistance());
-        System.out.println(route.getFuelStops());
-        System.out.println(route.getName());
-        System.out.println(route.getDescription());
-    }
 }

@@ -24,13 +24,4 @@ public class Part { /* edit later based on what is decided */
         this.description = description;
     }
 
-    public static void main(String[] args) {
-        Part part = new Part();
-        part.setName("Some Part");
-        part.setCost(100);
-        part.setDescription("Some description");
-        System.out.println(part.getName());
-        System.out.println(part.getDescription());
-        System.out.println(part.getCost());
-    }
 }

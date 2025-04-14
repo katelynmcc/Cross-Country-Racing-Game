@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public class Car {
     private int speed;
     private  int handling;
-    private float reliability; /* might chance to double */
+    private float reliability; /* might change to double */
     private int fuelEconomy;
     private int cost;
     private String name; /* optional so may remove later */
@@ -61,28 +61,4 @@ public class Car {
         this.upgrades.remove(upgrade);
     }
 
-    public static void main(String[] args){ /*kept complaining about things not being used also useful for testing for now but will remove later*/
-        Car car = new Car();
-        car.setFuelEconomy(10);
-        System.out.println(car.getFuelEconomy());
-        car.setCost(103251);
-        System.out.println(car.getCost());
-        car.setHandling(69824);
-        System.out.println(car.getHandling());
-        car.setReliability(1.5f);
-        System.out.println(car.getReliability());
-        car.setName("car");
-        System.out.println(car.getName());
-        car.setSpeed(45437);
-        System.out.println(car.getSpeed());
-        car.getUpgrades().add("upgrade");
-        System.out.println(car.getUpgrades());
-        car.getUpgrades().remove("upgrade");
-        System.out.println(car.getUpgrades());
-        car.getUpgrades().add("upgrade");
-        car.addUpgrade("upgrade");
-        car.removeUpgrade("upgrade");
-        car.setUpgrades(null);
-
-    }
 }

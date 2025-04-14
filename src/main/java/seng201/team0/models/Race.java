@@ -38,19 +38,4 @@ public class Race { /* change based on UML */
         routes.remove(route);
     }
 
-    public static void main(String[] args) {
-        Race race = new Race();
-        race.setHours(1);
-        race.setEntries(1);
-        race.setPrizeMoney(1);
-        race.setRoutes(new ArrayList<>());
-        race.addRoute("Sun");
-        race.addRoute("Moon");
-        System.out.println(race.getHours());
-        System.out.println(race.getEntries());
-        System.out.println(race.getPrizeMoney());
-        race.getRoutes().clear();
-        race.addRoute("Moon");
-        race.removeRoute("Moon");
-    }
 }
