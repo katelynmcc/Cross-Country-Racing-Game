@@ -18,9 +18,10 @@
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Label text="Choose a name" />
+      <Label fx:id="ChooseANameLabel" text="Choose a name" />
       <TextField fx:id="NameBox" GridPane.rowIndex="1" />
-      <Button mnemonicParsing="false" onAction="#OnEnterClicked" text="Enter" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-      <Label fx:id="ErrorLabel" GridPane.rowIndex="2" />
+      <Button fx:id="NameEnterButton" mnemonicParsing="false" onAction="#OnNameEnterClicked" text="Enter" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <Label fx:id="NameErrorLabel" GridPane.rowIndex="2" />
+      <Button fx:id="NameSubmitButton" mnemonicParsing="false" onAction="#OnNameSubmitClicked" text="Submit" GridPane.columnIndex="1" GridPane.rowIndex="2" />
    </children>
 </GridPane>
