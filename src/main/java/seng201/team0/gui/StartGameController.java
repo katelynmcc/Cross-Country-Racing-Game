@@ -6,6 +6,6 @@ import javafx.scene.control.Button;
 public class StartGameController {
     public Button StartButton;
 
-    public void OnStartClicked(ActionEvent actionEvent) {
+    public void OnStartClicked(ActionEvent actionEvent) { /* will begin the game and open a new window */
     }
 }

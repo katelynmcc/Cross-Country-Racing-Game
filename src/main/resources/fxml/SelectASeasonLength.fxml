@@ -19,7 +19,7 @@
   </rowConstraints>
    <children>
       <Label fx:id="SelectASeasonLengthLabel" text="Select a season length" />
-      <Slider fx:id="SeasonSlider" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" onDragDetected="#OnSeasonSlider" showTickLabels="true" showTickMarks="true" snapToTicks="true" GridPane.rowIndex="1" />
+      <Slider fx:id="SeasonSlider" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" onMouseClicked="#OnSeasonSlider" onMouseDragReleased="#OnSeasonSlider" showTickLabels="true" showTickMarks="true" snapToTicks="true" GridPane.rowIndex="1" />
       <Button fx:id="SeasonSubmit" mnemonicParsing="false" onAction="#OnSeasonSubmitClicked" text="Submit" GridPane.columnIndex="1" GridPane.rowIndex="2" />
       <Label fx:id="SeasonErrorLabel" GridPane.rowIndex="2" />
    </children>

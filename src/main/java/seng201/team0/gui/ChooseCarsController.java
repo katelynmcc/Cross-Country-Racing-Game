@@ -24,7 +24,7 @@ public class ChooseCarsController {
     public Button Car8Button;
     public Label CarErrorLabel;
 
-    public void OnCar1Clicked(ActionEvent actionEvent) {
+    public void OnCar1Clicked(ActionEvent actionEvent) { /* will code when we have cars */
     }
 
     public void OnCar2Clicked(ActionEvent actionEvent) {
@@ -42,15 +42,6 @@ public class ChooseCarsController {
     public void OnSelectedCar3Clicked(ActionEvent actionEvent) {
     }
 
-    public void OnCarSubmitButton(ActionEvent actionEvent) throws IOException {
-        FXMLLoader difficulty = new FXMLLoader();
-        difficulty.setLocation(getClass().getResource("/fxml/ChooseADifficulty.fxml"));
-        Stage stage = new Stage();
-        stage.setScene(new Scene(difficulty.load()));
-        stage.setTitle("Choose Difficulty");
-        stage.show();
-    }
-
     public void OnCar4Clicked(ActionEvent actionEvent) {
     }
 
@@ -65,5 +56,14 @@ public class ChooseCarsController {
 
     public void OnCar8Clicked(ActionEvent actionEvent) {
         
+    }
+
+    public void OnCarSubmitButton(ActionEvent actionEvent) throws IOException { /* opens the next window. need to add code for it to add the selected cars to the inventory of cars but will do when we have cars */
+        FXMLLoader difficulty = new FXMLLoader();
+        difficulty.setLocation(getClass().getResource("/fxml/ChooseADifficulty.fxml"));
+        Stage stage = new Stage();
+        stage.setScene(new Scene(difficulty.load()));
+        stage.setTitle("Choose Difficulty");
+        stage.show();
     }
 }
