@@ -14,7 +14,9 @@ import java.io.IOException;
 
 public class NameController {
 
+    @FXML
     public Label ChooseANameLabel;
+    @FXML
     public Button NameSubmitButton;
     @FXML
     private Label NameErrorLabel;

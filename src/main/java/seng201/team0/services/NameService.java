@@ -6,11 +6,13 @@ import java.util.regex.Pattern;
 
 
 public class NameService {
+    String checkName;
+
     public NameService() {
         Name chosenName = new Name();
         checkName = chosenName.getName();
     }
-    String checkName;
+
     public static boolean checkName(String checkName) {
         if (checkName == null) { /* checks that a name has been entered */
             return false;
