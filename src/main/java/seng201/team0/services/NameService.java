@@ -22,10 +22,7 @@ public class NameService {
         Pattern pattern = Pattern.compile("[!@#$%^&*()_+=`~{}\\[\\];:'\".,<>/?]"); /* special characters to check for */
         Matcher matcher = pattern.matcher(checkName);
 
-        if (matcher.find()){/* checks name for special characters */
-            return false;
-        } else {
-            return true;
-        }
+        /* checks name for special characters */
+        return !matcher.find();
     }
 }
