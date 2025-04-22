@@ -44,7 +44,7 @@
             <Insets right="15.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Your Preffered Season Length?" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+      <Label text="Your Preferred Season Length?" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
          <GridPane.margin>
             <Insets left="15.0" right="15.0" />
          </GridPane.margin>
