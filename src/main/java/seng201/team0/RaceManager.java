@@ -1,4 +1,37 @@
 package seng201.team0;
 
+import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.Car;
+import seng201.team0.models.Part;
+import seng201.team0.models.Race;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * RaceManager that stroe important features that will endure throughout the game.
+ *
+ * @author Hannah
+ */
 public class RaceManager {
+    private String name;
+    private String difficulty;
+    private int seasonLength;
+    private List<Car> ownedCars;
+    private final List<Car> defaultCars = new ArrayList<>();
+    private List<Part> ownedParts;
+    private final List<Part> defaultParts = new ArrayList<>();
+    private final ScreenNavigator navigator;
+    private final List<Race> defaultRaces = new ArrayList();
+
+    /**
+     * Creates a new RaceManager, with default cars, parts, and races always present.
+     * @param navigator
+     */
+    public RaceManager(ScreenNavigator navigator) {
+        this.navigator = navigator;
+        //defaultCars.addAll(List.of(new Car()))
+        //need to create a default list of parts, cars, and races.
+        navigator.launchWelcomeScreen(this);
+    }
 }
