@@ -35,7 +35,8 @@ public class Car implements Purchasable {
     }
 
     public void sell() {
-
+        this.owned = false;
+        //should change car status to unowned and remove the car from the RaceManager ownedCars list
     }
 
     public String getDescription() {
