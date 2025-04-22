@@ -1,16 +1,48 @@
 package seng201.team0.models;
 import java.util.ArrayList;
 
-public class Car {
+public class Car implements Purchasable {
+    private boolean owned = false;
     private int speed;
-    private  int handling;
-    private float reliability; /* might change to double */
+    private int handling;
+    private double reliability; /* might change to double */
     private int fuelEconomy;
-    private int cost;
-    private String name; /* optional so may remove later */
-    ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
+    private int buyPrice;
+    private final double sellPrice = buyPrice * .7;
+    private String name;
+    private final String description;/* optional so may remove later */
+    private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
 
+
+    /**
+     * Constructor of Car
+     * @author Hannah
+     */
+    public Car(String name, String desc, int buyPrice, int speed, int handling, double reliability, int fuelEconomy) {
+        this.name = name;
+        this.description = desc;
+        this.buyPrice = buyPrice;
+        this.speed = speed;
+        this.handling = handling;
+        this.reliability = reliability;
+        this.fuelEconomy = fuelEconomy;
+    }
+
+    /* compulsory methods */
+    public void buy() {
+        this.owned = true;
+        //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
+    }
+
+    public void sell() {
+
+    }
+
+    public String getDescription() {
+        return description;
+    }
     /* getters and setters for the variables */
+
     public int getSpeed() {
         return speed;
     }
