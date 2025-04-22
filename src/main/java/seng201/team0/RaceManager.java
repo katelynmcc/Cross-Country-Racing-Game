@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * RaceManager that stroe important features that will endure throughout the game.
+ * RaceManager that stores important features that will endure throughout the game.
  *
  * @author Hannah
  */
 public class RaceManager {
     private String name;
-    private String difficulty;
+    private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
     private int seasonLength;
     private List<Car> ownedCars;
     private final List<Car> defaultCars = new ArrayList<>();
