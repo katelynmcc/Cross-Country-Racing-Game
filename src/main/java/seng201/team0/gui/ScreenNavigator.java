@@ -1,0 +1,75 @@
+package seng201.team0.gui;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+import seng201.team0.RaceManager;
+
+import java.io.IOException;
+
+/**
+ * Class that handles navigation between various {@link ScreenController}s. This navigator
+ * uses a {@link BorderPane} layout for the root pane. A launched screen is placed in the
+ * center area of the border pane, replacing the previous screen if any.
+ *
+ * @author seng201 teaching team
+ */
+
+public class ScreenNavigator {
+
+    private final Stage stage;
+
+    private final BorderPane rootPane;
+
+
+    /**
+     * Creates a ScreenNavigator with the given stage.
+     *
+     * @param stage The JavaFX stage
+     * @author seng201 teaching team
+     */
+    public ScreenNavigator(Stage stage) {
+        this.stage = stage;
+
+        rootPane = new BorderPane();
+        rootPane.setPrefHeight(500);
+        rootPane.setPrefWidth(750);
+        stage.setScene(new Scene(rootPane));
+        stage.show();
+    }
+
+    /**
+     * Launches the Welcome screen.
+     *
+     * @param raceManager The race manager used by the welcome screen controller
+     *
+     * @author seng201 teaching team & Hannah
+     */
+    public void launchWelcomeScreen(RaceManager raceManager) {
+        ScreenController controller = new WelcomeController(raceManager);
+        launchScreen(controller);
+    }
+
+    /**
+     * Replaces the root border pane's center component with the screen defined by the given
+     * {@link ScreenController}.
+     *
+     * @param controller The JavaFX screen controller for the screen to be launched
+     * @author seng201 teaching team
+     */
+    private void launchScreen(ScreenController controller) {
+        try {
+            FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFXMLFile()));
+            // Set a controller factory that returns the given ScreenController.
+            // This allows us to have screen controllers that take argument(s) in their constructor.
+            setupLoader.setControllerFactory(param -> controller);
+            Parent setupParent  = setupLoader.load();
+            rootPane.setCenter(setupParent);
+            stage.setTitle(controller.getTitle());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
