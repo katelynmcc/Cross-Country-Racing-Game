@@ -1,5 +1,7 @@
 package seng201.team0.gui;
 
+import seng201.team0.RaceManager;
+
 /**
  * This class will let us always include the absolutely necessary elements of a controller for any window/screen
  * Abstract parent class for all (currently non-existent RaceManager) UI controller classes
@@ -10,15 +12,13 @@ package seng201.team0.gui;
 
 public abstract class ScreenController {
 
-    //private final RaceManager raceManager;
-    /* currently no race manager exists*/
+    private final RaceManager raceManager;
 
     /**
      * Creates an instance of a ScreenController with the given {@link RaceManager}
      * @param raceManager The race manager used by this ScreenController
      */
-    //protected ScreenController(final RaceManager raceManager) {this.raceManager = raceManager}
-    /* currently no race manager exists*/
+    protected ScreenController(final RaceManager raceManager) { this.raceManager = raceManager; }
 
     /**
      * Gets the FXML file that will be loaded for this controller.
@@ -38,7 +38,6 @@ public abstract class ScreenController {
      * Gets the race manager associated with this screen controller.
      * @return The race manager for this controller
      */
-    //protected RocketManager getRaceManager() {return raceManager}
-    /* currently no race manager exists*/
+    protected RaceManager getRaceManager() {return raceManager;}
 
 }
