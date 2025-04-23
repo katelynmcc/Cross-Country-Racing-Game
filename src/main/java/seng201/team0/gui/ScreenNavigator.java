@@ -52,6 +52,11 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchSetupScreen(RaceManager raceManager) {
+        ScreenController controller = new SetupController(raceManager);
+        launchScreen(controller);
+    }
+
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.
