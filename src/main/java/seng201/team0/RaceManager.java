@@ -34,4 +34,6 @@ public class RaceManager {
         //need to create a default list of parts, cars, and races.
         navigator.launchWelcomeScreen(this);
     }
+
+    public void onGameStart() { navigator.launchSetupScreen(this); }
 }
