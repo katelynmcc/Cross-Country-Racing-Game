@@ -56,7 +56,7 @@ public class Car implements Purchasable {
     public void setHandling(int handling) {
         this.handling = handling;
     }
-    public float getReliability() {
+    public double getReliability() {
         return reliability;
     }
     public void setReliability(float reliability) {
@@ -69,10 +69,10 @@ public class Car implements Purchasable {
         this.fuelEconomy = fuelEconomy;
     }
     public int getCost() {
-        return cost;
+        return buyPrice;
     }
     public void setCost(int cost) {
-        this.cost = cost;
+        this.buyPrice = cost;
     }
     public String getName() {
         return name;
