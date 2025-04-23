@@ -18,15 +18,21 @@ public class WelcomeController extends ScreenController {
 
     public WelcomeController(RaceManager raceManager) { super(raceManager); }
 
+    public void initialize() {
+        startButton.setOnAction(event -> {onStartClicked();});
+    }
+
     @FXML
-    public void onStartClicked() throws IOException {
+    public void onStartClicked() {
         getRaceManager().onGameStart();
     }
 
+    @Override
     public String getFXMLFile() {
         return "/fxml/WelcomeScreen.fxml";
     }
 
+    @Override
     public String getTitle() {
         return "Start Page";
     }
