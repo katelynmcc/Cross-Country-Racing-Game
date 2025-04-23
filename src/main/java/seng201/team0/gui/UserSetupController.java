@@ -1,10 +1,13 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
 import seng201.team0.RaceManager;
+import seng201.team0.services.NameService;
+
 import java.util.List;
 
 
@@ -23,6 +26,12 @@ public class UserSetupController extends ScreenController {
     private Button hardButton;
     @FXML
     private Button continueButton;
+    @FXML
+    private Label nameErrorLabel;
+    @FXML
+    private Label seasonErrorLabel;
+    @FXML
+    private Label difficultyErrorLabel;
     private int selectedDifficultyIndex = -1;
     private int selectedSeasonLength = -1; //not sure if this is needed?
 
@@ -34,7 +43,7 @@ public class UserSetupController extends ScreenController {
         difficultyButtons.forEach(button -> {
             if (button == difficultyButtons.get(buttonIndex)) {
                 //button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
-                button.setStyle("-fx-border-color: black; -fx-border-radius: 5;");
+                button.setStyle("-fx-border-color: black; -fx-border-radius: 3;");
             } else {
                 button.setStyle("");
             }
@@ -42,7 +51,6 @@ public class UserSetupController extends ScreenController {
     }
 
     public void initialize() {
-        //here we should put the checkers to make sure everything is as desired; e.g. nameChecker, season selection and difficulty selection
         List<Button> difficultyButtons = List.of(easyButton, normalButton, hardButton);
         for (int i = 0; i < difficultyButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
@@ -52,11 +60,34 @@ public class UserSetupController extends ScreenController {
     }
 
     public void onContinueClicked() {
-        //needs to check that name is valid, season is chosen, and difficulty is selected -> if no have a pop-up?
+        //here we should put the checkers to make sure everything is as desired; e.g. nameChecker, season selection and difficulty selection
         selectedSeasonLength = (int) seasonSlider.getValue();
-        //-> if yes calls method in raceManager for moving to the next window, and pass along the name, season length and difficulty.
-        getRaceManager().onUserSetupComplete(nameField.getText(), selectedSeasonLength, selectedDifficultyIndex);
-    }
+        if (NameService.checkName(nameField.getText()) & (selectedSeasonLength > 5) & (selectedDifficultyIndex != -1)) {
+            //-> if yes calls method in raceManager for moving to the next window, and pass along the name, season length and difficulty.
+            getRaceManager().onUserSetupComplete(nameField.getText(), selectedSeasonLength, selectedDifficultyIndex);
+        } else { //needs to check that name is valid, season is chosen, and difficulty is selected -> if no have a pop-up?
+            if (NameService.checkName(nameField.getText())) {
+                // text field not visible
+                nameErrorLabel.setStyle("");
+                nameErrorLabel.setText("");
+            } else { //make text field box red border and note underneath
+                nameErrorLabel.setText("Name must be between 3-15 characters and not contain any special characters");
+                nameErrorLabel.setStyle("-fx-border-color: red;");
+            }
+            if (seasonSlider.getValue() == -1) {
+                seasonSlider.setStyle("-fx-border-color: red;");
+                seasonErrorLabel.setText("You must choose a season length to play!");
+            } else {
+                nameErrorLabel.setStyle("");
+                nameErrorLabel.setText("");
+            }
+            if (selectedDifficultyIndex == -1) {
+                difficultyErrorLabel.setText("You must choose a difficulty to play!");
+            } else {
+                difficultyErrorLabel.setText("");
+            }
+        }
+}
 
     @Override
     protected String getFXMLFile() {
