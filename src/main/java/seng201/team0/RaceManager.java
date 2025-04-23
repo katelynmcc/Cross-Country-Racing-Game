@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class RaceManager {
     private String name;
+    private String difficulty;
     private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
     private int seasonLength;
     private List<Car> ownedCars;
@@ -36,4 +37,11 @@ public class RaceManager {
     }
 
     public void onGameStart() { navigator.launchSetupScreen(this); }
+
+    public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
+        this.name = name;
+        this.seasonLength = seasonLength;
+        this.difficulty = DIFFICULTY[difficulty];
+        //navigator.launchCarChoiceScreen(this); (Doesn't exist yet)
+    }
 }
