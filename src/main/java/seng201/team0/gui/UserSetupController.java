@@ -48,7 +48,7 @@ public class UserSetupController extends ScreenController {
             int buttonIndex = i; // variables used within lambdas must be final
             difficultyButtons.get(i).setOnAction(event -> onDifficultyButtonClicked(difficultyButtons, buttonIndex));
         }
-        continueButton.setOnAction(event -> {onContinueClicked();});
+        continueButton.setOnAction(event -> onContinueClicked());
     }
 
     public void onContinueClicked() {
