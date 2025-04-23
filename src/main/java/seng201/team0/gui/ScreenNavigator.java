@@ -53,7 +53,7 @@ public class ScreenNavigator {
     }
 
     public void launchSetupScreen(RaceManager raceManager) {
-        ScreenController controller = new SetupController(raceManager);
+        ScreenController controller = new UserSetupController(raceManager);
         launchScreen(controller);
     }
 
