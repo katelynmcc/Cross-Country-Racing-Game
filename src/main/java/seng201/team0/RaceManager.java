@@ -36,6 +36,10 @@ public class RaceManager {
         navigator.launchWelcomeScreen(this);
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void onGameStart() { navigator.launchSetupScreen(this); }
 
     public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
