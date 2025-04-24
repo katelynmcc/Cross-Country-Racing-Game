@@ -1,5 +1,5 @@
 package seng201.team0.gui;
-
+/*
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -19,12 +19,12 @@ public class SeasonLengthController {
     private SeasonLength seasonLength = new SeasonLength();
     private int sliderValue;
 
-    public void OnSeasonSlider() { /* tells user current chosen season length */
+    public void OnSeasonSlider() { /* tells user current chosen season length
         sliderValue = (int) SeasonSlider.getValue();
         SeasonErrorLabel.setText(sliderValue + " seasons");
     }
 
-    public void OnSeasonSubmitClicked() throws IOException { /* sets season length to the chosen value and opens the next screen. */
+    public void OnSeasonSubmitClicked() throws IOException { /* sets season length to the chosen value and opens the next screen.
         seasonLength.setSeasonLength(sliderValue);
         FXMLLoader cars= new FXMLLoader();
         cars.setLocation(getClass().getResource("/fxml/ChooseCars.fxml"));

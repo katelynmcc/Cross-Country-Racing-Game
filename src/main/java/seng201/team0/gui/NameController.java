@@ -1,4 +1,4 @@
-package seng201.team0.gui;
+/*package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -37,7 +37,7 @@ public class NameController {
     }
 
     @FXML
-    public void OnNameEnterClicked() { /* checks that name is valid. may want to change to only say what the specific problem is e.g. if it is too long or short say that or if it has special characters just mention that  */
+    public void OnNameEnterClicked() { /* checks that name is valid. may want to change to only say what the specific problem is e.g. if it is too long or short say that or if it has special characters just mention that
         chosenName = NameBox.getText();
         valid = nameService.checkName(chosenName);
         if (valid) {
@@ -48,7 +48,7 @@ public class NameController {
 
     }
 
-    public void OnNameSubmitClicked() throws IOException { /* if name is valid opens next window else prompts user for a valid name */
+    public void OnNameSubmitClicked() throws IOException { /* if name is valid opens next window else prompts user for a valid name
         if (valid) {
             name.setName(chosenName);
             FXMLLoader season = new FXMLLoader();

@@ -1,4 +1,4 @@
-package seng201.team0.gui;
+/*package seng201.team0.gui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -18,7 +18,7 @@ public class ChooseADifficultyController {
     public Label DifficultyErrorLabel;
     private Difficulty difficulty = new Difficulty();
 
-    public void OnEasyButtonClicked(ActionEvent actionEvent) { /*sets the difficulty to whatever button is pushed and tells the player the current setting */
+    public void OnEasyButtonClicked(ActionEvent actionEvent) { /*sets the difficulty to whatever button is pushed and tells the player the current setting *
         difficulty.setDifficulty("Easy");
         DifficultyErrorLabel.setText("Difficulty is " + difficulty.getDifficulty());
     }
@@ -33,7 +33,7 @@ public class ChooseADifficultyController {
         DifficultyErrorLabel.setText("Difficulty is " + difficulty.getDifficulty());
     }
 
-    public void OnDifficultySubmitButtonClicked(ActionEvent actionEvent) throws IOException { /* makes sure a difficulty is set before opening the next window. tells player to select a difficulty if they have not */
+    public void OnDifficultySubmitButtonClicked(ActionEvent actionEvent) throws IOException { /* makes sure a difficulty is set before opening the next window. tells player to select a difficulty if they have not *
         if (difficulty.getDifficulty().equals("null")) {
             DifficultyErrorLabel.setText("Choose a difficulty");
         } else {

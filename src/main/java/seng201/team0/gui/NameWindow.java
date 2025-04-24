@@ -1,4 +1,4 @@
-package seng201.team0.gui;
+/*package seng201.team0.gui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -29,10 +29,14 @@ public class NameWindow extends Application {
      * errors out and does not run
      * @param args command line arguments
      */
+/*
     public static void launchWrapper(String [] args) {
         launch(args);
     }
 
 }
+
+ */
+
 
 
