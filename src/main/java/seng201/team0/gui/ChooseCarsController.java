@@ -67,3 +67,4 @@ public class ChooseCarsController {
         stage.show();
     }
 }
+ */

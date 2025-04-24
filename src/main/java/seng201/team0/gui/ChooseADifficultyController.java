@@ -18,7 +18,7 @@ public class ChooseADifficultyController {
     public Label DifficultyErrorLabel;
     private Difficulty difficulty = new Difficulty();
 
-    public void OnEasyButtonClicked(ActionEvent actionEvent) { /*sets the difficulty to whatever button is pushed and tells the player the current setting *
+    public void OnEasyButtonClicked(ActionEvent actionEvent) { /*sets the difficulty to whatever button is pushed and tells the player the current setting
         difficulty.setDifficulty("Easy");
         DifficultyErrorLabel.setText("Difficulty is " + difficulty.getDifficulty());
     }
@@ -29,6 +29,8 @@ public class ChooseADifficultyController {
     }
 
     public void OnHardButtonClicked(ActionEvent actionEvent) {
+
+
         difficulty.setDifficulty("Hard");
         DifficultyErrorLabel.setText("Difficulty is " + difficulty.getDifficulty());
     }
@@ -40,9 +42,14 @@ public class ChooseADifficultyController {
             FXMLLoader start = new FXMLLoader();
             start.setLocation(getClass().getResource("/fxml/StartGame.fxml"));
             Stage stage = new Stage();
+
+
             stage.setScene(new Scene(start.load()));
             stage.setTitle("Start Game");
             stage.show();
         }
     }
 }
+
+
+ */
