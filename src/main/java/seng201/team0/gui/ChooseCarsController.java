@@ -1,4 +1,4 @@
-package seng201.team0.gui;
+/*package seng201.team0.gui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +24,7 @@ public class ChooseCarsController {
     public Button Car8Button;
     public Label CarErrorLabel;
 
-    public void OnCar1Clicked(ActionEvent actionEvent) { /* will code when we have cars */
+    public void OnCar1Clicked(ActionEvent actionEvent) { /* will code when we have cars
     }
 
     public void OnCar2Clicked(ActionEvent actionEvent) {
@@ -58,7 +58,7 @@ public class ChooseCarsController {
         
     }
 
-    public void OnCarSubmitButton(ActionEvent actionEvent) throws IOException { /* opens the next window. need to add code for it to add the selected cars to the inventory of cars but will do when we have cars */
+    public void OnCarSubmitButton(ActionEvent actionEvent) throws IOException { /* opens the next window. need to add code for it to add the selected cars to the inventory of cars but will do when we have cars
         FXMLLoader difficulty = new FXMLLoader();
         difficulty.setLocation(getClass().getResource("/fxml/ChooseADifficulty.fxml"));
         Stage stage = new Stage();
