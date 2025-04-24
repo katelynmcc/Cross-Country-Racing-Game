@@ -2,13 +2,37 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
 import seng201.team0.RaceManager;
+import seng201.team0.models.Car;
 import seng201.team0.services.NameService;
 
 public class CarSetupController extends ScreenController {
 
     @FXML
     private Label greetingLabel;
+    @FXML
+    private Label moneyLabel;
+    @FXML
+    private Button buyButton;
+    @FXML
+    private Button continueButton;
+    @FXML
+    private ListView<Car> carList;
+    @FXML
+    private Label carNameLabel;
+    @FXML
+    private Label carPriceLabel;
+    @FXML
+    private Label speedLabel;
+    @FXML
+    private Label handlingLabel;
+    @FXML
+    private Label fuelLabel;
+    @FXML
+    private Label reliabilityLabel;
+
     private final String name = getRaceManager().getName();
 
 
@@ -16,6 +40,10 @@ public class CarSetupController extends ScreenController {
 
     private void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
+    }
+
+    private void onContinueClicked() {
+        //getRaceManager().onCarSetupComplete(//something goes here);
     }
 
     @Override
