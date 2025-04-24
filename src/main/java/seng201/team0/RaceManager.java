@@ -42,6 +42,8 @@ public class RaceManager {
         this.name = name;
         this.seasonLength = seasonLength;
         this.difficulty = DIFFICULTY[difficulty];
-        //navigator.launchCarChoiceScreen(this); (Doesn't exist yet)
+        navigator.launchCarSetupScreen(this);
     }
+
+
 }
