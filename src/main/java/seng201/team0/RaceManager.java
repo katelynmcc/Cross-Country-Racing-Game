@@ -36,11 +36,9 @@ public class RaceManager {
         navigator.launchWelcomeScreen(this);
     }
 
-    public String getName() {
-        return name;
+    public void onGameStart() {
+        navigator.launchSetupScreen(this);
     }
-
-    public void onGameStart() { navigator.launchSetupScreen(this); }
 
     public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
         this.name = name;
@@ -48,6 +46,29 @@ public class RaceManager {
         this.difficulty = DIFFICULTY[difficulty];
         navigator.launchCarSetupScreen(this);
     }
+
+    public void onCarSetupComplete(List<Car> cars) {
+        ownedCars = cars;
+        //navigator.launchMainScreen(this)
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Car> getOwnedCars() {
+        return ownedCars;
+    }
+    public List<Part> getOwnedParts() {
+        return ownedParts;
+    }
+    public List<Car> getDefaultCars() {
+        return defaultCars;
+    }
+    public List<Part> getDefaultParts() {
+        return defaultParts;
+    }
+
 
 
 }
