@@ -19,7 +19,7 @@ public class NameService {
         } else if (checkName.length() > 15 || checkName.length() < 3) { /* checks that name is valid length */
             return false;
         }
-        Pattern pattern = Pattern.compile("[!@#$%^&*()_+=`~{}\\[\\];:'\".,<>/?]"); /* special characters to check for */
+        Pattern pattern = Pattern.compile("[!@#$%^&*()_+=`~{}\\[\\];:'\".,<>/?1234567890]"); /* special characters to check for */
         Matcher matcher = pattern.matcher(checkName);
 
         /* checks name for special characters */
