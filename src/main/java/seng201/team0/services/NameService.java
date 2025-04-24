@@ -25,4 +25,8 @@ public class NameService {
         /* checks name for special characters */
         return !matcher.find();
     }
+
+    public static String capitalizeName(String name) {
+        return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
+    }
 }
