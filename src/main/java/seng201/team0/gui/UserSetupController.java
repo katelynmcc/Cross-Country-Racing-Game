@@ -87,7 +87,7 @@ public class UserSetupController extends ScreenController {
     public void onContinueClicked() {
         //here we should put the checkers to make sure everything is as desired; e.g. nameChecker, season selection and difficulty selection
  //       selectedSeasonLength = (int) seasonSlider.getValue();
-        String name = nameField.getText();;
+        String name = nameField.getText();
         if ((NameService.checkName(name)) & (selectedSeasonLength >= 5) & (selectedDifficultyIndex != -1)) {
             //-> if yes calls method in raceManager for moving to the next window, and pass along the name, season length and difficulty.
             getRaceManager().onUserSetupComplete(nameField.getText(), selectedSeasonLength, selectedDifficultyIndex);
