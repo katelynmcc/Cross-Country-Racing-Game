@@ -36,10 +36,12 @@ public class CarSetupController extends ScreenController {
     private final String name = getRaceManager().getName();
 
 
-    CarSetupController(RaceManager raceManager) { super(raceManager); }
+    public CarSetupController(RaceManager raceManager) { super(raceManager); }
 
     private void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
+
+        continueButton.setOnAction(event -> onContinueClicked());
     }
 
     private void onContinueClicked() {
