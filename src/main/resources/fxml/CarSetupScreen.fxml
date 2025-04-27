@@ -23,12 +23,12 @@
     <RowConstraints maxHeight="158.0" minHeight="10.0" prefHeight="50.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <ListView prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: lightgrey;" GridPane.rowIndex="2" GridPane.rowSpan="3">
+      <ListView fx:id="carList" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: lightgrey;" GridPane.rowIndex="2" GridPane.rowSpan="3">
          <GridPane.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
       </ListView>
-      <Label text="Choose your Car!" GridPane.columnSpan="3" GridPane.halignment="CENTER">
+      <Label fx:id="greetingLabel" text="Choose your Car!" GridPane.columnSpan="3" GridPane.halignment="CENTER">
          <font>
             <Font name="DejaVu Serif Bold" size="20.0" />
          </font>
@@ -36,7 +36,7 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
       </Label>
-      <Label style="-fx-background-color: pink; -fx-border-color: pink;" text="{User}'s Money $###" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+      <Label fx:id="moneyLabel" style="-fx-background-color: pink; -fx-border-color: pink;" text="{User}'s Money $###" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets bottom="5.0" left="5.0" right="15.0" top="5.0" />
          </GridPane.margin>
@@ -64,28 +64,28 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
          <children>
-            <Label text="{carName} Stats" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
-            <Label layoutX="10.0" layoutY="42.0" text="Top Speed : ###kph" GridPane.rowIndex="1">
+            <Label fx:id="carNameLabel" text="Choose a car to view it's Stats!" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
+            <Label fx:id="speedLabel" layoutX="10.0" layoutY="42.0" text="Top Speed : ###kph" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets bottom="5.0" left="15.0" right="5.0" top="5.0" />
                </GridPane.margin>
             </Label>
-            <Label layoutX="10.0" layoutY="124.0" text="Handling : ####" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label fx:id="handlingLabel" layoutX="10.0" layoutY="124.0" text="Handling : ####" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets bottom="5.0" left="15.0" right="5.0" top="5.0" />
                </GridPane.margin>
             </Label>
-            <Label layoutX="10.0" layoutY="42.0" text="Fuel : ##km/L" GridPane.rowIndex="2">
+            <Label fx:id="fuelLabel" layoutX="10.0" layoutY="42.0" text="Fuel : ##km/L" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets bottom="5.0" left="15.0" right="5.0" top="5.0" />
                </GridPane.margin>
             </Label>
-            <Label layoutX="10.0" layoutY="42.0" text="Reliability : ####" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label fx:id="reliabilityLabel" layoutX="10.0" layoutY="42.0" text="Reliability : ####" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets bottom="5.0" left="15.0" right="5.0" top="5.0" />
                </GridPane.margin>
             </Label>
-            <Button mnemonicParsing="false" style="-fx-background-color: grey;" text="BUY" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+            <Button fx:id="buyButton" mnemonicParsing="false" style="-fx-background-color: grey;" text="BUY" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                <GridPane.margin>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </GridPane.margin>
@@ -93,8 +93,13 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Button>
+            <Label fx:id="carPriceLabel" layoutX="178.0" layoutY="35.0" text="\$---" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="10.0" right="40.0" top="10.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
-      <Button mnemonicParsing="false" style="-fx-background-color: pink;" text="Continue?" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+      <Button fx:id="continueButton" mnemonicParsing="false" style="-fx-background-color: pink;" text="Continue?" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
    </children>
 </GridPane>
