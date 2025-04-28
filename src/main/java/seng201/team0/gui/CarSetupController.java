@@ -32,12 +32,15 @@ public class CarSetupController extends ScreenController {
     private Label fuelLabel;
     @FXML
     private Label reliabilityLabel;
-
     private final String name = getRaceManager().getName();
-
 
     public CarSetupController(RaceManager raceManager) { super(raceManager); }
 
+    public void onBuyClicked() {
+        //links to a shop service for buying and ownership
+        //updates the money view
+        //updates the car to "owned" in listView
+    }
     private void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
 
