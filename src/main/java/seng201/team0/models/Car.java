@@ -58,10 +58,10 @@ public class Car implements Purchasable {
     public void setSpeed(int speed) {
         this.speed = speed;
     }
-    public int getHandling() {
+    public String getHandling() {
         return handling;
     }
-    public void setHandling(int handling) {
+    public void setHandling(String handling) {
         this.handling = handling;
     }
     public double getReliability() {
