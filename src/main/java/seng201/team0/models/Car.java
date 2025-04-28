@@ -1,14 +1,20 @@
 package seng201.team0.models;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Car implements Purchasable {
     private boolean owned = false;
     private int speed;
-    private int handling;
+    private String handling;
     private double reliability; /* might change to double */
     private int fuelEconomy;
     private int buyPrice;
     private final double sellPrice = buyPrice * .7;
+    private static final int[] BUY_PRICE = {1000, 3500, 5000, 6250, 7500, 10000};
+    private static final int[] FUEL_ECONOMY = {400, 500, 550, 600, 650, 700}; //this is travel-able distance on a full tank in km
+    private static final int[] SPEED = {120, 140, 150, 175, 175, 180, 200, 210, 235, 250}; //this is km/Hour
+    private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
+    private static final double[] RELIABILITY = {0.5, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8, 0.8, .9, 1};
     private String name;
     private final String description;/* optional so may remove later */
     private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
@@ -18,14 +24,16 @@ public class Car implements Purchasable {
      * Constructor of Car
      * @author Hannah
      */
-    public Car(String name, String desc, int buyPrice, int speed, int handling, double reliability, int fuelEconomy) {
+    public Car(String name) {
+        Random random = new Random();
         this.name = name;
-        this.description = desc;
-        this.buyPrice = buyPrice;
-        this.speed = speed;
-        this.handling = handling;
-        this.reliability = reliability;
-        this.fuelEconomy = fuelEconomy;
+        this.buyPrice = BUY_PRICE[random.nextInt(BUY_PRICE.length)];
+        this.speed = SPEED[random.nextInt(SPEED.length)];
+        this.handling = HANDLING[random.nextInt(HANDLING.length)];
+        this.reliability = RELIABILITY[random.nextInt(RELIABILITY.length)];
+        this.fuelEconomy = FUEL_ECONOMY[random.nextInt(FUEL_ECONOMY.length)];
+        this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %s. Oosh! What a car..."
+                , name, speed, handling, fuelEconomy);
     }
 
     /* compulsory methods */
