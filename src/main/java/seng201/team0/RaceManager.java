@@ -31,7 +31,13 @@ public class RaceManager {
      */
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
-        //defaultCars.addAll(List.of(new Car()))
+        defaultCars.addAll(List.of(new Car("Toyota MR2"), new Car("Mazda Miata"), new Car("Jeep Cherokee"),
+                new Car("Chevrolet Camaro"), new Car("Ferrari F40"), new Car("Ford Mustang")));
+        defaultParts.addAll(List.of(new Part("Suspension", "reliability", .2),
+                new Part("Fuel Tank", "fuel economy", 100),
+                new Part("Turbo Boost", "top speed", 60),
+                new Part("Tires", "handling", 1)));
+
         //need to create a default list of parts, cars, and races.
         navigator.launchWelcomeScreen(this);
     }
