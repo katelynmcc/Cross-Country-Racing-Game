@@ -16,7 +16,7 @@ public class Part { /* edit later based on what is decided */
         this.carFeature = carFeature;
         this.name = name;
         this.cost = COST[random.nextInt(COST.length)];
-        this.description = String.format("%s is a part that will improve your cars %s by %d", name, carFeature, improvingValue);
+        this.description = String.format("%s is a part that will improve your cars %s by %s", name, carFeature, improvingValue);
 
     }
     public int getCost() {

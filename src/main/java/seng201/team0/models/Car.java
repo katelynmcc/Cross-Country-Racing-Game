@@ -67,7 +67,7 @@ public class Car implements Purchasable {
     public double getReliability() {
         return reliability;
     }
-    public void setReliability(float reliability) {
+    public void setReliability(double reliability) {
         this.reliability = reliability;
     }
     public int getFuelEconomy() {
