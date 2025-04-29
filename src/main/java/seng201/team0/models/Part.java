@@ -8,7 +8,7 @@ public class Part { /* edit later based on what is decided */
     private final double sellPrice = cost * .7;
     private static final int[] COST = {50, 100, 175, 250, 300, 400};
     private String description;
-    private int improvingValue;
+    private double improvingValue;
     private String carFeature;
 
     public Part(String name, String carFeature, double improvingValue) {
@@ -17,6 +17,7 @@ public class Part { /* edit later based on what is decided */
         this.name = name;
         this.cost = COST[random.nextInt(COST.length)];
         this.description = String.format("%s is a part that will improve your cars %s by %s", name, carFeature, improvingValue);
+        System.out.println(description);
 
     }
     public int getCost() {

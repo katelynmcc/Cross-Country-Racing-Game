@@ -1,6 +1,7 @@
 package seng201.team0.models;
 import java.util.ArrayList;
 import java.util.Random;
+import seng201.team0.RaceManager;
 
 public class Car implements Purchasable {
     private boolean owned = false;
@@ -10,7 +11,7 @@ public class Car implements Purchasable {
     private int fuelEconomy;
     private int buyPrice;
     private final double sellPrice = buyPrice * .7;
-    private static final int[] BUY_PRICE = {1000, 3500, 5000, 6250, 7500, 10000};
+    private static final int[] BUY_PRICE = {10000, 7500, 5000, 6250, 3500, 1000};
     private static final int[] FUEL_ECONOMY = {400, 500, 550, 600, 650, 700}; //this is travel-able distance on a full tank in km
     private static final int[] SPEED = {120, 140, 150, 175, 175, 180, 200, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
@@ -34,6 +35,7 @@ public class Car implements Purchasable {
         this.fuelEconomy = FUEL_ECONOMY[random.nextInt(FUEL_ECONOMY.length)];
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %s. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
+        System.out.println(description);
     }
 
     /* compulsory methods */
