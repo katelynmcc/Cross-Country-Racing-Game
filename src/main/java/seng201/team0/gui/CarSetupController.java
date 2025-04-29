@@ -8,6 +8,8 @@ import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.services.NameService;
 
+import java.util.List;
+
 public class CarSetupController extends ScreenController {
 
     @FXML
@@ -33,6 +35,7 @@ public class CarSetupController extends ScreenController {
     @FXML
     private Label reliabilityLabel;
     private final String name = getRaceManager().getName();
+    private List<Car> boughtCars;
 
     public CarSetupController(RaceManager raceManager) { super(raceManager); }
 
@@ -41,14 +44,14 @@ public class CarSetupController extends ScreenController {
         //updates the money view
         //updates the car to "owned" in listView
     }
-    private void initialize() {
+    public void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
 
         continueButton.setOnAction(event -> onContinueClicked());
     }
 
     private void onContinueClicked() {
-        //getRaceManager().onCarSetupComplete(//something goes here);
+        getRaceManager().onCarSetupComplete(boughtCars);
     }
 
     @Override
