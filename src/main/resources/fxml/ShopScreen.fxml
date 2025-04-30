@@ -96,7 +96,7 @@
             </Label>
          </children>
       </GridPane>
-      <Button fx:id="continueButton" mnemonicParsing="false" style="-fx-background-color: pink;" text="BACK">
+      <Button fx:id="backButton" mnemonicParsing="false" style="-fx-background-color: pink;" text="BACK">
          <GridPane.margin>
             <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
          </GridPane.margin></Button>
