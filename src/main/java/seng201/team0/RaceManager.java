@@ -65,6 +65,11 @@ public class RaceManager {
         navigator.launchRaceSetupScreen(this);
     }
 
+    public void onReturnToMainRequested() {
+        navigator.launchMainScreen(this);
+        //
+    }
+
     public String getName() {return name;}
 
     public List<Car> getOwnedCars() {
