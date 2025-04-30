@@ -50,7 +50,19 @@ public class RaceManager {
 
     public void onCarSetupComplete(List<Car> cars) {
         ownedCars = cars;
-        //navigator.launchMainScreen(this)
+        navigator.launchMainScreen(this);
+    }
+
+    public void openGarage() {
+        navigator.launchGarageScreen(this);
+    }
+
+    public void openShop() {
+        navigator.launchShopScreen(this);
+    }
+
+    public void setupRace() {
+        navigator.launchRaceSetupScreen(this);
     }
 
     public String getName() {return name;}
