@@ -48,9 +48,24 @@ public class CarSetupController extends ScreenController {
         //updates the car to "owned" in listView
         //limited to 3 cars at this stage
     }
+
+    public void onCarClicked(List<Car> cars, int carIndex) {
+        updateCarStats(cars.get(carIndex));
+        buyButton.setDisable(false);
+        }
+
+    public void updateCarStats(Car car) {
+        carNameLabel.setText(car.getName());
+        speedLabel.setText(String.format("Top Speed: %skm/hr", car.getSpeed()));
+        handlingLabel.setText(String.format("Handling: %s", car.getHandling()));
+        fuelLabel.setText(String.format("Fuel Economy: %skm/tank", car.getFuelEconomy()));
+        reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
+        carPriceLabel.setText(String.format("$%,d", car.getCost()));
+    }
+
     public void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
-
+        buyButton.setDisable(true);
         continueButton.setOnAction(event -> onContinueClicked());
         //should only work if at least one car is owned!
 
@@ -66,13 +81,13 @@ public class CarSetupController extends ScreenController {
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            System.out.println("Action: " + r);
-            System.out.println("Current Selection: " + carList.getSelectionModel().getSelectedItems());
+            onCarClicked(getRaceManager().getDefaultCars(), carList.getSelectionModel().getSelectedIndices().getFirst());
 
             /**
              * next is assigning buttons to their functions
              * @author Hannah
              */
+            buyButton.setOnAction(event -> onBuyClicked());
         });
 
     }
