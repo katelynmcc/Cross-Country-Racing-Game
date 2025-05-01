@@ -1,9 +1,12 @@
 package seng201.team0.gui;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.SelectionMode;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.services.NameService;
@@ -43,11 +46,35 @@ public class CarSetupController extends ScreenController {
         //links to a shop service for buying and ownership
         //updates the money view
         //updates the car to "owned" in listView
+        //limited to 3 cars at this stage
     }
     public void initialize() {
         greetingLabel.setText( NameService.capitalizeName(name) + ", choose you car!");
 
         continueButton.setOnAction(event -> onContinueClicked());
+        //should only work if at least one car is owned!
+
+        /**
+         * This ListView Initialisation authored by seng201 teaching team & Hannah
+         */
+        // Initializing the ListView
+        carList.setCellFactory(new CarCellFactory());
+        carList.setItems(FXCollections.observableArrayList(getRaceManager().getDefaultCars()));
+
+        // Handling user input with ListViews
+        // By default a user can only select one item, though we can allow multiple with
+        carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        // Add a listener that runs when the selection changes (and just prints it for now)
+        carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
+            System.out.println("Action: " + r);
+            System.out.println("Current Selection: " + carList.getSelectionModel().getSelectedItems());
+
+            /**
+             * next is assigning buttons to their functions
+             * @author Hannah
+             */
+        });
+
     }
 
     private void onContinueClicked() {
