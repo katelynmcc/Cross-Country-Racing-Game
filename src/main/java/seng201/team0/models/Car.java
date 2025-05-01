@@ -69,6 +69,15 @@ public class Car implements Purchasable {
     public double getReliability() {
         return reliability;
     }
+    public String getReliabilityString() {
+        if (reliability < 0.6) {
+            return "Poor";
+        } else if (reliability > 0.8) {
+            return "Great";
+        } else {
+            return "Good";
+        }
+    }
     public void setReliability(double reliability) {
         this.reliability = reliability;
     }
