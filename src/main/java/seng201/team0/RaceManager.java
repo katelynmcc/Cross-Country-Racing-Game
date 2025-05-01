@@ -4,6 +4,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
+import seng201.team0.services.ShopService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,9 +16,11 @@ import java.util.List;
  */
 public class RaceManager {
     private String name;
+    private int money;
     private String difficulty;
     private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
     private int seasonLength;
+    private int racesEntered;
     private List<Car> ownedCars;
     private final List<Car> defaultCars = new ArrayList<>();
     private List<Part> ownedParts;
@@ -44,6 +47,7 @@ public class RaceManager {
     public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
         this.name = name;
         this.seasonLength = seasonLength;
+        this.racesEntered = 0;
         this.difficulty = DIFFICULTY[difficulty];
         this.defaultCars.addAll(List.of(new Car("Toyota MR2"), new Car("Mazda Miata"), new Car("Jeep Cherokee"),
                 new Car("Ferrari F40"), new Car("Ford Mustang")));
@@ -78,6 +82,17 @@ public class RaceManager {
 
     public String getName() {return name;}
 
+    public int getMoney() {
+        return money;
+    }
+
+    public int getSeasonLength() {
+        return seasonLength;
+    }
+
+    public int getRacesEntered() {
+        return racesEntered;
+    }
     public List<Car> getOwnedCars() {
         return ownedCars;
     }
