@@ -66,7 +66,7 @@
             <Insets bottom="15.0" left="125.0" right="50.0" top="15.0" />
          </GridPane.margin>
          <children>
-            <Label text="Money: $$$" GridPane.rowIndex="1">
+            <Label fx:id="moneyLabel" text="Money: $$$" GridPane.rowIndex="1">
                <font>
                   <Font name="DejaVu Serif" size="13.0" />
                </font>
@@ -74,7 +74,7 @@
                   <Insets bottom="5.0" left="10.0" right="10.0" top="10.0" />
                </GridPane.margin>
             </Label>
-            <Label text="Races remaining: 5-15" GridPane.rowIndex="3">
+            <Label fx:id="raceLabel" text="Races remaining: 5-15" GridPane.rowIndex="3">
                <font>
                   <Font name="DejaVu Serif" size="13.0" />
                </font>
@@ -82,7 +82,7 @@
                   <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                </GridPane.margin>
             </Label>
-            <Label text="Season Length:  5-15" GridPane.rowIndex="2">
+            <Label fx:id="seasonLabel" text="Season Length:  5-15" GridPane.rowIndex="2">
                <font>
                   <Font name="DejaVu Serif" size="13.0" />
                </font>
