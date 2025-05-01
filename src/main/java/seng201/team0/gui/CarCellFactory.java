@@ -42,9 +42,9 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
                     // Add the fuel and cleanliness labels to the VBox
                     vBox.getChildren().addAll(
                             nameLabel,
-                            new Label(String.format("$%s",car.getCost())
+                            new Label(String.format("$%,d", car.getCost()))
                             //new Label(String.format("Cleanliness level: %s", rocket.getCleanliness()))
-                    ));
+                    );
                     // Add the image and the VBox to the HBox
 
                     hBox.getChildren().addAll(
