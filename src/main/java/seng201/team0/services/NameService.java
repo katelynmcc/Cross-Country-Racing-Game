@@ -26,7 +26,7 @@ public class NameService {
         return !matcher.find();
     }
 
-    public static String capitalizeName(String name) {
+    public static String capitalize(String name) {
         return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
     }
 }
