@@ -16,9 +16,22 @@ public class MainController extends ScreenController {
     private Button raceButton;
     @FXML
     private Button shopButton;
+    @FXML
+    private Label moneyLabel;
+    @FXML
+    private Label seasonLabel;
+    @FXML
+    private Label raceLabel;
+
 
     public MainController(RaceManager raceManager) { super(raceManager); }
 
+    public void updateStats() {
+        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        seasonLabel.setText(String.format("Season Length: %s", getRaceManager().getSeasonLength()));
+        raceLabel.setText(String.format("Races remaining: %s", getRaceManager().getSeasonLength()-getRaceManager().getRacesEntered()));
+
+    }
     public void onGarageClicked() {
         getRaceManager().openGarage();
     }
@@ -32,7 +45,8 @@ public class MainController extends ScreenController {
     }
 
     public void initialize() {
-        greeterLabel.setText("Hi, " + NameService.capitalizeName(getRaceManager().getName()) + "!");
+        greeterLabel.setText("Hi, " + NameService.capitalize(getRaceManager().getName()) + "!");
+        updateStats();
         garageButton.setOnAction(event -> onGarageClicked());
         shopButton.setOnAction(event -> onShopClicked());
         raceButton.setOnAction(event -> onRaceClicked());
