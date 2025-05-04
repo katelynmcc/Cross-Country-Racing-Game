@@ -96,6 +96,7 @@ public class UserSetupController extends ScreenController {
     public void onContinueClicked() {
         //here we should put the checkers to make sure everything is as desired; e.g. nameChecker, season selection and difficulty selection
  //       selectedSeasonLength = (int) seasonSlider.getValue();
+        Difficulty.setDifficulty(selectedDifficultyIndex);
         String name = nameField.getText();
         if ((NameService.checkName(name)) & (selectedSeasonLength >= 5) & (selectedDifficultyIndex != -1)) {
             //-> if yes calls method in raceManager for moving to the next window, and pass along the name, season length and difficulty.
@@ -112,8 +113,9 @@ public class UserSetupController extends ScreenController {
                 normalButton.setStyle("-fx-border-color: red; -fx-border-radius: 3");
                 hardButton.setStyle("-fx-border-color: red; -fx-border-radius: 3");
             }
-            Difficulty.setDifficulty(selectedDifficultyIndex);
+
         }
+
         /*
         defaultCars.addAll(List.of(new Car("Toyota MR2"), new Car("Mazda Miata"), new Car("Jeep Cherokee"),
                 new Car("Chevrolet Camaro"), new Car("Ferrari F40"), new Car("Ford Mustang")));
