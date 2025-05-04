@@ -1,7 +1,9 @@
 package seng201.team0.models;
+
+import seng201.team0.services.CarService;
+
 import java.util.ArrayList;
 import java.util.Random;
-import seng201.team0.RaceManager;
 
 public class Car implements Purchasable {
     private boolean owned = false;
@@ -28,11 +30,12 @@ public class Car implements Purchasable {
     public Car(String name) {
         Random random = new Random();
         this.name = name;
-        this.buyPrice = BUY_PRICE[random.nextInt(BUY_PRICE.length)];
-        this.speed = SPEED[random.nextInt(SPEED.length)];
-        this.handling = HANDLING[random.nextInt(HANDLING.length)];
-        this.reliability = RELIABILITY[random.nextInt(RELIABILITY.length)];
-        this.fuelEconomy = FUEL_ECONOMY[random.nextInt(FUEL_ECONOMY.length)];
+        String difficulty = Difficulty.getDifficulty();
+        this.buyPrice = CarService.carRandomizerInt(BUY_PRICE, difficulty, random);
+        this.speed = CarService.carRandomizerInt(SPEED, difficulty, random);
+        this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
+        this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);
+        this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random);
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %s. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
         System.out.println(description);
