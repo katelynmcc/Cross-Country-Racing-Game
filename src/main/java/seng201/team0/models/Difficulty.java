@@ -1,12 +1,19 @@
 package seng201.team0.models;
 
 public class Difficulty {
-    private String difficulty = "null";
+    private static String difficulty = "null";
 
-    public String getDifficulty() {
+    public static String getDifficulty() {
         return difficulty;
     }
-    public void setDifficulty(String difficulty) {
-        this.difficulty = difficulty;
+    public static void setDifficulty(int selectedDifficultyIndex) {
+        if (selectedDifficultyIndex == 0) {
+            difficulty = "Easy";
+        } else if (selectedDifficultyIndex == 1) {
+            difficulty = "Normal";
+        } else if (selectedDifficultyIndex == 2) {
+            difficulty = "Hard";
+        }
+
     }
 }
