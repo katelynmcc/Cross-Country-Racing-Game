@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
+import seng201.team0.models.Difficulty;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
 import seng201.team0.services.NameService;
@@ -111,6 +112,7 @@ public class UserSetupController extends ScreenController {
                 normalButton.setStyle("-fx-border-color: red; -fx-border-radius: 3");
                 hardButton.setStyle("-fx-border-color: red; -fx-border-radius: 3");
             }
+            Difficulty.setDifficulty(selectedDifficultyIndex);
         }
         /*
         defaultCars.addAll(List.of(new Car("Toyota MR2"), new Car("Mazda Miata"), new Car("Jeep Cherokee"),
