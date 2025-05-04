@@ -1,39 +1,68 @@
 package seng201.team0.services;
 
+import java.util.Objects;
 import java.util.Random;
 
 public class CarService {
     public static int carRandomizerInt(int[] array, String difficulty, Random random) {
-        if (difficulty.equals("Easy")) {
-            return array[random.nextInt(3)];
-        } else if (difficulty.equals("Normal")) {
-            int midStart = array.length / 3;
-            int midEnd = array.length - midStart;
-            return array[midStart + random.nextInt(midEnd - midStart)];
+        int len = array.length;
+        int sectionSize = len /3;
+        int lower;
+        int upper;
+        if (difficulty == "Easy") {
+            lower = len - sectionSize;
+            upper = len;
+        } else if (difficulty == "Normal") {
+            upper = len - sectionSize;
+            lower = sectionSize;
+        } else if (difficulty == "Hard"){
+            upper = sectionSize;
+            lower = 0;
         } else {
-            return array[array.length - 3 + random.nextInt(3)];
+            return array[random.nextInt(array.length)];
         }
+        return array[lower + random.nextInt(upper - lower)];
+
+
     }
     public static double carRandomizerDouble(double[] array, String difficulty, Random random) {
-        if (difficulty.equals("Easy")) {
-            return array[random.nextInt(3)];
-        } else if (difficulty.equals("Normal")) {
-            int midStart = array.length / 3;
-            int midEnd = array.length - midStart;
-            return array[midStart + random.nextInt(midEnd - midStart)];
+        int len = array.length;
+        int sectionSize = len /3;
+        int lower;
+        int upper;
+        if (difficulty == "Easy") {
+            lower = len - sectionSize;
+            upper = len;
+        } else if (difficulty == "Normal") {
+            upper = len - sectionSize;
+            lower = sectionSize;
+        } else if (difficulty == "Hard"){
+            upper = sectionSize;
+            lower = 0;
         } else {
-            return array[array.length - 3 + random.nextInt(3)];
+            return array[random.nextInt(array.length)];
         }
+        return array[lower + random.nextInt(upper - lower)];
     }
     public static String carRandomizerString(String[] array, String difficulty, Random random) {
-        if (difficulty.equals("Easy")) {
-            return array[random.nextInt(3)];
-        } else if (difficulty.equals("Normal")) {
-            int midStart = array.length / 3;
-            int midEnd = array.length - midStart;
-            return array[midStart + random.nextInt(midEnd - midStart)];
+        int len = array.length;
+        int sectionSize = len /3;
+        int lower;
+        int upper;
+        if (Objects.equals(difficulty, "Easy")) {
+            lower = len - sectionSize;
+            upper = len;
+        } else if (Objects.equals(difficulty, "Normal")) {
+            upper = len - sectionSize;
+            lower = sectionSize;
+        } else if (Objects.equals(difficulty, "Hard")){
+            upper = sectionSize;
+            lower = 0;
         } else {
-            return array[array.length - 3 + random.nextInt(3)];
+            System.out.println(difficulty);
+            return array[random.nextInt(array.length)];
+
         }
-    }
-}
+
+        return array[lower + random.nextInt(upper - lower)];
+}}
