@@ -27,15 +27,16 @@ public class CarService {
     }
     public static double carRandomizerDouble(double[] array, String difficulty, Random random) {
         int len = array.length;
-        int sectionSize = len /3;
+        int sectionSize = len / 2;
+        int middle = len / 4;
         int lower;
         int upper;
         if (difficulty == "Easy") {
             lower = len - sectionSize;
             upper = len;
         } else if (difficulty == "Normal") {
-            upper = len - sectionSize;
-            lower = sectionSize;
+            upper = len - middle;
+            lower = middle;
         } else if (difficulty == "Hard"){
             upper = sectionSize;
             lower = 0;
