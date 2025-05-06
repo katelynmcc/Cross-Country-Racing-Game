@@ -28,7 +28,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
                     // Create a new HBox to store the elements to be displayed
                     HBox hBox = new HBox(5);
                     // Add a 'hero' image of a rocket
-                    // Rocket emoji taken from: https://creazilla.com/nodes/52975-rocket-emoji-clipart
+                    // Rocket emoji taken from: https://creazilla.com/media/clipart/10425/red-toyota-car
                     ImageView imageView = new ImageView("/images/car.png");
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(50);

@@ -29,7 +29,7 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                     // Create a new HBox to store the elements to be displayed
                     HBox hBox = new HBox(5);
                     // Add a 'hero' image of a rocket
-                    // Rocket emoji taken from: https://creazilla.com/nodes/52975-rocket-emoji-clipart
+                    // Rocket emoji taken from: https://creazilla.com/media/clipart/3172319/gears
                     ImageView imageView = new ImageView("/images/gears.png");
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(50);
