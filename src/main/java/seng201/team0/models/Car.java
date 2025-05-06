@@ -30,7 +30,7 @@ public class Car implements Purchasable {
         Random random = new Random();
         this.name = name;
         String difficulty = Difficulty.getDifficulty();
-        this.buyPrice = CarService.carRandomizerInt(BUY_PRICE, difficulty, random);
+        this.buyPrice = CarService.carRandomizerInt(BUY_PRICE, difficulty, random); /* potentially scale by difficulty and stats. stats first then difficulty*/
         this.speed = CarService.carRandomizerInt(SPEED, difficulty, random);
         this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
         this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);

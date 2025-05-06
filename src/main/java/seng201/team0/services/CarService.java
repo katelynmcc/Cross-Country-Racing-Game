@@ -10,7 +10,7 @@ public class CarService {
         int middle = len / 4;
         int lower;
         int upper;
-        if (difficulty == "Easy") {
+        if (difficulty == "Easy") { /* use indexes instead of strings */
             lower = len - sectionSize;
             upper = len;
         } else if (difficulty == "Normal") {
