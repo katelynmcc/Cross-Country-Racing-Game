@@ -12,12 +12,12 @@ public class Car implements Purchasable {
     private double reliability; /* might change to double */
     private int fuelEconomy;
     private int buyPrice;
-    private final double sellPrice = buyPrice * .7;
+    private final double sellPrice = buyPrice * 0.7;
     private static final int[] BUY_PRICE = {10000, 9000, 7500, 6250, 5000, 4750, 3500, 2000, 1000};
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
-    private static final double[] RELIABILITY = {0.5, 0.6, 0.7, 0.8, .9};
+    private static final double[] RELIABILITY = {0.5, 0.6, 0.7, 0.8, 0.9};
     private String name;
     private final String description;/* optional so may remove later */
     private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
@@ -29,12 +29,12 @@ public class Car implements Purchasable {
     public Car(String name) {
         Random random = new Random();
         this.name = name;
-        String difficulty = Difficulty.getDifficulty();
-        this.buyPrice = CarService.carRandomizerInt(BUY_PRICE, difficulty, random); /* potentially scale by difficulty and stats. stats first then difficulty*/
+        int difficulty = Difficulty.getDifficulty();
         this.speed = CarService.carRandomizerInt(SPEED, difficulty, random);
         this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
         this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);
         this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random);
+        this.buyPrice = CarService.priceCalculator(difficulty);
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %s. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
         System.out.println(description);
