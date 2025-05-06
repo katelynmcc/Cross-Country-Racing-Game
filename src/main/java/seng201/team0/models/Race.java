@@ -1,17 +1,37 @@
 package seng201.team0.models;
 import java.util.ArrayList;
+import java.util.Random;
+
+// https://creazilla.com/media/digital-illustration/10000118696/highway-stretching-across-the-desert
+// https://creazilla.com/media/digital-illustration/10000118725/path-to-success-depicted-as-a-road
+// https://creazilla.com/media/digital-illustration/10000118726/paved-asphalt-road-leading-to-cityscape
+// https://creazilla.com/media/digital-illustration/10000118739/scenic-country-roads-surrounded-by-nature
+
 
 public class Race { /* change based on UML */
-    private int hours;
+    private String name;
+    private int duration;
     private int entries;
     private int prizeMoney;
     ArrayList<String> routes = new ArrayList<>();
 
-    public int getHours() {
-        return hours;
+    public Race(String name, int duration, int prizeMoney ) {
+        Random random = new Random();
+        entries = random.nextInt(50 - 10);
+        this.name = name;
+        this.duration = duration;
+        this.prizeMoney = prizeMoney;
     }
-    public void setHours(int hours) {
-        this.hours = hours;
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public String getName() {
+        return name;
+    }
+    public void setDuration(int hours) {
+        this.duration = hours;
     }
     public int getEntries() {
         return entries;
