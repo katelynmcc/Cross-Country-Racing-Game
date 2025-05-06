@@ -72,6 +72,11 @@ public class RaceManager {
     }
 
     public void setupRace() {
+        this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14, 2390),
+                new Race("Italian Alps", 7, 4270),
+                new Race("Serengeti Plains", 11, 5000),
+                new Race("Chocolate Hills", 4, 2740),
+                new Race("Copper Canyon",9, 4444)));
         navigator.launchRaceSetupScreen(this);
     }
 
@@ -105,6 +110,8 @@ public class RaceManager {
     public List<Part> getDefaultParts() {
         return defaultParts;
     }
+
+    public List<Race> getDefaultRaces() { return defaultRaces; }
 
 
 
