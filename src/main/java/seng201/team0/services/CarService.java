@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class CarService {
     static int statCounter = 0;
-    public static int carRandomizerInt(int[] array, int difficulty, Random random) { /* move to difficulty service maybe*/
+    public static int carRandomizerInt(int[] array, int difficulty, Random random) {
         int len = array.length;
         int sectionSize = len / 2;
         int middle = len / 4;
