@@ -72,7 +72,7 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button fx:id="buyButton1" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: grey;" text="Race with        this car" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+            <Button fx:id="buyButton1" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: grey;" text="Race with this car" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
@@ -139,14 +139,9 @@
                         <Insets bottom="15.0" left="15.0" right="5.0" top="5.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="Button">
-                     <HBox.margin>
-                        <Insets bottom="15.0" left="5.0" right="5.0" top="5.0" />
-                     </HBox.margin>
-                  </Button>
                   <Label maxHeight="80.0" maxWidth="80.0" prefHeight="80.0" prefWidth="80.0" text="Selected Race Car:" textAlignment="CENTER" wrapText="true">
                      <HBox.margin>
-                        <Insets bottom="15.0" left="5.0" right="5.0" top="5.0" />
+                        <Insets bottom="15.0" left="95.0" right="5.0" top="5.0" />
                      </HBox.margin>
                   </Label>
                   <Button mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="Button">
