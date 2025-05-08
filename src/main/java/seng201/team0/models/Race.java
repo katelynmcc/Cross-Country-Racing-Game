@@ -1,5 +1,6 @@
 package seng201.team0.models;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 // https://creazilla.com/media/digital-illustration/10000118696/highway-stretching-across-the-desert
@@ -13,14 +14,15 @@ public class Race { /* change based on UML */
     private int duration;
     private int entries;
     private int prizeMoney;
-    ArrayList<String> routes = new ArrayList<>();
+    private List<Route> routes = new ArrayList<>();
 
-    public Race(String name, int duration, int prizeMoney ) {
+    public Race(String name, int duration) {
         Random random = new Random();
-        entries = random.nextInt(50 - 10);
+        entries = random.nextInt(40) + 10;
         this.name = name;
         this.duration = duration;
-        this.prizeMoney = prizeMoney;
+        this.prizeMoney = (random.nextInt(1000) + 1500);
+        routes.addAll(List.of(new Route(duration, random.nextInt(4)), new Route(duration, random.nextInt(4))));
     }
 
     public int getDuration() {
@@ -45,17 +47,8 @@ public class Race { /* change based on UML */
     public void setPrizeMoney(int prizeMoney) {
         this.prizeMoney = prizeMoney;
     }
-    public ArrayList<String> getRoutes() {
-        return routes;
-    }
-    public void setRoutes(ArrayList<String> routes) {
-        this.routes = routes;
-    }
-    public void addRoute(String route) {
-        routes.add(route);
-    }
-    public void removeRoute(String route) {
-        routes.remove(route);
+    public Route getRoute(int index) {
+        return routes.get(index);
     }
 
 }
