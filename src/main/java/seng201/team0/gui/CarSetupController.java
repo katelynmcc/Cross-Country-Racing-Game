@@ -65,6 +65,7 @@ public class CarSetupController extends ScreenController {
 
     public void initialize() {
         greetingLabel.setText( NameService.capitalize(name) + ", choose you car!");
+        moneyLabel.setText(String.format("BANK $%,d", getRaceManager().getMoney()));
         buyButton.setDisable(true);
         continueButton.setOnAction(event -> onContinueClicked());
         //should only work if at least one car is owned!
