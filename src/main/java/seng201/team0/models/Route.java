@@ -1,11 +1,46 @@
 package seng201.team0.models;
 
+import seng201.team0.services.NameService;
+
+import java.util.Random;
+
 public class Route {
     private String name;
+    private static final String[] NAME = {"Smooth Sailing", "High's and Low's", "Tough Tracks", "Slip'n'Slide"};
     private String description;
     private int distance;
     private int fuelStops;
-    private int difficulty;
+    private static final String[] TERRAIN = {"flat", "hilly", "off-road", "icy"};
+    private int terrain;
+    private String difficulty;
+
+    public Route(int duration, int idNum) {
+        Random random = new Random();
+        this.name = NAME[idNum];
+        this.distance = 150 * (duration / (random.nextInt(3) + 2));
+        this.fuelStops = (distance - 50) / 350;
+        this.terrain = idNum;
+        this.difficulty = generateDifficulty();
+        this.description = generateDescription();
+        System.out.println(description);
+    }
+
+    public String generateDifficulty() {
+        int diffStat = 0;
+        diffStat += terrain;
+        diffStat += distance / 500;
+        return switch (diffStat) {
+            case 0 -> "Easy";
+            case 1, 2, 3 -> "Moderate";
+            case 4, 5, 6 -> "Extreme";
+            default -> "Unknown";
+        };
+    }
+
+    public String generateDescription() {
+        return String.format("%s is a %,dkm long route that traverses %s terrain.",
+                name, distance, TERRAIN[terrain]);
+    }
 
     public String getName() {
         return name;
@@ -25,17 +60,15 @@ public class Route {
     public void setDistance(int distance) {
         this.distance = distance;
     }
-    public int getFuelStops() {
-        return fuelStops;
+    public String getFuelStops() {
+        return String.valueOf(fuelStops);
     }
     public void setFuelStops(int fuelStops) {
         this.fuelStops = fuelStops;
     }
-    public int getDifficulty() {
+    public String getDifficulty() {
         return difficulty;
     }
-    public void setDifficulty(int difficulty) {
-        this.difficulty = difficulty;
-    }
+
 
 }
