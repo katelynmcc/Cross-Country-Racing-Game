@@ -10,11 +10,11 @@ import java.util.Random;
 
 
 public class Race { /* change based on UML */
-    private String name;
+    private final String name;
     private int duration;
     private int entries;
     private int prizeMoney;
-    private List<Route> routes = new ArrayList<>();
+    private final List<Route> routes = new ArrayList<>();
 
     public Race(String name, int duration) {
         Random random = new Random();
@@ -32,21 +32,14 @@ public class Race { /* change based on UML */
     public String getName() {
         return name;
     }
-    public void setDuration(int hours) {
-        this.duration = hours;
-    }
     public int getEntries() {
         return entries;
     }
-    public void setEntries(int entries) {
-        this.entries = entries;
-    }
+
     public int getPrizeMoney() {
         return prizeMoney;
     }
-    public void setPrizeMoney(int prizeMoney) {
-        this.prizeMoney = prizeMoney;
-    }
+
     public Route getRoute(int index) {
         return routes.get(index);
     }
