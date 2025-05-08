@@ -35,7 +35,7 @@ public class Car implements Purchasable {
         this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);
         this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random);
         this.buyPrice = CarService.priceCalculator(difficulty);
-        this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %s. Oosh! What a car..."
+        this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
         System.out.println(description);
     }
