@@ -26,7 +26,7 @@ public class RaceManager {
     private List<Part> ownedParts;
     private final List<Part> defaultParts = new ArrayList<>();
     private final ScreenNavigator navigator;
-    private final List<Race> defaultRaces = new ArrayList();
+    private final List<Race> defaultRaces = new ArrayList<>();
 
     /**
      * Creates a new RaceManager, with default cars, parts, and races always present.
@@ -34,6 +34,7 @@ public class RaceManager {
      */
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
+        this.money = 10000;
 
 
         //need to create a default list of parts, cars, and races.
