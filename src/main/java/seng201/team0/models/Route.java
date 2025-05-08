@@ -17,7 +17,8 @@ public class Route {
     public Route(int duration, int idNum) {
         Random random = new Random();
         this.name = NAME[idNum];
-        this.distance = 150 * (duration / (random.nextInt(3) + 2));
+        int distanceBase = 150 * (duration/2);
+        this.distance = random.nextInt(distanceBase - (distanceBase/5), distanceBase + (distanceBase/5));
         this.fuelStops = (distance - 50) / 350;
         this.terrain = idNum;
         this.difficulty = generateDifficulty();
