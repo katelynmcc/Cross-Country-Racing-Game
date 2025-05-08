@@ -4,7 +4,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
-import seng201.team0.services.ShopService;
+import seng201.team0.models.Route;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,11 +72,12 @@ public class RaceManager {
     }
 
     public void setupRace() {
-        this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14, 2390),
-                new Race("Italian Alps", 7, 4270),
-                new Race("Serengeti Plains", 11, 5000),
-                new Race("Chocolate Hills", 4, 2740),
-                new Race("Copper Canyon",9, 4444)));
+        this.defaultRaces.clear();
+        this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14),
+                new Race("Italian Alps", 7),
+                new Race("Serengeti Plains", 11),
+                new Race("Chocolate Hills", 4),
+                new Race("Copper Canyon",9)));
         navigator.launchRaceSetupScreen(this);
     }
 
