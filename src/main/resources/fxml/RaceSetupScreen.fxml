@@ -202,7 +202,7 @@
          </children>
       </GridPane>
       <Button fx:id="backButton" mnemonicParsing="false" style="-fx-background-color: pink;" text="BACK" GridPane.halignment="CENTER" />
-      <Button fx:id="race1Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceOne" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+      <Button fx:id="race1Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceOne" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets top="15.0" />
          </GridPane.margin>
@@ -210,7 +210,7 @@
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button fx:id="race2Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceTwo" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+      <Button fx:id="race2Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceTwo" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <GridPane.margin>
             <Insets />
          </GridPane.margin>
@@ -218,7 +218,7 @@
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Button fx:id="race3Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceThree" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+      <Button fx:id="race3Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: grey;" text="RaceThree" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="3">
          <GridPane.margin>
             <Insets bottom="25.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
