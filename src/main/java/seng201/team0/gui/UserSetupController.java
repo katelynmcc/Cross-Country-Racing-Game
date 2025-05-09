@@ -54,9 +54,9 @@ public class UserSetupController extends ScreenController {
         difficultyButtons.forEach(button -> {
             if (button == difficultyButtons.get(buttonIndex)) {
                 //button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
-                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: pink;");
+                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: yellowgreen;");
             } else {
-                button.setStyle("-fx-background-color: lightgrey;");
+                button.setStyle("-fx-background-color: tan;");
             }
         });
     }
@@ -70,7 +70,7 @@ public class UserSetupController extends ScreenController {
     private void onTextEntered() {
         if (NameService.checkName(nameField.getText())) {
             nameErrorLabel.setText("");
-            nameField.setStyle("-fx-border-color: pink");
+            nameField.setStyle("-fx-border-color: darkkhaki");
         } else {
             nameErrorLabel.setText("Name must be between 3-15 characters and not contain any special characters");
             nameField.setStyle("-fx-border-color: red;");
