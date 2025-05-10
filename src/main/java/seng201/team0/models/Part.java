@@ -83,7 +83,7 @@ public class Part { /* edit later based on what is decided */
     public double getImprovingValue() {
         return improvingValue;
     }
-    /*added: isOwned, list adders and removers, sellPrice handeling*/
+    /*added: isOwned, list adders and removers, sellPrice handling*/
     public boolean isOwned() {
         return owned;
     }
