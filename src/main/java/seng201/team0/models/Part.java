@@ -1,14 +1,19 @@
 package seng201.team0.models;
+
+import seng201.team0.services.ShopService;
+
 import java.util.Random;
 
 public class Part { /* edit later based on what is decided */
+    private boolean owned = false; /* added owned and set to false by default*/
     private String name;
     private int cost;
-    private final double sellPrice = cost * .7;
+    private int sellPrice; /* changed to int and handle further down*/
     private static final int[] COST = {50, 100, 175, 250, 300, 400};
     private String description;
     private double improvingValue;
     private String carFeature;
+
 
     public Part(String name, String carFeature, double improvingValue) {
         Random random = new Random();
@@ -19,6 +24,20 @@ public class Part { /* edit later based on what is decided */
         setDescription(name);
         System.out.println(description);
 
+    }
+/* added buy and sell to part*/
+    public void buy() {
+        this.owned = true;
+        addOwnedPart(this);
+        removeUnownedPart(this);
+        //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
+    }
+
+    public void sell() {
+        this.owned = false;
+        removeOwnedPart(this);
+        addUnownedPart(this);
+        //should change car status to unowned and remove the car from the RaceManager ownedCars list
     }
     public int getCost() {
         return cost;
@@ -63,6 +82,29 @@ public class Part { /* edit later based on what is decided */
 
     public double getImprovingValue() {
         return improvingValue;
+    }
+    /*added: isOwned, list adders and removers, sellPrice handeling*/
+    public boolean isOwned() {
+        return owned;
+    }
+    public static void addUnownedPart(Part part) {
+        ShopService.getUnownedParts().add(part);
+    }
+
+    public static void removeUnownedPart(Part part) {
+        ShopService.getUnownedParts().remove(part);
+    }
+
+    public static void addOwnedPart(Part part) {
+        ShopService.getOwnedParts().add(part);
+    }
+
+    public static void removeOwnedPart(Part part) {
+        ShopService.getOwnedParts().remove(part);
+    }
+    public int getSellPrice() {
+        sellPrice = (int) (cost * 0.7);
+        return sellPrice;
     }
 
 }

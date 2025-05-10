@@ -1,20 +1,21 @@
 package seng201.team0.gui;
 
-import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.services.NameService;
+import seng201.team0.services.ShopService;
 
 import java.util.List;
 
 public class CarSetupController extends ScreenController {
-
+    @FXML
+    public Label fundsLabel; /* added a label to alert player to insufficient funds when attempting to buy cars*/
     @FXML
     private Label greetingLabel;
     @FXML
@@ -38,11 +39,22 @@ public class CarSetupController extends ScreenController {
     @FXML
     private Label reliabilityLabel;
     private final String name = getRaceManager().getName();
-    private List<Car> boughtCars;
+    private Car selectedCar; /* used for buying and selling specific cars */
 
     public CarSetupController(RaceManager raceManager) { super(raceManager); }
 
-    public void onBuyClicked() {
+    public void onBuyClicked() { /* set up buy functionality so that when a car is selected and it is unowned it will be added to owned cars and there is enough money it will be added to owned cars and removed from the list. if there is not enough money the player is alerted. money is updated to reflect the purchase */
+        int money = getRaceManager().getMoney();
+        if (selectedCar != null && selectedCar.isOwned() == false && money > selectedCar.getCost()) {
+            selectedCar.buy();
+            buyButton.setDisable(true);
+            getRaceManager().setMoney(money - selectedCar.getCost());
+        } else {
+            fundsLabel.setText("Insufficient funds");
+        }
+        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+
+
         //links to a shop service for buying and ownership
         //updates the money view
         //updates the car to "owned" in listView
@@ -51,7 +63,12 @@ public class CarSetupController extends ScreenController {
 
     public void onCarClicked(List<Car> cars, int carIndex) {
         updateCarStats(cars.get(carIndex));
-        buyButton.setDisable(false);
+        selectedCar = null; /* prevents multiple cars being selected at once */
+        fundsLabel.setText(""); /* removes insufficient funds alert when a new item is selected */
+        if (ShopService.getOwnedCars().size() < 3 ) { /* prevents player from buying more than 3 cars*/
+            buyButton.setDisable(false);
+        }
+        selectedCar = cars.get(carIndex);
         }
 
     public void updateCarStats(Car car) {
@@ -69,20 +86,19 @@ public class CarSetupController extends ScreenController {
         buyButton.setDisable(true);
         continueButton.setOnAction(event -> onContinueClicked());
         //should only work if at least one car is owned!
-
         /**
          * This ListView Initialisation authored by seng201 teaching team & Hannah
          */
         // Initializing the ListView
         carList.setCellFactory(new CarCellFactory());
-        carList.setItems(FXCollections.observableArrayList(getRaceManager().getDefaultCars()));
+        carList.setItems(ShopService.getUnownedCars());/*changed to go through shopService*/
 
         // Handling user input with ListViews
         // By default a user can only select one item, though we can allow multiple with
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            onCarClicked(getRaceManager().getDefaultCars(), carList.getSelectionModel().getSelectedIndices().getFirst());
+            onCarClicked(ShopService.getUnownedCars(), carList.getSelectionModel().getSelectedIndices().getFirst());/*changed to go through shopService*/
 
             /**
              * next is assigning buttons to their functions
@@ -92,9 +108,25 @@ public class CarSetupController extends ScreenController {
         });
 
     }
+    /*adds and removed cars from lists*/
+    public static void addUnownedCar(Car car) {
+        ShopService.getUnownedCars().add(car);
+    }
+
+    public static void removeUnownedCar(Car car) {
+        ShopService.getUnownedCars().remove(car);
+    }
+
+    public static void addOwnedCar(Car car) {
+        ShopService.getOwnedCars().add(car);
+    }
+
+    public static void removeOwnedCar(Car car) {
+        ShopService.getOwnedCars().remove(car);
+    }
 
     private void onContinueClicked() {
-        getRaceManager().onCarSetupComplete(boughtCars);
+        getRaceManager().onCarSetupComplete(ShopService.getOwnedCars()); /*changed to go through shop service*/
     }
 
     @Override
