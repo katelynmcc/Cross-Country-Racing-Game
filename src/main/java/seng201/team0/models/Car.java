@@ -1,5 +1,6 @@
 package seng201.team0.models;
 
+import seng201.team0.gui.CarSetupController;
 import seng201.team0.services.CarService;
 
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ public class Car implements Purchasable {
     private double reliability; /* might change to double */
     private int fuelEconomy;
     private int buyPrice;
-    private final double sellPrice = buyPrice * 0.7;
+    private int sellPrice;
     private static final int[] BUY_PRICE = {10000, 9000, 7500, 6250, 5000, 4750, 3500, 2000, 1000};
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
@@ -21,6 +22,7 @@ public class Car implements Purchasable {
     private String name;
     private final String description;/* optional so may remove later */
     private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
+
 
     /**
      * Constructor of Car
@@ -40,14 +42,19 @@ public class Car implements Purchasable {
         System.out.println(description);
     }
 
+
     /* compulsory methods */
     public void buy() {
         this.owned = true;
+        CarSetupController.addOwnedCar(this); /* when cars are bought the lists are updated accordingly*/
+        CarSetupController.removeUnownedCar(this);
         //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
     }
 
     public void sell() {
         this.owned = false;
+        CarSetupController.removeOwnedCar(this); /* when cars are sold the lists are updated accordingly*/
+        CarSetupController.addUnownedCar(this);
         //should change car status to unowned and remove the car from the RaceManager ownedCars list
     }
 
@@ -107,6 +114,9 @@ public class Car implements Purchasable {
     public void setName(String name) {
         this.name = name;
     }
+    public boolean isOwned() { /* makes it easier to access this */
+        return owned;
+    }
 
     public ArrayList<String> getUpgrades() {
         return upgrades;
@@ -119,6 +129,10 @@ public class Car implements Purchasable {
     }
     public void removeUpgrade(String upgrade) {
         this.upgrades.remove(upgrade);
+    }
+    public int getSellPrice() { /* calculates sell price of a car */
+        sellPrice = (int) (buyPrice * 0.7);
+        return sellPrice;
     }
 
 }

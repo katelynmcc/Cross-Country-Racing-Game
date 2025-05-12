@@ -1,10 +1,10 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;

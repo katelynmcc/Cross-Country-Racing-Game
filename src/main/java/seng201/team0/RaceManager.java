@@ -4,7 +4,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
-import seng201.team0.models.Route;
+import seng201.team0.services.ShopService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,6 +57,9 @@ public class RaceManager {
                 new Part("Turbo Boost", "top speed", 60),
                 new Part("Tires", "handling", 1)));
         navigator.launchCarSetupScreen(this);
+        ShopService.setAllCars(defaultCars); /* calls ShopService to set allCars and allParts and initialize*/
+        ShopService.setAllParts(defaultParts);
+        ShopService.initialize();
     }
 
     public void onCarSetupComplete(List<Car> cars) {
@@ -91,6 +94,9 @@ public class RaceManager {
 
     public int getMoney() {
         return money;
+    }
+    public void setMoney(int money) { /* set money*/
+        this.money = money;
     }
 
     public int getSeasonLength() {
