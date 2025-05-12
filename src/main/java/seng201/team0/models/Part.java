@@ -13,23 +13,30 @@ public class Part { /* edit later based on what is decided */
     private String description;
     private double improvingValue;
     private String carFeature;
-
-
+    /*for upgrading cars*/
+    private int amountOwned;
+    private boolean removed = false;
+    private int amountLeft =  5;
+    private int counter = 0;
+    private  boolean blocked = false;
     public Part(String name, String carFeature, double improvingValue) {
         Random random = new Random();
         this.carFeature = carFeature;
         this.name = name;
         this.improvingValue = improvingValue;
         this.cost = COST[random.nextInt(COST.length)];
+        this.amountOwned = getAmountOwned();
         setDescription(name);
         System.out.println(description);
 
     }
 /* added buy and sell to part*/
     public void buy() {
-        this.owned = true;
+        this.amountOwned += 1;
         addOwnedPart(this);
         removeUnownedPart(this);
+        this.amountLeft -= 1;
+        checkAmount(this);
         //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
     }
 
@@ -37,7 +44,35 @@ public class Part { /* edit later based on what is decided */
         this.owned = false;
         removeOwnedPart(this);
         addUnownedPart(this);
+        this.amountLeft += 1;
         //should change car status to unowned and remove the car from the RaceManager ownedCars list
+    }
+    public void use() { /*handles upgrading a car*/
+        this.amountOwned -= 1;
+
+        removeOwnedPart(this);
+    }
+    public void checkAmount(Part part){
+        if (!removed && amountLeft > 0) {
+            ShopService.getUnownedParts().remove(part);
+            System.out.println(amountLeft);
+            System.out.println(ShopService.getUnownedParts());
+
+            counter +=1;
+            if (counter == 5) {
+                removed = true;
+            }
+
+        } else if (removed && amountLeft == 1) {
+            ShopService.getUnownedParts().add(part);
+            removed = false;
+        } else {
+            blocked = true;
+        }
+    }
+
+    public boolean getBlocked (){
+        return blocked;
     }
     public int getCost() {
         return cost;
@@ -84,8 +119,8 @@ public class Part { /* edit later based on what is decided */
         return improvingValue;
     }
     /*added: isOwned, list adders and removers, sellPrice handling*/
-    public boolean isOwned() {
-        return owned;
+    public int getAmountOwned() {
+        return amountOwned;
     }
     public static void addUnownedPart(Part part) {
         ShopService.getUnownedParts().add(part);

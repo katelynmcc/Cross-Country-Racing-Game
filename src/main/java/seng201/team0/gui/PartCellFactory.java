@@ -9,6 +9,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Callback;
 import seng201.team0.models.Part;
+import seng201.team0.services.ShopService;
 
 /**
  * Custom cell factory for Cars and Parts to use in ListView
@@ -50,10 +51,10 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                             imageView,
                             vBox
                     );
-                    if (part.isOwned()) {
-                        setStyle("-fx-background-color: lightgreen;"); /* distinction between owned and unowned parts*/
+                    if (!ShopService.getUnownedParts().contains(part)) {
+                        setStyle("-fx-background-color: tan;"); /* distinction between owned and unowned parts*/
                     } else {
-                        setStyle("-fx-background-color: tan;");
+                        setStyle("-fx-background-color: pink;");
                     }
 
                     setGraphic(hBox);
