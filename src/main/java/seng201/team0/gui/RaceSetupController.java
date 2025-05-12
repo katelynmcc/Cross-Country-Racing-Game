@@ -3,7 +3,9 @@ package seng201.team0.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
 import seng201.team0.RaceManager;
+import seng201.team0.models.Car;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
 
@@ -13,6 +15,18 @@ import static java.util.Collections.shuffle;
 
 public class RaceSetupController extends ScreenController {
 
+    @FXML
+    public GridPane background;
+    @FXML
+    public Label speedLabel;
+    @FXML
+    public Label carNameLabel;
+    @FXML
+    public Label handlingLabel;
+    @FXML
+    public Label reliabilityLabel;
+    @FXML
+    public Label fuelLabel;
     @FXML
     private Button backButton;
     @FXML
@@ -93,12 +107,23 @@ public class RaceSetupController extends ScreenController {
                 diff2Label.setText(String.format("Difficulty: %s", route.getDifficulty()));
             }
         }
+        /*changes background image based on race*/
+        if (race.getName() == "Copper Canyon") { /* changes background image base on what race is selected. needs tweaking or can be removed, but it's a proof of concept*/
+            background.setStyle("-fx-background-image: url('images/highway-stretching-across-the-desert-md(1).png');");
+        } else if (race.getName() == "Chocolate Hills"){
+            background.setStyle("-fx-background-image: url('images/plainroad.png');");
+        } else if (race.getName() == "Italian Alps") {
+            background.setStyle("-fx-background-image: url('images/scenic-country-roads-surrounded-by-nature-lg_resized_resized.png');");
+        } else {
+            background.setStyle("-fx-background-image: url('images/paved-asphalt-road-leading-to-cityscape-md.png');");
+        }
     }
 
     private void updateRaceStats(Race race, Route route) {
         sRaceLabel.setText(race.getName());
         sPrizeLabel.setText(String.format("Prize: $%,d", race.getPrizeMoney()));
         sRouteLabel.setText(route.getName());
+
     }
 
     private void onRaceButtonClicked(List<Button> raceButtons, int raceIndex, List<Button> routeButtons) {
@@ -127,6 +152,14 @@ public class RaceSetupController extends ScreenController {
         });
     }
 
+    private void updateCarStats(Car car){ /*updates race car stats*/
+        carNameLabel.setText(car.getName());
+        speedLabel.setText(String.format("Top speed: %skm/hr", car.getSpeed()));
+        handlingLabel.setText(String.format("Handling: %s", car.getHandling()));
+        fuelLabel.setText(String.format("Fuel Economy: %skm/Tank", car.getFuelEconomy()));
+        reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
+    }
+
     public void initialize() {
         shuffle(races);
         List<Button> raceButtons = List.of(race1Button, race2Button, race3Button);
@@ -142,6 +175,7 @@ public class RaceSetupController extends ScreenController {
             int buttonIndex = i; // variables used within lambdas must be final
             routeButtons.get(i).setOnAction(event -> onSelectRouteClicked(routeButtons, buttonIndex));
         }
+        updateCarStats(GarageController.getSelectedRaceCar());
     }
 
     @Override

@@ -111,6 +111,6 @@
             </Label>
          </children>
       </GridPane>
-      <Button fx:id="continueButton" mnemonicParsing="false" style="-fx-background-color: yellowgreen;" text="Continue?" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+      <Button fx:id="continueButton" mnemonicParsing="false" style="-fx-background-color: yellowgreen;" text="Continue" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
    </children>
 </GridPane>

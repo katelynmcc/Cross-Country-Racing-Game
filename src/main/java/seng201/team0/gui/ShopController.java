@@ -21,6 +21,8 @@ public class ShopController extends ScreenController {
     @FXML
     public Label fundsLabel;
     @FXML
+    public Label infoLabel;
+    @FXML
     private Button backButton;
     @FXML
     private ListView<Part> partList;
@@ -56,28 +58,36 @@ public class ShopController extends ScreenController {
         selectedCar = null;
         selectedPart = null;
         fundsLabel.setText("");
-        updateCarStats(cars.get(carIndex));
+        selectedCar = cars.get(carIndex);
+        updateCarStats(selectedCar);
         buyButton.setDisable(false);
-        if(cars.get(carIndex).isOwned() == true) {
+        if(cars.get(carIndex).isOwned()) {
+            priceLabel.setText(String.valueOf(selectedCar.getSellPrice())); /*display sell price when selling*/
             buyButton.setText("Sell");
         } else {
             buyButton.setText("Buy");
         }
-        selectedCar = cars.get(carIndex);
+
 
     }
-    public void onPartClicked(List<Part> parts, int partIndex) { /* much like the CarSetUp functionality but changed the buy button to sell if it is already owned and back again if sold*/
-        selectedPart = null;
+    public void onPartClicked(List<Part> parts, int partIndex) { /* checks that a part is avalible to buy and allows it to be bought or has it up to sell*/
+
         selectedCar = null;
         fundsLabel.setText("");
+        selectedPart = parts.get(partIndex);
         updatePartStats(parts.get(partIndex));
         buyButton.setDisable(false);
-        if(parts.get(partIndex).isOwned() == true) {
+        boolean blocked = selectedPart.getBlocked();
+        if(ShopService.getOwnedParts().contains(selectedPart)) {
             buyButton.setText("Sell");
-        } else {
+            priceLabel.setText(String.format("$%s", selectedPart.getSellPrice()));
+        } else if (ShopService.getAllParts().contains(selectedPart) && !blocked){
             buyButton.setText("Buy");
+        } else {
+            buyButton.setDisable(true);
+            infoLabel.setText("You can only buy 5 of each part");
         }
-        selectedPart = parts.get(partIndex);
+
     }
     private void onBackClicked() {
         getRaceManager().onReturnToMainRequested();
@@ -150,35 +160,33 @@ public class ShopController extends ScreenController {
     public void onBuyClicked() { /*checks car or part isOwned and either buys or sells it*/
         int money = getRaceManager().getMoney();
         if (selectedCar != null) {
-            if (selectedCar.isOwned() == false && money > selectedCar.getCost()) {
+            if (!selectedCar.isOwned() && money >= selectedCar.getCost()) {
+                getRaceManager().setMoney(money - selectedCar.getCost());
                 selectedCar.buy();
                 buyButton.setDisable(true);
-                getRaceManager().setMoney(money - selectedCar.getCost());
-            } else if (selectedCar.isOwned() == true){
+            } else if (selectedCar.isOwned()){
+                getRaceManager().setMoney(money + selectedCar.getSellPrice());
                 selectedCar.sell();
                 buyButton.setDisable(true);
-                getRaceManager().setMoney(money + selectedCar.getSellPrice());
-                System.out.println(selectedCar.getSellPrice());
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
+
         } else if (selectedPart != null) {
-            if (selectedPart.isOwned() == false && money > selectedPart.getCost()) {
+            if (!ShopService.getOwnedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
+                getRaceManager().setMoney(money - selectedPart.getCost());
                 selectedPart.buy();
                 buyButton.setDisable(true);
-                getRaceManager().setMoney(money - selectedPart.getCost());
-            } else if (selectedPart.isOwned() == true){
+            } else if (ShopService.getOwnedParts().contains(selectedPart)){
+                getRaceManager().setMoney(money + selectedPart.getSellPrice());
                 selectedPart.sell();
                 buyButton.setDisable(true);
-                getRaceManager().setMoney(money + selectedPart.getSellPrice());
-                System.out.println(selectedPart.getSellPrice());
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
         }
 
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
-
         }
 
 }

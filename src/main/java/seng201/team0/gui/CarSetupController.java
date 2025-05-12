@@ -45,14 +45,16 @@ public class CarSetupController extends ScreenController {
 
     public void onBuyClicked() { /* set up buy functionality so that when a car is selected and it is unowned it will be added to owned cars and there is enough money it will be added to owned cars and removed from the list. if there is not enough money the player is alerted. money is updated to reflect the purchase */
         int money = getRaceManager().getMoney();
-        if (selectedCar != null && selectedCar.isOwned() == false && money > selectedCar.getCost()) {
+        if (selectedCar != null && !selectedCar.isOwned() && money >= selectedCar.getCost()) {
+            getRaceManager().setMoney(money - selectedCar.getCost());
             selectedCar.buy();
             buyButton.setDisable(true);
-            getRaceManager().setMoney(money - selectedCar.getCost());
+
         } else {
             fundsLabel.setText("Insufficient funds");
         }
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        continueButton.setDisable(false); /*buying at least 1 car is required to continue*/
 
 
         //links to a shop service for buying and ownership
@@ -106,6 +108,7 @@ public class CarSetupController extends ScreenController {
              */
             buyButton.setOnAction(event -> onBuyClicked());
         });
+        continueButton.setDisable(true); /*buying at least 1 car is required to continue*/
 
     }
     /*adds and removed cars from lists*/

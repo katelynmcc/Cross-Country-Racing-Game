@@ -52,7 +52,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
                             vBox
                     );
                     if (car.isOwned()) {
-                        setStyle("-fx-background-color: lightgreen;"); /* distinction between owned and unowned cars*/
+                        setStyle("-fx-background-color: pink;"); /* distinction between owned and unowned cars*/
                     } else {
                         setStyle("-fx-background-color: tan;");
                     }

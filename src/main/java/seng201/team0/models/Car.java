@@ -22,6 +22,12 @@ public class Car implements Purchasable {
     private String name;
     private final String description;/* optional so may remove later */
     private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
+    /* added these to check if a car is already fully upgraded*/
+    private static int handlingIndex;
+    private static boolean fuelIsMax;
+    private static boolean speedIsMax;
+    private static boolean handlingIsMax;
+    private static boolean reliabilityIsMax;
 
 
     /**
@@ -32,10 +38,10 @@ public class Car implements Purchasable {
         Random random = new Random();
         this.name = name;
         int difficulty = Difficulty.getDifficulty();
-        this.speed = CarService.carRandomizerInt(SPEED, difficulty, random);
+        this.speed = CarService.carRandomizerInt(SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
         this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
         this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);
-        this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random);
+        this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random, "fuelEconomy");
         this.buyPrice = CarService.priceCalculator(difficulty);
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
@@ -72,8 +78,8 @@ public class Car implements Purchasable {
     public String getHandling() {
         return handling;
     }
-    public void setHandling(String handling) {
-        this.handling = handling;
+    public void setHandling(int chosenValue) {
+        this.handling = HANDLING[chosenValue];
     }
     public double getReliability() {
         return reliability;
@@ -133,6 +139,37 @@ public class Car implements Purchasable {
     public int getSellPrice() { /* calculates sell price of a car */
         sellPrice = (int) (buyPrice * 0.7);
         return sellPrice;
+    }
+    /*checks if car is fully upgraded*/
+    public int getHandlingIndex() {
+        return handlingIndex;
+    }
+    public static void setHandlingIndex(int chosenValue) {
+        handlingIndex = chosenValue;
+    }
+    public static boolean getFuelIsMax(){
+        return fuelIsMax;
+    }
+    public static void setFuelIsMax(boolean bool){
+        fuelIsMax = bool;
+    }
+    public static boolean getSpeedIsMax(){
+        return speedIsMax;
+    }
+    public static void setSpeedIsMax(boolean bool){
+        speedIsMax = bool;
+    }
+    public static boolean getReliabilityIsMax(){
+        return reliabilityIsMax;
+    }
+    public static void setReliabilityIsMax(boolean bool){
+        reliabilityIsMax = bool;
+    }
+    public static boolean getHandlingIsMax(){
+        return handlingIsMax;
+    }
+    public static void setHandlingIsMax(boolean bool){
+        handlingIsMax = bool;
     }
 
 }
