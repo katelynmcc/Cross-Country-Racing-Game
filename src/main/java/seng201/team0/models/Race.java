@@ -15,14 +15,20 @@ public class Race { /* change based on UML */
     private int entries;
     private int prizeMoney;
     private final List<Route> routes = new ArrayList<>();
+    private final String roadImage;
 
-    public Race(String name, int duration) {
+    public Race(String name, int duration, String imageURL) {
         Random random = new Random();
         entries = random.nextInt(40) + 10;
         this.name = name;
         this.duration = duration;
         this.prizeMoney = (random.nextInt(1000) + 1500);
+        this.roadImage = imageURL;
         routes.addAll(List.of(new Route(duration, random.nextInt(4)), new Route(duration, random.nextInt(4))));
+    }
+
+    public String getImageURL() {
+        return roadImage;
     }
 
     public int getDuration() {
