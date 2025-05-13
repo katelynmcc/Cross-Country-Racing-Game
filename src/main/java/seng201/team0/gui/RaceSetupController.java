@@ -87,6 +87,7 @@ public class RaceSetupController extends ScreenController {
     }
 
     private void updateStats(Race race) {
+        background.setStyle(String.format("-fx-background-image: url('%s');", race.getImageURL()));
         durationLabel.setText(String.format("Duration: %s hours", race.getDuration()));
         entryLabel.setText(String.format("Entries: %s", race.getEntries()));
         prizeLabel.setText(String.format("1st Place Prize: $%,d", race.getPrizeMoney()));
@@ -106,16 +107,6 @@ public class RaceSetupController extends ScreenController {
                 fuel2Label.setText(String.format("Fuel Stops: %s", route.getFuelStops()));
                 diff2Label.setText(String.format("Difficulty: %s", route.getDifficulty()));
             }
-        }
-        /*changes background image based on race*/
-        if (race.getName() == "Copper Canyon") { /* changes background image base on what race is selected. needs tweaking or can be removed, but it's a proof of concept*/
-            background.setStyle("-fx-background-image: url('images/highway-stretching-across-the-desert-md(1).png');");
-        } else if (race.getName() == "Chocolate Hills"){
-            background.setStyle("-fx-background-image: url('images/plainroad.png');");
-        } else if (race.getName() == "Italian Alps") {
-            background.setStyle("-fx-background-image: url('images/scenic-country-roads-surrounded-by-nature-lg_resized_resized.png');");
-        } else {
-            background.setStyle("-fx-background-image: url('images/paved-asphalt-road-leading-to-cityscape-md.png');");
         }
     }
 
