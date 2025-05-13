@@ -28,13 +28,14 @@ public class Car implements Purchasable {
     private static boolean speedIsMax;
     private static boolean handlingIsMax;
     private static boolean reliabilityIsMax;
+    private final String carImage;
 
 
     /**
      * Constructor of Car
      * @author Hannah
      */
-    public Car(String name) {
+    public Car(String name, String imageURL) {
         Random random = new Random();
         this.name = name;
         int difficulty = Difficulty.getDifficulty();
@@ -45,7 +46,7 @@ public class Car implements Purchasable {
         this.buyPrice = CarService.priceCalculator(difficulty);
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
-        System.out.println(description);
+        this.carImage = imageURL;
     }
 
 
@@ -139,6 +140,10 @@ public class Car implements Purchasable {
     public int getSellPrice() { /* calculates sell price of a car */
         sellPrice = (int) (buyPrice * 0.7);
         return sellPrice;
+    }
+
+    public String getImage() {
+        return carImage;
     }
     /*checks if car is fully upgraded*/
     public int getHandlingIndex() {
