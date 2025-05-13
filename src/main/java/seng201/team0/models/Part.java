@@ -19,16 +19,24 @@ public class Part { /* edit later based on what is decided */
     private int amountLeft =  5;
     private int counter = 0;
     private  boolean blocked = false;
-    public Part(String name, String carFeature, double improvingValue) {
+    private String partImage;
+
+    // https://www.vecteezy.com/vector-art/55931848-shockbreaker-for-bike-with-orange-color - suspension image attribution required
+    // https://www.vecteezy.com/vector-art/7978606-vector-car-turbocharger-with-rotor-fan-isolated-on-white-background-realistic-metal-engine-turbine-icon-turbo-superchardger-for-service-or-engineering - attribution required
+    // https://creazilla.com/media/clipart/7772711/car-tire-wheel
+    // https://creazilla.com/media/clipart/27347/red-gas-can
+    // https://creazilla.com/media/clipart/28073/red-metal-toolbox
+    // https://creazilla.com/media/clipart/75440/toolbox
+    public Part(String name, String carFeature, double improvingValue, String imageURL) {
         Random random = new Random();
         this.carFeature = carFeature;
         this.name = name;
         this.improvingValue = improvingValue;
         this.cost = COST[random.nextInt(COST.length)];
         this.amountOwned = getAmountOwned();
+        this.partImage = imageURL;
         setDescription(name);
         System.out.println(description);
-
     }
 /* added buy and sell to part*/
     public void buy() {
@@ -69,6 +77,10 @@ public class Part { /* edit later based on what is decided */
         } else {
             blocked = true;
         }
+    }
+
+    public String getImageURL() {
+        return partImage;
     }
 
     public boolean getBlocked (){
