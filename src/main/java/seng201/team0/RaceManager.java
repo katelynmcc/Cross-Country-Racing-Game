@@ -45,17 +45,31 @@ public class RaceManager {
         navigator.launchSetupScreen(this);
     }
 
+    /**
+     * image urls:
+     * https://creazilla.com/media/clipart/39901/porsche-918-spyder-concept-car
+     *https://creazilla.com/media/clipart/16793/jeep
+     *https://creazilla.com/media/clipart/39899/knight-industries-two-thousand
+     * https://creazilla.com/media/clipart/19341/mclaren-570s
+     * https://creazilla.com/media/clipart/19204/dodge-challenger-hellcat
+     * @param name
+     * @param seasonLength
+     * @param difficulty
+     */
     public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
         this.name = name;
         this.seasonLength = seasonLength;
         this.racesEntered = 0;
         this.difficulty = DIFFICULTY[difficulty];
-        this.defaultCars.addAll(List.of(new Car("Toyota MR2"), new Car("Mazda Miata"), new Car("Jeep Cherokee"),
-                new Car("Ferrari F40"), new Car("Ford Mustang")));
-        this.defaultParts.addAll(List.of(new Part("Suspension", "reliability", .2),   /* needs to be able to handle different data types also may need different print statements that include units. */
-                new Part("Fuel Tank", "fuel economy", 100),
-                new Part("Turbo Boost", "top speed", 60),
-                new Part("Tires", "handling", 1)));
+        this.defaultCars.addAll(List.of(new Car("Toyota MR2", "/images/toyota.png"),
+                new Car("Mazda Miata", "/images/mazda.png"),
+                new Car("Jeep Cherokee", "/images/jeep.png"),
+                new Car("Ferrari F40", "/images/ferrari.png"),
+                new Car("Ford Mustang", "/images/ford.png")));
+        this.defaultParts.addAll(List.of(new Part("Suspension", "reliability", .2, "/images/suspension.png"),   /* needs to be able to handle different data types also may need different print statements that include units. */
+                new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
+                new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
+                new Part("Tires", "handling", 1, "/images/tire.png")));
         navigator.launchCarSetupScreen(this);
         ShopService.setAllCars(defaultCars); /* calls ShopService to set allCars and allParts and initialize*/
         ShopService.setAllParts(defaultParts);
@@ -77,11 +91,11 @@ public class RaceManager {
 
     public void setupRace() {
         this.defaultRaces.clear();
-        this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14),
-                new Race("Italian Alps", 7),
-                new Race("Serengeti Plains", 11),
-                new Race("Chocolate Hills", 4),
-                new Race("Copper Canyon",9)));
+        this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14, "/images/desert_road.png"),
+                new Race("Italian Alps", 7, "/images/hilly_road.png"),
+                new Race("Serengeti Plains", 11, "/images/plain_road.png"),
+                new Race("Chocolate Hills", 4, "/images/hilly_road.png"),
+                new Race("Copper Canyon",9, "/images/desert_road.png")));
         navigator.launchRaceSetupScreen(this);
     }
 
