@@ -1,5 +1,6 @@
 package seng201.team0.gui;
 
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -30,10 +31,10 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                     HBox hBox = new HBox(5);
                     // Add a 'hero' image of a rocket
                     // Rocket emoji taken from: https://creazilla.com/media/clipart/3172319/gears
-                    ImageView imageView = new ImageView("/images/gears.png");
+                    ImageView imageView = new ImageView(part.getImageURL());
                     imageView.setPreserveRatio(true);
-                    imageView.setFitWidth(50);
-                    imageView.setFitHeight(50);
+                    imageView.setFitWidth(60);
+                    imageView.setFitHeight(60);
 
                     // Add an inner VBox to hold rocket info
                     VBox vBox = new VBox(5);
@@ -56,6 +57,7 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                     } else {
                         setStyle("-fx-background-color: pink;");
                     }
+                    hBox.setAlignment(Pos.CENTER_LEFT);
 
                     setGraphic(hBox);
                 }
