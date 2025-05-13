@@ -31,9 +31,9 @@ public class Route {
         diffStat += terrain;
         diffStat += distance / 500;
         return switch (diffStat) {
-            case 0 -> "Easy";
-            case 1, 2, 3 -> "Moderate";
-            case 4, 5, 6 -> "Extreme";
+            case 0, 1 -> "Easy";
+            case 2, 3, 4 -> "Moderate";
+            case 5, 6 -> "Extreme";
             default -> "Unknown";
         };
     }
