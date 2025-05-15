@@ -73,6 +73,8 @@ public class RaceSetupController extends ScreenController {
     private Label sPrizeLabel;
     @FXML
     private Label sRouteLabel;
+    @FXML
+    private Button goRaceButton;
     private final List<Race> races = getRaceManager().getDefaultRaces();
     private int selectedRaceIndex = -1;
     private Race selectedRace;
@@ -167,6 +169,11 @@ public class RaceSetupController extends ScreenController {
             routeButtons.get(i).setOnAction(event -> onSelectRouteClicked(routeButtons, buttonIndex));
         }
         updateCarStats(GarageController.getSelectedRaceCar());
+        goRaceButton.setOnAction(event -> onGoRaceButtonClicked());
+    }
+
+    public void onGoRaceButtonClicked() {
+        getRaceManager().startRace(selectedRace, selectedRoute);
     }
 
     @Override
