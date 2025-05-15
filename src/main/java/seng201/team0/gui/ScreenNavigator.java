@@ -6,6 +6,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import seng201.team0.RaceManager;
+import seng201.team0.models.Car;
+import seng201.team0.models.Race;
+import seng201.team0.models.Route;
+import seng201.team0.services.RaceService;
 
 import java.io.IOException;
 
@@ -82,6 +86,13 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public RaceController launchRaceScreen(RaceManager raceManager, Race race, Route route, Car car) {
+        //RaceService raceService = new RaceService(race, route, car);
+        RaceController controller = new RaceController(raceManager, race, route, car);
+        launchScreen(controller);
+        return controller;
+        //controller.getRaceService().startRace();
+    }
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.
