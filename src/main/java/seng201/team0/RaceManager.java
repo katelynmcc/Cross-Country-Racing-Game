@@ -1,9 +1,13 @@
 package seng201.team0;
 
+import seng201.team0.gui.RaceController;
+import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
+import seng201.team0.models.Route;
+import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
 
 import java.util.ArrayList;
@@ -27,6 +31,7 @@ public class RaceManager {
     private final List<Part> defaultParts = new ArrayList<>();
     private final ScreenNavigator navigator;
     private final List<Race> defaultRaces = new ArrayList<>();
+    private Car raceCar;
 
     /**
      * Creates a new RaceManager, with default cars, parts, and races always present.
@@ -78,6 +83,7 @@ public class RaceManager {
 
     public void onCarSetupComplete(List<Car> cars) {
         ownedCars = cars;
+        raceCar = cars.getFirst();
         navigator.launchMainScreen(this);
     }
 
@@ -102,6 +108,12 @@ public class RaceManager {
     public void onReturnToMainRequested() {
         navigator.launchMainScreen(this);
         //
+    }
+
+    public void startRace(Race race, Route route) {
+      RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
+      controller.getRaceService().startRace();
+      //start race from here
     }
 
     public String getName() {return name;}
