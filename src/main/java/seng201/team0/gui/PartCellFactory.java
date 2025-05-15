@@ -52,11 +52,13 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                             imageView,
                             vBox
                     );
+                    /*
                     if (!ShopService.getUnownedParts().contains(part)) {
-                        setStyle("-fx-background-color: tan;"); /* distinction between owned and unowned parts*/
+                        setStyle("-fx-background-color: tan;"); /* distinction between owned and unowned parts
                     } else {
                         setStyle("-fx-background-color: pink;");
                     }
+                    */
                     hBox.setAlignment(Pos.CENTER_LEFT);
 
                     setGraphic(hBox);
