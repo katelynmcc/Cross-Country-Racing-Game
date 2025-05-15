@@ -1,13 +1,13 @@
 package seng201.team0;
 
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 import seng201.team0.gui.RaceController;
-import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
-import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
 
 import java.util.ArrayList;
@@ -112,7 +112,11 @@ public class RaceManager {
 
     public void startRace(Race race, Route route) {
       RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
-      controller.getRaceService().startRace();
+      PauseTransition pause = new PauseTransition(Duration.millis(100));
+      pause.setOnFinished(event -> {
+          controller.getRaceService().startRace();
+      });
+      pause.play();
       //start race from here
     }
 
