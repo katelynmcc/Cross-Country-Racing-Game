@@ -56,7 +56,7 @@ public class UserSetupController extends ScreenController {
                 //button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
                 button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: yellowgreen;");
             } else {
-                button.setStyle("-fx-background-color: tan;");
+                button.setStyle("-fx-background-color: white;");
             }
         });
     }
