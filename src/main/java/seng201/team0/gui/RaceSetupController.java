@@ -129,12 +129,15 @@ public class RaceSetupController extends ScreenController {
                 button.setStyle("-fx-background-color: grey;");
             }
         });
+        route1Button.setDisable(false);
+        route2Button.setDisable(false);
         routeButtons.forEach(button -> { button.setStyle("-fx-background-color: grey;"); });
         }
 
     private void onSelectRouteClicked(List<Button> routeButtons, int routeIndex) {
         selectedRace = races.get(selectedRaceIndex);
         selectedRoute = selectedRace.getRoute(routeIndex);
+        goRaceButton.setDisable(false);
         updateRaceStats(selectedRace, selectedRoute);
         routeButtons.forEach(button -> {
             if (button == routeButtons.get(routeIndex)) {
@@ -168,7 +171,10 @@ public class RaceSetupController extends ScreenController {
             int buttonIndex = i; // variables used within lambdas must be final
             routeButtons.get(i).setOnAction(event -> onSelectRouteClicked(routeButtons, buttonIndex));
         }
-        updateCarStats(GarageController.getSelectedRaceCar());
+        updateCarStats(getRaceManager().getRaceCar());
+        route1Button.setDisable(true);
+        route2Button.setDisable(true);
+        goRaceButton.setDisable(true);
         goRaceButton.setOnAction(event -> onGoRaceButtonClicked());
     }
 
