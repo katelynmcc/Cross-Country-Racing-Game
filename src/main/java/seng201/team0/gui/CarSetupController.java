@@ -64,13 +64,13 @@ public class CarSetupController extends ScreenController {
     }
 
     public void onCarClicked(List<Car> cars, int carIndex) {
+        buyButton.setDisable(true);
         updateCarStats(cars.get(carIndex));
-        selectedCar = null; /* prevents multiple cars being selected at once */
+        selectedCar = cars.get(carIndex);
         fundsLabel.setText(""); /* removes insufficient funds alert when a new item is selected */
-        if (ShopService.getOwnedCars().size() < 3 ) { /* prevents player from buying more than 3 cars*/
+        if (ShopService.getOwnedCars().size() < 3 && !ShopService.getOwnedCars().contains(selectedCar)) { /* prevents player from buying more than 3 cars*/
             buyButton.setDisable(false);
         }
-        selectedCar = cars.get(carIndex);
         }
 
     public void updateCarStats(Car car) {
@@ -93,14 +93,14 @@ public class CarSetupController extends ScreenController {
          */
         // Initializing the ListView
         carList.setCellFactory(new CarCellFactory());
-        carList.setItems(ShopService.getUnownedCars());/*changed to go through shopService*/
+        carList.setItems(ShopService.getAllcars());/*changed to go through shopService*/
 
         // Handling user input with ListViews
         // By default a user can only select one item, though we can allow multiple with
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            onCarClicked(ShopService.getUnownedCars(), carList.getSelectionModel().getSelectedIndices().getFirst());/*changed to go through shopService*/
+            onCarClicked(ShopService.getAllcars(), carList.getSelectionModel().getSelectedIndices().getFirst());/*changed to go through shopService*/
 
             /**
              * next is assigning buttons to their functions

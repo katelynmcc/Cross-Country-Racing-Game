@@ -128,6 +128,8 @@ public class RaceManager {
     public void setMoney(int money) { /* set money*/
         this.money = money;
     }
+    public Car getRaceCar() {return raceCar;}
+    public void setRaceCar(Car raceCar) {this.raceCar = raceCar;}
 
     public int getSeasonLength() {
         return seasonLength;

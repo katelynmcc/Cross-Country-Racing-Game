@@ -2,6 +2,7 @@ package seng201.team0.gui;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import seng201.team0.RaceManager;
@@ -22,6 +23,7 @@ public class ShopController extends ScreenController {
     public Label fundsLabel;
     @FXML
     public Label infoLabel;
+    public Button sellButton;
     @FXML
     private Button backButton;
     @FXML
@@ -51,6 +53,8 @@ public class ShopController extends ScreenController {
 /* to keep track of what is selected*/
     private  Car selectedCar;
     private Part selectedPart;
+    private int selectedCarIndex;
+
 
 
     public ShopController(RaceManager raceManager) { super(raceManager); }
@@ -59,13 +63,15 @@ public class ShopController extends ScreenController {
         selectedPart = null;
         fundsLabel.setText("");
         selectedCar = cars.get(carIndex);
+        selectedCarIndex = carIndex;
         updateCarStats(selectedCar);
-        buyButton.setDisable(false);
         if(cars.get(carIndex).isOwned()) {
             priceLabel.setText(String.valueOf(selectedCar.getSellPrice())); /*display sell price when selling*/
-            buyButton.setText("Sell");
+            sellButton.setDisable(false);
+            buyButton.setDisable(true);
         } else {
-            buyButton.setText("Buy");
+            buyButton.setDisable(false);
+            sellButton.setDisable(true);
         }
 
 
@@ -79,10 +85,10 @@ public class ShopController extends ScreenController {
         buyButton.setDisable(false);
         boolean blocked = selectedPart.getBlocked();
         if(ShopService.getOwnedParts().contains(selectedPart)) {
-            buyButton.setText("Sell");
+            sellButton.setDisable(false);
             priceLabel.setText(String.format("$%s", selectedPart.getSellPrice()));
         } else if (ShopService.getAllParts().contains(selectedPart) && !blocked){
-            buyButton.setText("Buy");
+            buyButton.setDisable(false);
         } else {
             buyButton.setDisable(true);
             infoLabel.setText("You can only buy 5 of each part");
@@ -142,6 +148,8 @@ public class ShopController extends ScreenController {
             onPartClicked(ShopService.getAllParts(), partList.getSelectionModel().getSelectedIndices().getFirst());
         });
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        buyButton.setDisable(true);
+        sellButton.setDisable(true);
     }
 
     @Override
@@ -157,17 +165,14 @@ public class ShopController extends ScreenController {
     public void setSelectedCar(Car car) {
         this.selectedCar = car;
     }
-    public void onBuyClicked() { /*checks car or part isOwned and either buys or sells it*/
-        int money = getRaceManager().getMoney();
+    public void onBuyClicked() {
+        int money = getRaceManager().getMoney();/*checks car or part isOwned and either buys or sells it*/
         if (selectedCar != null) {
             if (!selectedCar.isOwned() && money >= selectedCar.getCost()) {
                 getRaceManager().setMoney(money - selectedCar.getCost());
                 selectedCar.buy();
                 buyButton.setDisable(true);
-            } else if (selectedCar.isOwned()){
-                getRaceManager().setMoney(money + selectedCar.getSellPrice());
-                selectedCar.sell();
-                buyButton.setDisable(true);
+                onCarClicked(ShopService.getAllcars(), selectedCarIndex);
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
@@ -177,10 +182,6 @@ public class ShopController extends ScreenController {
                 getRaceManager().setMoney(money - selectedPart.getCost());
                 selectedPart.buy();
                 buyButton.setDisable(true);
-            } else if (ShopService.getOwnedParts().contains(selectedPart)){
-                getRaceManager().setMoney(money + selectedPart.getSellPrice());
-                selectedPart.sell();
-                buyButton.setDisable(true);
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
@@ -189,4 +190,24 @@ public class ShopController extends ScreenController {
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
         }
 
+    public void onSellClicked(ActionEvent actionEvent) {
+        int money = getRaceManager().getMoney();
+        if (selectedCar != null) {
+            if (selectedCar.isOwned()){
+                getRaceManager().setMoney(money + selectedCar.getSellPrice());
+                selectedCar.sell();
+                sellButton.setDisable(true);
+                onCarClicked(ShopService.getAllcars(), selectedCarIndex);
+            }
+
+        } else if (selectedPart != null) {
+             if (ShopService.getOwnedParts().contains(selectedPart)){
+                getRaceManager().setMoney(money + selectedPart.getSellPrice());
+                selectedPart.sell();
+                buyButton.setDisable(true);
+        }
+
+    }
+        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+}
 }
