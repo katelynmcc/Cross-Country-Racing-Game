@@ -10,7 +10,7 @@ public class Car implements Purchasable {
     private boolean owned = false;
     private int speed;
     private String handling;
-    private double reliability; /* might change to double */
+    private int reliability; /* might change to double */
     private int fuelEconomy;
     private int buyPrice;
     private int sellPrice;
@@ -18,9 +18,10 @@ public class Car implements Purchasable {
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
-    private static final double[] RELIABILITY = {0.5, 0.6, 0.7, 0.8, 0.9};
+    private static final int[] RELIABILITY = {5, 4, 4, 3, 3, 3, 2, 2, 1};
     private String name;
-    private final String description;/* optional so may remove later */
+    private boolean isBroken;
+    private String description;/* optional so may remove later */
     private ArrayList<String> upgrades = new ArrayList<>(); /* for storing upgrades. not sure if this is the best way, but we can figure out later */
     /* added these to check if a car is already fully upgraded*/
     private static int handlingIndex;
@@ -30,6 +31,21 @@ public class Car implements Purchasable {
     private static boolean reliabilityIsMax;
     private final String carImage;
 
+
+    public Car() {
+        Random random = new Random();
+        this.name = "Another Racer's cool car";
+        int difficulty = 1;
+        this.speed = CarService.carRandomizerInt(SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
+        this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
+        this.reliability = CarService.carRandomizerInt(RELIABILITY, difficulty, random, "reliability");
+        this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random, "fuelEconomy");
+        this.buyPrice = CarService.priceCalculator(difficulty);
+        this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
+                , name, speed, handling, fuelEconomy);
+        this.isBroken = false;
+        this.carImage = "/images/car.png";
+    }
 
     /**
      * Constructor of Car
@@ -41,11 +57,11 @@ public class Car implements Purchasable {
         int difficulty = Difficulty.getDifficulty();
         this.speed = CarService.carRandomizerInt(SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
         this.handling = CarService.carRandomizerString(HANDLING, difficulty, random);
-        this.reliability = CarService.carRandomizerDouble(RELIABILITY, difficulty, random);
+        this.reliability = CarService.carRandomizerInt(RELIABILITY, difficulty, random, "reliability");
         this.fuelEconomy = CarService.carRandomizerInt(FUEL_ECONOMY, difficulty, random, "fuelEconomy");
         this.buyPrice = CarService.priceCalculator(difficulty);
-        this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
-                , name, speed, handling, fuelEconomy);
+        setDescription();
+        this.isBroken = false;
         this.carImage = imageURL;
     }
 
@@ -63,6 +79,18 @@ public class Car implements Purchasable {
         CarSetupController.removeOwnedCar(this); /* when cars are sold the lists are updated accordingly*/
         CarSetupController.addUnownedCar(this);
         //should change car status to unowned and remove the car from the RaceManager ownedCars list
+    }
+
+    public void setDescription(Car this) {
+        if (this.isBroken) {
+            this.description = String.format("This %s is currently broken and needs repair. It is usually a racing car " +
+                            "with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank."
+                    , name, speed, handling, fuelEconomy);
+        } else {
+            this.description = String.format("%s is a racing car with a top speed of %s, %s handling, " +
+                            "and a fuel efficiency of %skm per tank. Oosh! What a car..."
+                    , name, speed, handling, fuelEconomy);
+        }
     }
 
     public String getDescription() {
@@ -86,21 +114,25 @@ public class Car implements Purchasable {
         return reliability;
     }
     public String getReliabilityString() {
-        if (reliability < 0.6) {
+        if (reliability >= 5) {
             return "Poor";
-        } else if (reliability == 0.6) {
+        } else if (reliability == 4) {
             return "Okay";
-        } else if (reliability == 0.7){
+        } else if (reliability == 3){
             return "Good";
-        } else if (reliability == 0.8){
+        } else if (reliability == 2){
             return "Great";
-        } else if (reliability > 0.8) {
+        } else if (reliability >= 1) {
             return "Excellent";
         } else {
             return "Unknown";
         }
     }
-    public void setReliability(double reliability) {
+
+    public void setBroken(boolean broken) {
+        this.isBroken = broken;
+    }
+    public void setReliability(int reliability) {
         this.reliability = reliability;
     }
     public int getFuelEconomy() {
