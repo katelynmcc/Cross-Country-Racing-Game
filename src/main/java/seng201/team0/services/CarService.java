@@ -30,11 +30,16 @@ public class CarService {
             Car.setFuelIsMax(false);
         } else if (array[chosenValue] == array[8] && feature == "speed") {
             Car.setSpeedIsMax(true);
-            System.out.println(true);
-        } else {
+           // System.out.println(true);
+        } else if (feature == "speed"){
             Car.setSpeedIsMax(false);
-            System.out.println(false);
+           // System.out.println(false);
+        } else if (array[chosenValue] == array[4] && feature == "reliability"){
+            Car.setReliabilityIsMax(true);
+        } else {
+            Car.setReliabilityIsMax(false);
         }
+
         statCounter += chosenValue;
         return array[chosenValue];
     }
