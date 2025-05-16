@@ -129,9 +129,9 @@ public class RaceService {
                 Random random = new Random();
                 System.out.println(String.format("%s & %s > %s numEvents: %s", !hasBrokenDown ? "True" : "Breakable",
                         distanceProgress, (distanceProgress / car.getReliability()) * numOfEvents, numOfEvents));
-                if (!hasBrokenDown && (distanceProgress > (distanceProgress / car.getReliability()) * numOfEvents)) {
+                if (!hasBrokenDown && (distanceProgress > (route.getDistance() / car.getReliability()) * numOfEvents)) {
                     numOfEvents++;
-                    if (random.nextInt(11) == 1) {
+                    if (random.nextInt(11) <= 3) {
                         hasBrokenDown = true;
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> {carBreaksDown.run();});
