@@ -127,7 +127,7 @@ public class GarageController extends ScreenController {
         }
         updatePartOwnedLabels();
         updateOwnedCarButtons();
-        selectedRaceCar = ShopService.getOwnedCars().getFirst(); /*sets default racecar to first owned car so that race can be opened without opening garage first*/
+        selectedRaceCar = getRaceManager().getRaceCar(); /*sets default racecar to first owned car so that race can be opened without opening garage first*/
         setSelectedRaceCar(selectedRaceCar);
 
     }
