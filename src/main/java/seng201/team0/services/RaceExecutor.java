@@ -1,4 +1,4 @@
-package seng201.team0.services;
+/*package seng201.team0.services;
 
 import javafx.application.Platform;
 
@@ -21,12 +21,7 @@ public class RaceExecutor {
     }
 
     public void addScheduledTask(Runnable Task, long delay, TimeUnit unit) {
-        try {
-            Thread.sleep(200);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        Platform.runLater(Task);
+        executor.schedule(Task, delay, unit);
     }
 
     public ScheduledExecutorService getExecutor() {
@@ -39,3 +34,5 @@ public class RaceExecutor {
         executor.shutdown();
     }
 }
+
+ */
