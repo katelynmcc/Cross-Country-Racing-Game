@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -74,7 +75,7 @@
             <Insets bottom="70.0" left="50.0" right="50.0" top="10.0" />
          </GridPane.margin>
          <children>
-            <Label alignment="CENTER" style="-fx-background-color: #FFFFFFB3; -fx-background-radius: 3;" text="Press GO to start racing" textAlignment="CENTER" visible="false" wrapText="true">
+            <Label fx:id="notificationLabel" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #FFFFFFB3; -fx-background-radius: 3;" text="Press GO to start racing" textAlignment="CENTER" visible="false" wrapText="true">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
@@ -82,7 +83,20 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
                </VBox.margin>
             </Label>
-            <Button fx:id="goButton" mnemonicParsing="false" text="Button" visible="false" />
+            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button fx:id="noButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="No thanks" visible="false">
+                     <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="yesButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Fill me up!" visible="false">
+                     <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
          </children>
       </VBox>
       <Label fx:id="distanceLabel" style="-fx-background-color: #FFFFFFB3; -fx-background-radius: 3;" text="###km travelled" textAlignment="CENTER" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
