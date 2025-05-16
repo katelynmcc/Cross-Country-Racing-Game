@@ -13,8 +13,6 @@ import seng201.team0.models.Route;
 import seng201.team0.services.RaceService;
 //import seng201.team0.services.RacerThread;
 
-import java.util.Observable;
-import java.util.Observer;
 
 public class RaceController extends ScreenController implements RaceListener {
 
@@ -38,13 +36,17 @@ public class RaceController extends ScreenController implements RaceListener {
     @FXML
     private Label timeLeftLabel;
     @FXML
-    private Button goButton;
+    private Button yesButton;
+    @FXML
+    private Button noButton;
     @FXML
     private Label distanceLabel;
+    @FXML
+    private Label notificationLabel;
 
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.raceService = new RaceService(race, route, car, this);
+        this.raceService = new RaceService(raceManager, race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
         this.route = route;
@@ -73,18 +75,17 @@ public class RaceController extends ScreenController implements RaceListener {
 
     @Override
     public void onDistanceUpdate(double distanceProgress) {
-        if (distanceProgress > 1) {
-            raceProgressBar.setProgress(distanceProgress);
-           // System.out.println("Race progress: " + distanceProgress);
+        if (distanceProgress/route.getDistance() > 1) {
+            raceProgressBar.setProgress(1);
             distanceLabel.setText(String.format("%1$skm travelled out of %1$skm", route.getDistance()));
-            goButton.setVisible(true);
-            goButton.setText("See results");
+            yesButton.setVisible(true);
+            yesButton.setText("See results");
             //in future will automatically open race end stat screen
-            goButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
+            yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
         } else {
-            raceProgressBar.setProgress(distanceProgress);
-            System.out.println("Race progress: " + distanceProgress);
-            distanceLabel.setText(String.format("%,dkm travelled out of %,dkm", (int) (distanceProgress * route.getDistance()), route.getDistance()));
+            raceProgressBar.setProgress(distanceProgress/route.getDistance());
+            //System.out.println("Race progress: " + distanceProgress);
+            distanceLabel.setText(String.format("%,dkm travelled out of %,dkm", (int) distanceProgress, route.getDistance()));
         }
     }
 
@@ -98,6 +99,80 @@ public class RaceController extends ScreenController implements RaceListener {
         timeLabel.setText(String.format("Time Passed: %d:%02d hours%n", timePassed / 60, timePassed % 60));
         timeLeftLabel.setText(String.format("Time Left: %d:%02d hours%n", race.getDuration() - (timePassed / 60), (race.getDuration() * 60 - timePassed) % 60));
     }
+
+    @Override
+    public void noFuel() {
+        notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
+        notificationLabel.setVisible(true);
+        fuelLabel.setText("Fuel: empty!");
+    }
+
+    @Override
+    public void askForRefuel(double distanceProgress) {
+        showNotifications();
+        notificationLabel.setText(String.format("A fuel Stop!\nThe next fuel stop is %skm away\n\nWould you like to fuel up now?", 300 - (distanceProgress % 300)));
+        yesButton.setText("Fill me up!");
+        yesButton.setOnAction(event -> {
+            getRaceService().refuel();
+            hideNotifications();
+        });
+        noButton.setText("No thanks");
+        noButton.setOnAction(event -> {
+            getRaceService().noAction();
+            hideNotifications();
+        });
+    }
+
+    @Override
+    public void notifyNoFuel() {
+        showNotifications();
+        noButton.setVisible(false);
+        notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
+        fuelLabel.setText("Fuel: empty!");
+        yesButton.setText("See results");
+        yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
+    }
+
+    @Override
+    public void carBreaksDown() {
+        showNotifications();
+        notificationLabel.setText("""
+                Uh Oh! Your car broke down...
+                You can pay for repairs and continue racing, or you can forfeit this race.
+                Repairs [ Cost: $500\tTime: 30 minutes ]""");
+        noButton.setText("Give up");
+        noButton.setOnAction(event -> {
+            getRaceManager().onReturnToMainRequested();});
+        yesButton.setText("Fix my car");
+        yesButton.setOnAction(event -> {
+            getRaceService().fixCar();
+            hideNotifications();
+        });
+
+    }
+
+    @Override
+    public void insufficientFunds() {
+        showNotifications();
+        notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
+        noButton.setVisible(false);
+        yesButton.setText("OK");
+        yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
+    }
+
+    private void hideNotifications() {
+        yesButton.setVisible(false);
+        noButton.setVisible(false);
+        notificationLabel.setVisible(false);
+    }
+
+    private void showNotifications() {
+        notificationLabel.setVisible(true);
+        yesButton.setVisible(true);
+        noButton.setVisible(true);
+    }
+
+
 
 
 }
