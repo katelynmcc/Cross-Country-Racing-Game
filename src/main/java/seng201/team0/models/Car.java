@@ -18,7 +18,7 @@ public class Car implements Purchasable {
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
-    private static final int[] RELIABILITY = {5, 4, 4, 3, 3, 3, 2, 2, 1};
+    private static final int[] RELIABILITY = {5, 5, 4, 4, 3, 3, 2, 2, 1};
     private String name;
     private boolean isBroken;
     private String description;/* optional so may remove later */
