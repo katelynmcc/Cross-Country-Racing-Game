@@ -70,6 +70,7 @@ public class Route {
     public String getDifficulty() {
         return difficulty;
     }
+    public int getTerrain() { return terrain; }
 
 
 }
