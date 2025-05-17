@@ -51,7 +51,7 @@ public class Part { /* edit later based on what is decided */
         this.owned = false;
         removeOwnedPart(this);
         addUnownedPart(this);
-
+        this.amountOwned -= 1;
         //should change car status to unowned and remove the car from the RaceManager ownedCars list
     }
     public void use() { /*handles upgrading a car*/
@@ -131,6 +131,9 @@ public class Part { /* edit later based on what is decided */
     /*added: isOwned, list adders and removers, sellPrice handling*/
     public int getAmountOwned() {
         return amountOwned;
+    }
+    public void setAmountOwned(int amountOwned) {
+        this.amountOwned = amountOwned;
     }
     public static void addUnownedPart(Part part) {
         ShopService.getUnownedParts().add(part);

@@ -89,38 +89,36 @@ public class Car implements Purchasable {
     public void setSpeed(int chosenValue) {
         this.speed = SPEED[chosenValue];
         setSpeedIndex(chosenValue);
-        setSpeedIsMax(speed);
+        if (speedIndex == 8) {
+            setSpeedIsMax(true);
+        } else {
+            setSpeedIsMax(false);
+        }
         }
     public int getSpeedIndex(){return speedIndex;}
     public void setSpeedIndex(int chosenValue) {this.speedIndex = chosenValue;}
     public boolean getSpeedIsMax(){return speedIsMax;}
-    public void setSpeedIsMax(int speed){
-        if (speedIndex == 8) {
-            this.speedIsMax = true;
-            this.upgradable = false;
-        } else {
-            this.speedIsMax = false;
-            this.upgradable = true;
-        }
+    public void setSpeedIsMax(boolean speed){
+        this.speedIsMax = speed;
+        this.upgradable = !speed;
     }
 
     public String getHandling() {return handling;}
     public void setHandling(int chosenValue) {
         this.handling = HANDLING[chosenValue];
         setHandlingIndex(chosenValue);
-        setHandlingIsMax(handling);
+        if (handlingIndex == 4) {
+            setHandlingIsMax(true);
+        } else {
+            setHandlingIsMax(false);
+        }
         }
     public int getHandlingIndex() {return handlingIndex;}
     public void setHandlingIndex(int chosenValue) {this.handlingIndex = chosenValue;}
     public boolean getHandlingIsMax(){return handlingIsMax;}
-    public void setHandlingIsMax(String handling){
-        if (handlingIndex == 4) {
-            this.handlingIsMax = true;
-            this.upgradable = false;
-        } else {
-            this.handlingIsMax = false;
-            this.upgradable = true;
-        }
+    public void setHandlingIsMax(boolean handling){
+        this.handlingIsMax = handling;
+        this.upgradable = !handling;
     }
     public int getReliability() {return reliability;}
     public String getReliabilityString() {
@@ -141,39 +139,37 @@ public class Car implements Purchasable {
     public void setReliability(int chosenValue) {
         this.reliability = RELIABILITY[chosenValue];
         setReliabilityIndex(chosenValue);
-        setReliabilityIsMax(reliability);
+        if (reliabilityIndex == 8) {
+            setReliabilityIsMax(true);
+        } else {
+            setReliabilityIsMax(false);
+        }
         }
     public int getReliabilityIndex() {return reliabilityIndex;}
     public void setReliabilityIndex(int chosenValue) {this.reliabilityIndex = chosenValue;}
     public boolean getReliabilityIsMax(){return reliabilityIsMax;}
-    public void setReliabilityIsMax(int reliability){
-        if (reliabilityIndex == 8) {
-            this.reliabilityIsMax = true;
-            this.upgradable = false;
-        } else {
-            this.reliabilityIsMax = false;
-            this.upgradable = true;
-        }
+    public void setReliabilityIsMax(boolean reliability){
+        this.reliabilityIsMax = reliability;
+        this.upgradable = !reliability;
+
     }
 
     public int getFuelEconomy() {return fuelEconomy;}
     public void setFuelEconomy(int chosenValue) {
         this.fuelEconomy = FUEL_ECONOMY[chosenValue];
         setFuelIndex(chosenValue);
-        setFuelIsMax(fuelEconomy);
+        if (fuelIndex == 8) {
+            setFuelIsMax(true);
+        } else {
+            setFuelIsMax(false);
+        }
         }
     public int getFuelIndex() {return fuelIndex;}
     public void setFuelIndex(int chosenValue) {this.fuelIndex = chosenValue;}
     public boolean getFuelIsMax(){return fuelIsMax;}
-    public void setFuelIsMax(int fuelEconomy){
-        if (fuelIndex == 8){
-            this.fuelIsMax = true;
-            this.upgradable = false;
-
-        } else {
-            this.fuelIsMax = false;
-            this.upgradable = true;
-        }
+    public void setFuelIsMax(boolean fuelEconomy){
+        this.fuelIsMax = fuelEconomy;
+        this.upgradable = !fuelEconomy;
     }
 
     public void setBroken(boolean broken) {this.isBroken = broken;}
