@@ -21,7 +21,14 @@ public class Car implements Purchasable {
     private static final int[] RELIABILITY = {5, 5, 4, 4, 3, 3, 2, 2, 1};
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
 
-
+    public Car(String name, int speed, String handling, int reliability, int fuelEconomy, int buyPrice) {
+        this.name = name;
+        this.handling = handling;
+        this.reliability = reliability;
+        this.fuelEconomy = fuelEconomy;
+        this.buyPrice = buyPrice;
+        this.carImage = "/images/car.png";
+    }
     public Car() {
         Random random = new Random();
         this.name = "Another Racer's cool car";

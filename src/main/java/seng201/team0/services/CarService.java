@@ -34,7 +34,6 @@ public class CarService {
             car.setReliability(chosenValue);
         }
         statCounter += chosenValue;
-        System.out.println(array[chosenValue]);
         return array[chosenValue];
     }
 
@@ -56,7 +55,6 @@ public class CarService {
         }
         int chosenValue = lower + random.nextInt(upper - lower);
         car.setHandlingIndex(chosenValue);
-        System.out.println(array[chosenValue]);
         statCounter += chosenValue;
         car.setHandlingIndex(chosenValue);
         return array[chosenValue];
