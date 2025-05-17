@@ -43,8 +43,7 @@ public class Part { /* edit later based on what is decided */
         this.amountOwned += 1;
         addOwnedPart(this);
         removeUnownedPart(this);
-        this.amountLeft -= 1;
-        checkAmount(this);
+
         //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
     }
 
@@ -52,7 +51,7 @@ public class Part { /* edit later based on what is decided */
         this.owned = false;
         removeOwnedPart(this);
         addUnownedPart(this);
-        this.amountLeft += 1;
+
         //should change car status to unowned and remove the car from the RaceManager ownedCars list
     }
     public void use() { /*handles upgrading a car*/

@@ -6,8 +6,9 @@ import java.util.Objects;
 import java.util.Random;
 
 public class CarService {
-    static int statCounter = 0;
-    public static int carRandomizerInt(int[] array, int difficulty, Random random, String feature) { /*added feature ro check for upgrades*/
+    private static int statCounter = 0;
+
+    public static int carRandomizerInt(Car car, int[] array, int difficulty, Random random, String feature) { /*added feature ro check for upgrades*/
         int len = array.length;
         int sectionSize = len / 2;
         int middle = len / 4;
@@ -25,26 +26,19 @@ public class CarService {
         }
         int chosenValue = lower + random.nextInt(upper - lower);
         System.out.println(chosenValue);
-        if (array[chosenValue] == 700 && Objects.equals(feature, "fuelEconomy")) { /*checks if it is already at the best value*/
-            Car.setFuelIsMax(true);
-        } else if (Objects.equals(feature, "fuelEconomy")){
-            Car.setFuelIsMax(false);
-        } else if (array[chosenValue] == 250 && Objects.equals(feature, "speed")) {
-            Car.setSpeedIsMax(true);
-           // System.out.println(true);
-        } else if (feature == "speed"){
-            Car.setSpeedIsMax(false);
-           // System.out.println(false);
-        } else if (array[chosenValue] == array[4] && feature == "reliability"){
-            Car.setReliabilityIsMax(true);
-        } else {
-            Car.setReliabilityIsMax(false);
+        if (Objects.equals(feature, "fuelEconomy")) { /*checks if it is already at the best value*/
+            car.setFuelEconomy(chosenValue);
+        }else if (Objects.equals(feature, "speed")){
+            car.setSpeed(chosenValue);
+        } else if (Objects.equals(feature, "reliability")){
+            car.setReliability(chosenValue);
         }
         statCounter += chosenValue;
         System.out.println(array[chosenValue]);
         return array[chosenValue];
     }
-    public static double carRandomizerDouble(double[] array, int difficulty, Random random) {
+
+    public static String carRandomizerString(Car car, String[] array, int difficulty, Random random) {
         int len = array.length;
         int sectionSize = len / 2;
         int middle = len / 4;
@@ -61,40 +55,10 @@ public class CarService {
             lower = 0;
         }
         int chosenValue = lower + random.nextInt(upper - lower);
-        if (array[chosenValue] == array[4]) { /*checks if it is already at the best value*/
-            Car.setReliabilityIsMax(true);
-        } else {
-            Car.setReliabilityIsMax(false);
-        }
-        statCounter += chosenValue;
-        System.out.println(array[chosenValue]);
-        return array[chosenValue];
-    }
-    public static String carRandomizerString(String[] array, int difficulty, Random random) {
-        int len = array.length;
-        int sectionSize = len / 2;
-        int middle = len / 4;
-        int lower;
-        int upper;
-        if (difficulty == 0) {
-            lower = len - sectionSize;
-            upper = len;
-        } else if (difficulty == 1) {
-            upper = len - middle;
-            lower = middle;
-        } else {
-            upper = sectionSize;
-            lower = 0;
-        }
-        int chosenValue = lower + random.nextInt(upper - lower);
-        if (Objects.equals(array[chosenValue], "Excellent")) { /*checks if it is already at the best value*/
-            Car.setHandlingIsMax(true);
-        } else {
-            Car.setHandlingIsMax(false);
-        }
+        car.setHandlingIndex(chosenValue);
         System.out.println(array[chosenValue]);
         statCounter += chosenValue;
-        Car.setHandlingIndex(chosenValue);
+        car.setHandlingIndex(chosenValue);
         return array[chosenValue];
 
     }

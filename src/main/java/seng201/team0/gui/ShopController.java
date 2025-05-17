@@ -54,44 +54,60 @@ public class ShopController extends ScreenController {
     private  Car selectedCar;
     private Part selectedPart;
     private int selectedCarIndex;
+    private int selectedPartIndex;
 
 
 
     public ShopController(RaceManager raceManager) { super(raceManager); }
     public void onCarClicked(List<Car> cars, int carIndex) { /* much like the CarSetUp functionality but changed the buy button to sell if it is already owned and back again if sold*/
-        selectedCar = null;
+        int money = getRaceManager().getMoney();
         selectedPart = null;
-        fundsLabel.setText("");
         selectedCar = cars.get(carIndex);
         selectedCarIndex = carIndex;
         updateCarStats(selectedCar);
-        if(cars.get(carIndex).isOwned()) {
+        if(selectedCar.isOwned()) {
             priceLabel.setText(String.valueOf(selectedCar.getSellPrice())); /*display sell price when selling*/
             sellButton.setDisable(false);
             buyButton.setDisable(true);
-        } else {
+            fundsLabel.setText("");
+            infoLabel.setText("");
+        } else if (!selectedCar.isOwned() && money >= selectedCar.getCost()){
             buyButton.setDisable(false);
             sellButton.setDisable(true);
+            infoLabel.setText("");
+            fundsLabel.setText("");
+        } else {
+            fundsLabel.setText("Insufficient funds!");
+            infoLabel.setText("");
         }
 
 
     }
     public void onPartClicked(List<Part> parts, int partIndex) { /* checks that a part is avalible to buy and allows it to be bought or has it up to sell*/
-
+        int money = getRaceManager().getMoney();
         selectedCar = null;
-        fundsLabel.setText("");
         selectedPart = parts.get(partIndex);
+        selectedPartIndex = partIndex;
         updatePartStats(parts.get(partIndex));
         buyButton.setDisable(false);
-        boolean blocked = selectedPart.getBlocked();
-        if(ShopService.getOwnedParts().contains(selectedPart)) {
-            sellButton.setDisable(false);
-            priceLabel.setText(String.format("$%s", selectedPart.getSellPrice()));
-        } else if (ShopService.getAllParts().contains(selectedPart) && !blocked){
+        if(!ShopService.getUnownedParts().contains(selectedPart)) {
+            buyButton.setDisable(true);
+            fundsLabel.setText("");
+            infoLabel.setText("You can only buy 5 of each part");
+        } else if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()){
             buyButton.setDisable(false);
+            fundsLabel.setText("");
+            infoLabel.setText("");
+        } else if(ShopService.getUnownedParts().contains(selectedPart) && money < selectedPart.getCost()){
+            sellButton.setDisable(false);
+            buyButton.setDisable(true);
+            fundsLabel.setText("Insufficient funds!");
+            infoLabel.setText("");
+            priceLabel.setText(String.format("$%s", selectedPart.getSellPrice()));
         } else {
             buyButton.setDisable(true);
-            infoLabel.setText("You can only buy 5 of each part");
+            fundsLabel.setText("");
+            infoLabel.setText("");
         }
 
     }
@@ -172,19 +188,23 @@ public class ShopController extends ScreenController {
                 getRaceManager().setMoney(money - selectedCar.getCost());
                 selectedCar.buy();
                 buyButton.setDisable(true);
-                onCarClicked(ShopService.getAllcars(), selectedCarIndex);
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
+            onCarClicked(ShopService.getAllcars(), selectedCarIndex);
 
         } else if (selectedPart != null) {
-            if (!ShopService.getOwnedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
+            if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
                 getRaceManager().setMoney(money - selectedPart.getCost());
                 selectedPart.buy();
                 buyButton.setDisable(true);
-            } else {
+            } else if (ShopService.getUnownedParts().contains(selectedPart)) {
                 fundsLabel.setText("Insufficient funds");
+            } else {
+                infoLabel.setText("You can only buy 5 of each part");
+                buyButton.setDisable(true);
             }
+            onPartClicked(ShopService.getAllParts(), selectedPartIndex);
         }
 
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
@@ -192,21 +212,16 @@ public class ShopController extends ScreenController {
 
     public void onSellClicked(ActionEvent actionEvent) {
         int money = getRaceManager().getMoney();
-        if (selectedCar != null) {
-            if (selectedCar.isOwned()){
-                getRaceManager().setMoney(money + selectedCar.getSellPrice());
-                selectedCar.sell();
-                sellButton.setDisable(true);
-                onCarClicked(ShopService.getAllcars(), selectedCarIndex);
-            }
-
-        } else if (selectedPart != null) {
-             if (ShopService.getOwnedParts().contains(selectedPart)){
-                getRaceManager().setMoney(money + selectedPart.getSellPrice());
-                selectedPart.sell();
-                buyButton.setDisable(true);
-        }
-
+        if (selectedCar != null && selectedCar.isOwned()) {
+            getRaceManager().setMoney(money + selectedCar.getSellPrice());
+            selectedCar.sell();
+            sellButton.setDisable(true);
+            onCarClicked(ShopService.getAllcars(), selectedCarIndex);
+        } else if (selectedPart != null && !ShopService.getUnownedParts().contains(selectedPart)) {
+            getRaceManager().setMoney(money + selectedPart.getSellPrice());
+            selectedPart.sell();
+            buyButton.setDisable(true);
+            onPartClicked(ShopService.getAllParts(), selectedPartIndex);
     }
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
 }
