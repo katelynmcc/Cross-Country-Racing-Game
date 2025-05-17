@@ -8,10 +8,16 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
+import seng201.team0.services.NPCRaceService;
+import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
+import javafx.application.Platform;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * RaceManager that stores important features that will endure throughout the game.
@@ -111,13 +117,55 @@ public class RaceManager {
     }
 
     public void startRace(Race race, Route route) {
-      RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
-      PauseTransition pause = new PauseTransition(Duration.millis(100));
-      pause.setOnFinished(event -> {
-          controller.getRaceService().startRace();
-      });
-      pause.play();
+        int entries = race.getEntries();
+        CountDownLatch readyLaunch = new CountDownLatch(entries + 1);
+        CountDownLatch startLaunch = new CountDownLatch(1);
+        CountDownLatch finishlatch = new CountDownLatch(entries);
+        RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
+        PauseTransition pause = new PauseTransition(Duration.millis(100));
+        Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
+
+        pause.setOnFinished(event -> {
+            new Thread(() -> {
+                new Thread(new RaceService(readyLaunch, startLaunch)).start();
+                for(int i = 1; i <= entries; i++) {
+                    new Thread(new NPCRaceService(i, readyLaunch, startLaunch, race, route, finishTimes, finishlatch)).start();
+                }
+                try {
+                    readyLaunch.await();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                System.out.println("All cars ready. start race");
+                startLaunch.countDown();
+                Platform.runLater(() -> controller.getRaceService().startRace());
+
+                try {
+                    finishlatch.await();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                int playerTime = controller.getRaceService().getTimePassed();
+                System.out.println("Player time: " + formatTime(playerTime));
+
+                System.out.println("\n--- NPC Leaderboard ---");
+                finishTimes.entrySet().stream()
+                        .sorted(Map.Entry.comparingByValue())
+                        .forEach(entry -> {
+                            String formattedTime = formatTime(entry.getValue());
+                            System.out.println("NPC " + entry.getKey() + ": " + formattedTime);
+                        });
+            }).start();
+        });
+        pause.play();
       //start race from here
+    }
+
+    public String formatTime(int time) {
+        float t = (float) time / 100;
+        time = time / 100;
+        float mins = t - time;
+        return String.format("%2s:%2s", time, mins);
     }
 
     public String getName() {return name;}

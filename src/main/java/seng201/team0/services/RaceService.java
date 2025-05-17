@@ -9,16 +9,17 @@ import seng201.team0.models.RaceListener;
 import seng201.team0.models.Route;
 
 import java.util.Random;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class RaceService {
+public class RaceService implements Runnable{
 
-    private final RaceManager raceManager;
+    private RaceManager raceManager;
 
     private Race race;
     private Route route;
     private Car car;
-    private final RaceController raceController;
+    private RaceController raceController;
     private RaceListener listener;
     //private Thread userThread;
     private int timePassed;
@@ -27,6 +28,9 @@ public class RaceService {
     int fStopNum;
     private boolean hasBrokenDown;
     int numOfEvents = 1;
+    private CountDownLatch readyLaunch;
+    private CountDownLatch startLaunch;
+    private int finishTime;
 
     public RaceService(RaceManager raceManager, Race race, Route route, Car car, RaceController raceController) {
         this.raceManager = raceManager;
@@ -35,11 +39,17 @@ public class RaceService {
         this.car = car;
         this.fuelLevel = car.getFuelEconomy();
         this.raceController = raceController;
+
         distanceProgress = 0;
         double timePassed = 0;
         fStopNum = 1;
         hasBrokenDown = false;
         //this.userThread = new Thread(new RacerThread(race, route, car), "User");
+    }
+
+    public RaceService(CountDownLatch readyLaunch, CountDownLatch startLaunch) {
+        this.readyLaunch = readyLaunch;
+        this.startLaunch = startLaunch;
     }
 
     public void addListener(RaceListener listener) {
@@ -137,6 +147,9 @@ public class RaceService {
                         Platform.runLater(() -> {carBreaksDown.run();});
                     }
                 }
+                if (distanceProgress/route.getDistance() > 1){
+                    setFinishTime(timePassed);
+                }
                 //random events go here!
 
                 Platform.runLater(() -> {
@@ -150,10 +163,25 @@ public class RaceService {
                 //   raceExecutor.killExecutor();
                 i++;
             }
-        }, "RaceThread").start();
+        }, "RacerThread").start();
+
 
         //random events: pic up a passenger adds 30 mins, gain $100?
         //fuel up adds 18 mins, gain full tank
         }
-
+    public void setFinishTime(int timePassed){
+        this.finishTime = timePassed;
     }
+    public int getTimePassed() {
+        return timePassed;
+    }
+    @Override
+    public void run() {
+        readyLaunch.countDown();
+        try {
+            startLaunch.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}

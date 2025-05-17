@@ -10,17 +10,19 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Race;
 import seng201.team0.models.RaceListener;
 import seng201.team0.models.Route;
+import seng201.team0.services.NPCRaceService;
 import seng201.team0.services.RaceService;
 //import seng201.team0.services.RacerThread;
 
 
-public class RaceController extends ScreenController implements RaceListener {
+public class RaceController extends ScreenController implements RaceListener{
 
     private final String backgroundImage;
     private final Race race;
     private final Route route;
     private final Car car;
     private final RaceService raceService;
+    private final NPCRaceService otherRacersRaceSerivce;
     @FXML
     public GridPane background;
     @FXML
@@ -48,6 +50,7 @@ public class RaceController extends ScreenController implements RaceListener {
 
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
+        this.otherRacersRaceSerivce = new NPCRaceService(raceManager, race, route);
         this.raceService = new RaceService(raceManager, race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
@@ -73,6 +76,9 @@ public class RaceController extends ScreenController implements RaceListener {
 
     public RaceService getRaceService() {
         return raceService;
+    }
+    public NPCRaceService getOtherRaceService() {
+        return otherRacersRaceSerivce;
     }
 
     @Override
@@ -176,8 +182,5 @@ public class RaceController extends ScreenController implements RaceListener {
         yesButton.setVisible(true);
         noButton.setVisible(true);
     }
-
-
-
 
 }
