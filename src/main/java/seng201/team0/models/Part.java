@@ -56,7 +56,6 @@ public class Part { /* edit later based on what is decided */
     }
     public void use() { /*handles upgrading a car*/
         this.amountOwned -= 1;
-
         removeOwnedPart(this);
     }
     public void checkAmount(Part part){
