@@ -12,6 +12,11 @@ import java.util.Random;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/**
+ * RaceService runs all the logic behind the race, and initiates the consequential changes in the javaFX GUI
+ * main @author Hannah
+ */
+
 public class RaceService implements Runnable{
 
     private RaceManager raceManager;
@@ -27,11 +32,21 @@ public class RaceService implements Runnable{
     private double fuelLevel;
     int fStopNum;
     private boolean hasBrokenDown;
-    int numOfEvents = 1;
+    int numBreakChances = 1;
+    int numHitchChances = 1;
+    int numWeatherChances = 1;
     private CountDownLatch readyLaunch;
     private CountDownLatch startLaunch;
     private int finishTime;
 
+    /**
+     * The RaceService Constructor
+     * @param raceManager RaceManager
+     * @param race Race
+     * @param route Route
+     * @param car Car
+     * @param raceController RaceController
+     */
     public RaceService(RaceManager raceManager, Race race, Route route, Car car, RaceController raceController) {
         this.raceManager = raceManager;
         this.race = race;
@@ -52,17 +67,20 @@ public class RaceService implements Runnable{
         this.startLaunch = startLaunch;
     }
 
+    /**
+     * Adds the provided RaceController as a listener so that changes can be shown on the Javafx GUI
+     * @param listener RaceListener Interface
+     * @author Hannah
+     */
     public void addListener(RaceListener listener) {
         this.listener = listener;
     }
 
-    /**
-     * makes an update of the thing
-     * @author Hannah
-     */
-
     private final AtomicBoolean isPaused = new AtomicBoolean(false);
 
+    /**
+     * Runnable tasks, needed to communicate changes in a way that they can be passed to the JavaFX Thread
+     */
     Runnable updateScreenState = () -> {
         listener.onDistanceUpdate(distanceProgress);
         listener.onFuelChange(fuelLevel);
@@ -73,7 +91,6 @@ public class RaceService implements Runnable{
         //pause thing
         isPaused.getAndSet(true);
         listener.askForRefuel(distanceProgress);
-        //listener.noFuel();
     };
 
     Runnable carBreaksDown = () -> {
@@ -86,6 +103,14 @@ public class RaceService implements Runnable{
         listener.notifyNoFuel();
     };
 
+    Runnable travellerAppears = () -> {
+        isPaused.getAndSet(true);
+        listener.travellerAppears();
+    };
+
+    /**
+     * refuel() updates the car fuel level, adds some time passed, tells the RaceController to update its visuals for the user, then 'unpauses' the race
+     */
     public void refuel() {
         fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
         timePassed += 18;
@@ -94,6 +119,10 @@ public class RaceService implements Runnable{
         isPaused.set(false);
     }
 
+    /**
+     * fixCar() checks if the user has enough money to fix their car, if not it will tell RaceController to tell the user.
+     * Otherwise, it will take money form the user, update the cars state to not broken, and resume the race.
+     */
     public void fixCar() {
         if (raceManager.getMoney() < 500) {
             listener.insufficientFunds();
@@ -104,49 +133,73 @@ public class RaceService implements Runnable{
         }
     }
 
+    /**
+     * takeTraveller() adds 100 to the users money and 30 minutes to their race time
+     * Also unpauses the race.
+     */
+    public void takeTraveller() {
+        raceManager.setMoney(raceManager.getMoney() + 100);
+        timePassed += 30;
+        isPaused.set(false);
+    }
+
+    /**
+     * noAction() tells the RaceService to continue the race, is used when the user chooses to take no action when given options
+     */
     public void noAction() {
         isPaused.set(false);
     }
 
+    /**
+     * may break up into smaller methods???
+     * startRace() starts a new thread that performs a while loop to slowly progress the users progress in the race.
+     * It tracks the distance progress, time, fuel levels, and initiates random events.
+     */
     public synchronized void startRace() {
         new Thread(() -> {
             addListener(this.raceController);
             System.out.println("Starting Race");
-            int raceDuration = race.getDuration() * 60;
-            //System.out.printf("Racer thread #%s started%n", Thread.currentThread().getName());
+            int raceDuration = race.getDuration() * 60; ///converting the duration from hours to minutes
             int i = 1;
             while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
+                /// checking if waiting on user choice to continue race progression e.g. fuel up
                 if (isPaused.get()) {
                     continue;
                 }
-
-                System.out.println("Starting loop " + i + " of " + raceDuration);
-                distanceProgress += (double) car.getSpeed() / 10; // route.getDistance(); // controller needs this info for progress bar
-                System.out.println(distanceProgress + " should be less than " + (200 * fStopNum));
-                if (distanceProgress > 300 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
+                /// updating distanceProgress based on car travel every 6 mins ***if want to change to 3 swap 10 to 20
+                distanceProgress += (double) car.getSpeed() / 10; // route.getDistance(); // controller needs this info for progress bar'
+                /// every 350kms pops up a fuel stop
+                if (distanceProgress > 350 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
                     Platform.runLater(() -> {askForRefuel.run();});
                     fStopNum++;
                 }
-                if (fuelLevel < (double) car.getSpeed() / 10) { //run out of fuel
-                    System.out.println("Not enough fuel");
+                /// checks whether car has enough fuel to drive
+                if (fuelLevel < (double) car.getSpeed() / 10) { //if run out of fuel
                     Platform.runLater(() -> {notifyNoFuel.run();});
-                    break;
+                    break; ///ends the race if no fuel
                 } else {
                     fuelLevel -= ((double) car.getSpeed() / 10);
                     timePassed += 6;
                 }
-
+                /// random events are called here
                 Random random = new Random();
-                System.out.println(String.format("%s & %s > %s numEvents: %s", !hasBrokenDown ? "True" : "Breakable",
-                        distanceProgress, (distanceProgress / car.getReliability()) * numOfEvents, numOfEvents));
-                if (!hasBrokenDown && (distanceProgress > (route.getDistance() / car.getReliability()) * numOfEvents)) {
-                    numOfEvents++;
+                /// determines chance of breakdown based on car reliability 5 = 5 chances, 1 = 1 chance
+                if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)) {
+                    numBreakChances++;
                     if (random.nextInt(11) <= 3) {
                         hasBrokenDown = true;
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> {carBreaksDown.run();});
                     }
                 }
+                /// next is the stranded traveller, likely-hood is based on terrain & distance, and then a same chance as breakdown
+            if (route.getTerrain() < 3 && distanceProgress > (300 + (route.getTerrain() * 300)) * numHitchChances) {
+                numHitchChances++;
+                if (random.nextInt(11) <= 3) {
+                    System.out.println("Hitchhiker event happened here");
+                    Platform.runLater(() -> {travellerAppears.run();});
+                }
+            }
                 if (distanceProgress/route.getDistance() > 1){
                     setFinishTime(timePassed);
                 }
