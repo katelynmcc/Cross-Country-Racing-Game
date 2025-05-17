@@ -10,4 +10,5 @@ public interface RaceListener {
     public void notifyNoFuel();
     public void carBreaksDown();
     public void insufficientFunds();
+    public void travellerAppears();
 }
