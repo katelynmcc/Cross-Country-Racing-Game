@@ -145,7 +145,17 @@ public class RaceManager {
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-                int playerTime = controller.getRaceService().getTimePassed();
+                int playerTime = controller.getRaceService().getFinishTime();
+                int i = 1;
+                while (i > playerTime) {
+                    try {
+                        Thread.sleep(200);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    playerTime = controller.getRaceService().getFinishTime();
+
+                }
                 System.out.println("Player time: " + formatTime(playerTime));
 
                 System.out.println("\n--- NPC Leaderboard ---");
@@ -162,10 +172,7 @@ public class RaceManager {
     }
 
     public String formatTime(int time) {
-        float t = (float) time / 100;
-        time = time / 100;
-        float mins = t - time;
-        return String.format("%2s:%2s", time, mins);
+        return String.format("Time Passed: %d:%02d hours%n", time / 60, time% 60);
     }
 
     public String getName() {return name;}

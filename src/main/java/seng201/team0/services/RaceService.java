@@ -172,8 +172,8 @@ public class RaceService implements Runnable{
     public void setFinishTime(int timePassed){
         this.finishTime = timePassed;
     }
-    public int getTimePassed() {
-        return timePassed;
+    public int getFinishTime() {
+        return finishTime;
     }
     @Override
     public void run() {
