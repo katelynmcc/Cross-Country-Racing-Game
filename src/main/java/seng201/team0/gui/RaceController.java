@@ -43,6 +43,8 @@ public class RaceController extends ScreenController implements RaceListener {
     private Label distanceLabel;
     @FXML
     private Label notificationLabel;
+    @FXML
+    private Label detailLabel;
 
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
@@ -110,7 +112,8 @@ public class RaceController extends ScreenController implements RaceListener {
     @Override
     public void askForRefuel(double distanceProgress) {
         showNotifications();
-        notificationLabel.setText(String.format("A fuel Stop!\nThe next fuel stop is %skm away\n\nWould you like to fuel up now?", 300 - (distanceProgress % 300)));
+        notificationLabel.setText(String.format("A fuel stop!\nThe next fuel stop is %skm away...", 300 - (distanceProgress % 300)));
+        detailLabel.setText("Would you like to fuel up now?");
         yesButton.setText("Fill me up!");
         yesButton.setOnAction(event -> {
             getRaceService().refuel();
@@ -138,8 +141,8 @@ public class RaceController extends ScreenController implements RaceListener {
         showNotifications();
         notificationLabel.setText("""
                 Uh Oh! Your car broke down...
-                You can pay for repairs and continue racing, or you can forfeit this race.
-                Repairs [ Cost: $500\tTime: 30 minutes ]""");
+                You can pay for repairs and continue racing, or you can forfeit this race.""");
+        detailLabel.setText("Repairs [ Cost: $500\tTime: 30 minutes ]");
         noButton.setText("Give up");
         noButton.setOnAction(event -> {
             getRaceManager().onReturnToMainRequested();});
@@ -164,10 +167,12 @@ public class RaceController extends ScreenController implements RaceListener {
         yesButton.setVisible(false);
         noButton.setVisible(false);
         notificationLabel.setVisible(false);
+        detailLabel.setVisible(false);
     }
 
     private void showNotifications() {
         notificationLabel.setVisible(true);
+        detailLabel.setVisible(true);
         yesButton.setVisible(true);
         noButton.setVisible(true);
     }
