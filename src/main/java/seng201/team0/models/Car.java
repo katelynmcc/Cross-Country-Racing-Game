@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Car implements Purchasable {
+    private int difficulty;
     private int speed; private int speedIndex; private boolean speedIsMax;
     private String handling; private int handlingIndex; private boolean handlingIsMax;
     private int reliability; private int reliabilityIndex; private boolean reliabilityIsMax;
@@ -32,7 +33,14 @@ public class Car implements Purchasable {
     public Car() {
         Random random = new Random();
         this.name = "Another Racer's cool car";
-        int difficulty = 1;
+        int playerDifficulty = Difficulty.getDifficulty();
+        if (playerDifficulty == 0) {
+            this.difficulty = 2;
+        } else if (playerDifficulty == 1){
+            this.difficulty = playerDifficulty;
+        } else {
+            this.difficulty = 0;
+        }
         this.speed = CarService.carRandomizerInt(this, SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
         this.handling = CarService.carRandomizerString(this, HANDLING, difficulty, random);
         this.reliability = CarService.carRandomizerInt(this, RELIABILITY, difficulty, random, "reliability");
