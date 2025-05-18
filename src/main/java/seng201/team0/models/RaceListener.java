@@ -11,4 +11,7 @@ public interface RaceListener {
     public void carBreaksDown();
     public void insufficientFunds();
     public void travellerAppears();
+    public void badWeatherEvent();
+    public void showStartMessage(int trueSpeed);
+    public void onRaceEnded();
 }
