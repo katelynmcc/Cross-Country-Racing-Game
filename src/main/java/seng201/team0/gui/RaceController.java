@@ -11,6 +11,7 @@ import seng201.team0.models.Race;
 import seng201.team0.models.RaceListener;
 import seng201.team0.models.Route;
 import seng201.team0.services.NPCRaceService;
+import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
 //import seng201.team0.services.RacerThread;
 
@@ -29,6 +30,8 @@ public class RaceController extends ScreenController implements RaceListener{
     public ProgressBar raceProgressBar;
     @FXML
     private Label raceNameLabel;
+    @FXML
+    private Label raceDetailLabel;
     @FXML
     private Label speedLabel;
     @FXML
@@ -61,6 +64,7 @@ public class RaceController extends ScreenController implements RaceListener{
     public void initialize() throws InterruptedException {
         background.setStyle(String.format("-fx-background-image: url('%s');", backgroundImage));
         raceNameLabel.setText(String.format("%s, %s", race.getName(), route.getName()));
+        raceDetailLabel.setText(String.format("%s terrain", route.getTerrainName()));
         speedLabel.setText(String.format("Speed: %skm/h", car.getSpeed()));
     }
 
@@ -83,23 +87,13 @@ public class RaceController extends ScreenController implements RaceListener{
 
     @Override
     public void onDistanceUpdate(double distanceProgress) {
-        if (distanceProgress/route.getDistance() > 1) {
-            raceProgressBar.setProgress(1);
-            distanceLabel.setText(String.format("%1$skm travelled out of %1$skm", route.getDistance()));
-            yesButton.setVisible(true);
-            yesButton.setText("See results");
-            //in future will automatically open race end stat screen
-            yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
-        } else {
-            raceProgressBar.setProgress(distanceProgress/route.getDistance());
-            //System.out.println("Race progress: " + distanceProgress);
-            distanceLabel.setText(String.format("%,dkm travelled out of %,dkm", (int) distanceProgress, route.getDistance()));
-        }
+        raceProgressBar.setProgress(distanceProgress/route.getDistance());
+        distanceLabel.setText(String.format("%,dkm travelled out of %,dkm", (int) distanceProgress, route.getDistance()));
     }
 
     @Override
     public void onFuelChange(double newFuelLevel) {
-        fuelLabel.setText(String.format("Fuel: %skm remaining", newFuelLevel));
+        fuelLabel.setText(String.format("Fuel: %.1fkm remaining", newFuelLevel));
     }
 
     @Override
@@ -118,7 +112,7 @@ public class RaceController extends ScreenController implements RaceListener{
     @Override
     public void askForRefuel(double distanceProgress) {
         showNotifications();
-        notificationLabel.setText(String.format("A fuel stop!\nThe next fuel stop is %skm away...", 300 - (distanceProgress % 300)));
+        notificationLabel.setText(String.format("A fuel stop!\nThe next fuel stop is %.1fkm away...", 300 - (distanceProgress % 300)));
         detailLabel.setText("Would you like to fuel up now?");
         yesButton.setText("Fill me up!");
         yesButton.setOnAction(event -> {
@@ -139,7 +133,7 @@ public class RaceController extends ScreenController implements RaceListener{
         notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
         fuelLabel.setText("Fuel: empty!");
         yesButton.setText("See results");
-        yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
+        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route);});
     }
 
     @Override
@@ -151,7 +145,7 @@ public class RaceController extends ScreenController implements RaceListener{
         detailLabel.setText("Repairs [ Cost: $500\tTime: 30 minutes ]");
         noButton.setText("Give up");
         noButton.setOnAction(event -> {
-            getRaceManager().onReturnToMainRequested();});
+            getRaceManager().onRaceComplete(race, route);});
         yesButton.setText("Fix my car");
         yesButton.setOnAction(event -> {
             getRaceService().fixCar();
@@ -167,8 +161,7 @@ public class RaceController extends ScreenController implements RaceListener{
         noButton.setVisible(false);
         yesButton.setText("OK");
         yesButton.setOnAction(event -> {
-            getRaceManager().onReturnToMainRequested();
-            hideNotifications();});
+            getRaceManager().onRaceComplete(race, route);});
     }
 
     @Override
@@ -185,6 +178,41 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setOnAction(event -> {
             raceService.takeTraveller();
             hideNotifications();});
+    }
+
+    @Override
+    public void badWeatherEvent() {
+        showNotifications();
+        noButton.setVisible(false);
+        detailLabel.setVisible(false);
+        notificationLabel.setText("""
+                Terrible weather has affected your route.
+                You and all other cars on this route must retire""");
+        yesButton.setText("OK");
+        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route);});
+    }
+
+    @Override
+    public void showStartMessage(int speed) {
+        showNotifications();
+        noButton.setVisible(false);
+        notificationLabel.setText(String.format("Because this route is %s, you cannot drive at full speed.\nYour car's handling can mitigate this."
+                , route.getTerrainName(), NameService.uncapitalize(car.getHandling())));
+        detailLabel.setText(String.format("[ Top Speed: %s km/hr ]", speed));
+        yesButton.setText("OK");
+        yesButton.setOnAction(event -> {
+            raceService.noAction();
+            hideNotifications();});
+    }
+
+    @Override
+    public void onRaceEnded() {
+        raceProgressBar.setProgress(1);
+        distanceLabel.setText(String.format("%1$skm travelled out of %1$skm", route.getDistance()));
+        yesButton.setVisible(true);
+        yesButton.setText("See results");
+        //in future will automatically open race end stat screen
+        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route);});
     }
 
     private void hideNotifications() {
