@@ -67,6 +67,7 @@ public class GarageController extends ScreenController {
     private List<Button> ownedCarsButtons;
     private List<Button> partButtons;
     private static Car selectedRaceCar;
+    private boolean upgraded = false;
 
     private void onBackClicked() {
         getRaceManager().onReturnToMainRequested();
@@ -95,16 +96,16 @@ public class GarageController extends ScreenController {
     }
     public void updateCarStats(Car car) { /*updates car stats*/
         carNameLabel.setText(car.getName());
-        speedLabel.setText(String.format("Speed: %skm/hr, %b, %s", car.getSpeed(), car.isUpgradable(), car.getSpeedIndex()));
-        handlingLabel.setText(String.format("Hand: %s, %b, %s", car.getHandling(), car.isUpgradable(), car.getHandlingIndex()));
-        fuelLabel.setText(String.format("Fuel %skm/tank, %b, %s", car.getFuelEconomy(), car.isUpgradable(), car.getFuelIndex()));
-        reliabilityLabel.setText(String.format("R: %s, %b, %s", car.getReliabilityString(), car.isUpgradable(), car.getReliabilityIndex()));
+        speedLabel.setText(String.format("Top Speed: %skm/hr", car.getSpeed()));
+        handlingLabel.setText(String.format("Handling: %s", car.getHandling()));
+        fuelLabel.setText(String.format("Fuel Economy: %skm/tank", car.getFuelEconomy()));
+        reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
     }
     public void updatePartStats(Part part) { /*updates part stats*/
         carNameLabel.setText(part.getName());
         speedLabel.setText(String.format("This part will improve your car's %s",part.getPartFeature()));
-        handlingLabel.setText(String.format("improves %s by %s",part.getPartFeature(), part.getImprovingValue()));
+        handlingLabel.setText(String.format("improves %s",part.getPartFeature()));
         fuelLabel.setText(String.format(" %s", part.getDescription()));
         reliabilityLabel.setText(String.format("You own %s of these", part.getAmountOwned()));
         upgradesLabel.setText("");
@@ -143,13 +144,7 @@ public class GarageController extends ScreenController {
                 imageView.setFitWidth(60);
                 imageView.setFitHeight(57);
 
-                Label nameLabel = new Label(part.getName());
-                nameLabel.setWrapText(true);
-                nameLabel.setMaxWidth(100);
-                nameLabel.setAlignment(Pos.CENTER);
-                nameLabel.setTextAlignment(TextAlignment.CENTER);
-
-                VBox vbox = new VBox(imageView, nameLabel);
+                VBox vbox = new VBox(imageView);
                 vbox.setAlignment(Pos.CENTER);
                 vbox.setSpacing(5);
 
@@ -184,13 +179,7 @@ public class GarageController extends ScreenController {
                 imageView.setFitWidth(60);
                 imageView.setFitHeight(57);
 
-                Label nameLabel = new Label(ownedCar.getName());
-                nameLabel.setWrapText(true);
-                nameLabel.setMaxWidth(100);
-                nameLabel.setAlignment(Pos.CENTER);
-                nameLabel.setTextAlignment(TextAlignment.CENTER);
-
-                VBox vbox = new VBox(imageView, nameLabel);
+                VBox vbox = new VBox(imageView);
                 vbox.setAlignment(Pos.CENTER);
                 vbox.setSpacing(5);
 
@@ -215,11 +204,13 @@ public class GarageController extends ScreenController {
     }
     /*upgrades car if part owned and not used*/
     public void onUpgradeCarClicked() {
-        if (selectedCar != null) {
+        if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) {
             upgrade(selectedCar, selectedPart);
-            if (selectedCar.isUpgradable()) {
+            if (upgraded) {
                 selectedCar.addUpgrade(String.valueOf(selectedPart.getName()));
                 selectedPart.use();
+                System.out.println(selectedPart.getName() + " has been used");
+                onCarButtonClicked(ShopService.getOwnedCars().indexOf(selectedCar));
             }
             updatePartOwnedLabels();
         } else {
@@ -239,40 +230,48 @@ public class GarageController extends ScreenController {
         updateCarStats(selectedRaceCar);
     }
     public void upgrade(Car car, Part part){ /*upgrades car*/
+    upgraded = false;
         String feature = part.getPartFeature();
-        if (car.isUpgradable()) {
-            switch (feature) {
-                case "fuel economy":
-                    if (!car.getFuelIsMax()){
-                        car.setFuelEconomy(car.getFuelIndex() + 1);
-                    }
-                    break;
-                case "top speed":
-                    if (!car.getSpeedIsMax()) {
-                        car.setSpeed(car.getSpeedIndex() + 1);
-                    }
-                    break;
-                case "handling":
-                    if (!car.getHandlingIsMax()) {
-                        car.setHandling(car.getHandlingIndex() + 1);
-                    }
-                    break;
-                case "reliability":
-                    if (!car.getReliabilityIsMax()){
-                        String prevReliability = car.getReliabilityString();
+        switch (feature) {
+            case "fuel economy":
+                if (!car.getFuelIsMax()){
+                    car.setFuelEconomy(car.getFuelIndex() + 1);
+                    upgraded = true;
+                    System.out.println(car.getFuelEconomy());
+                }
+                break;
+            case "top speed":
+                if (!car.getSpeedIsMax()) {
+                    car.setSpeed(car.getSpeedIndex() + 1);
+                    System.out.println(car.getSpeed());
+                    upgraded = true;
+                }
+                break;
+            case "handling":
+                if (!car.getHandlingIsMax()) {
+                    car.setHandling(car.getHandlingIndex() + 1);
+                    System.out.println(car.getHandling());
+                    upgraded = true;
+                }
+                break;
+            case "reliability":
+                if (!car.getReliabilityIsMax()){
+                    String prevReliability = car.getReliabilityString();
+                    car.setReliability(car.getReliabilityIndex() + 1);
+                    if(Objects.equals(car.getReliabilityString(), prevReliability)) {
                         car.setReliability(car.getReliabilityIndex() + 1);
-                        if(Objects.equals(car.getReliabilityString(), prevReliability)) {
-                            car.setReliability(car.getReliabilityIndex() + 1);
 
-                        }
-                        System.out.println(car.getReliabilityString());
-                        System.out.println(prevReliability);
                     }
-                    break;
+                    upgraded = true;
+                    System.out.println(car.getReliabilityString());
+                    System.out.println(prevReliability);
+                }
+                break;
 
-            }
-        } else {
-            upgradesLabel.setText(String.format("This car already has max %s", part.getPartFeature()));
+
     }
-        upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
+    if (!upgraded) {
+        upgradesLabel.setText(String.format("This car already has max %s", part.getPartFeature()));
+            }
+
 }}

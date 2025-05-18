@@ -4,6 +4,7 @@ import seng201.team0.gui.CarSetupController;
 import seng201.team0.services.CarService;
 
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Random;
 
 public class Car implements Purchasable {
@@ -15,12 +16,17 @@ public class Car implements Purchasable {
     private int buyPrice; private String description; private final String carImage;
     private String name; private boolean isBroken; private boolean owned = false; private boolean upgradable;
     private ArrayList<String> upgrades = new ArrayList<>();
+    private boolean speedUpgradable; private boolean handlingUpgradeable; private boolean reliabilityUpgradeable; private boolean fuelUpgradeable;
 
 
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
     private static final int[] RELIABILITY = {5, 5, 4, 4, 3, 3, 2, 2, 1};
     private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
+
+
+
+
 
     public Car(String name, int speed, String handling, int reliability, int fuelEconomy, int buyPrice) {
         this.name = name;
@@ -96,37 +102,40 @@ public class Car implements Purchasable {
     public int getSpeed() {return speed;}
     public void setSpeed(int chosenValue) {
         this.speed = SPEED[chosenValue];
+        setSpeedIsMax(speed);
         setSpeedIndex(chosenValue);
-        if (speedIndex == 8) {
-            setSpeedIsMax(true);
-        } else {
-            setSpeedIsMax(false);
-        }
         }
     public int getSpeedIndex(){return speedIndex;}
     public void setSpeedIndex(int chosenValue) {this.speedIndex = chosenValue;}
     public boolean getSpeedIsMax(){return speedIsMax;}
-    public void setSpeedIsMax(boolean speed){
-        this.speedIsMax = speed;
-        this.upgradable = !speed;
+    public void setSpeedIsMax(int speed){
+        if (speed == 250){
+            this.speedUpgradable = false;
+            this.speedIsMax = true;
+        } else {
+            this.speedUpgradable = true;
+            this.speedIsMax = false;
+        }
+
     }
 
     public String getHandling() {return handling;}
     public void setHandling(int chosenValue) {
         this.handling = HANDLING[chosenValue];
         setHandlingIndex(chosenValue);
-        if (handlingIndex == 4) {
-            setHandlingIsMax(true);
-        } else {
-            setHandlingIsMax(false);
-        }
+        setHandlingIsMax(handlingIndex);
         }
     public int getHandlingIndex() {return handlingIndex;}
     public void setHandlingIndex(int chosenValue) {this.handlingIndex = chosenValue;}
     public boolean getHandlingIsMax(){return handlingIsMax;}
-    public void setHandlingIsMax(boolean handling){
-        this.handlingIsMax = handling;
-        this.upgradable = !handling;
+    public void setHandlingIsMax(int handlingIndex) {
+        if (handlingIndex == 4) {
+            this.handlingUpgradeable = false;
+            this.handlingIsMax = true;
+        } else {
+            this.handlingUpgradeable = true;
+            this.handlingIsMax = false;
+        }
     }
     public int getReliability() {return reliability;}
     public String getReliabilityString() {
@@ -146,38 +155,40 @@ public class Car implements Purchasable {
     }
     public void setReliability(int chosenValue) {
         this.reliability = RELIABILITY[chosenValue];
+        setReliabilityIsMax(reliability);
         setReliabilityIndex(chosenValue);
-        if (reliabilityIndex == 8) {
-            setReliabilityIsMax(true);
-        } else {
-            setReliabilityIsMax(false);
-        }
         }
     public int getReliabilityIndex() {return reliabilityIndex;}
     public void setReliabilityIndex(int chosenValue) {this.reliabilityIndex = chosenValue;}
     public boolean getReliabilityIsMax(){return reliabilityIsMax;}
-    public void setReliabilityIsMax(boolean reliability){
-        this.reliabilityIsMax = reliability;
-        this.upgradable = !reliability;
+    public void setReliabilityIsMax(int reliability){
+        if(reliability == 1){
+            this.reliabilityUpgradeable = false;
+            this.reliabilityIsMax = true;
+        } else {
+            this.reliabilityUpgradeable = true;
+            this.reliabilityIsMax = false;
+        }
 
     }
 
     public int getFuelEconomy() {return fuelEconomy;}
     public void setFuelEconomy(int chosenValue) {
         this.fuelEconomy = FUEL_ECONOMY[chosenValue];
+        setFuelIsMax(fuelEconomy);
         setFuelIndex(chosenValue);
-        if (fuelIndex == 8) {
-            setFuelIsMax(true);
-        } else {
-            setFuelIsMax(false);
-        }
         }
     public int getFuelIndex() {return fuelIndex;}
     public void setFuelIndex(int chosenValue) {this.fuelIndex = chosenValue;}
     public boolean getFuelIsMax(){return fuelIsMax;}
-    public void setFuelIsMax(boolean fuelEconomy){
-        this.fuelIsMax = fuelEconomy;
-        this.upgradable = !fuelEconomy;
+    public void setFuelIsMax(int fuelEconomy){
+        if(fuelEconomy == 700){
+            this.fuelUpgradeable = false;
+            this.fuelIsMax = true;
+        } else {
+            this.fuelUpgradeable = true;
+            this.fuelIsMax = false;
+        }
     }
 
     public void setBroken(boolean broken) {this.isBroken = broken;}
@@ -190,5 +201,46 @@ public class Car implements Purchasable {
     public int getSellPrice() {return (int) (buyPrice * 0.7);}
     public boolean isOwned() {return owned;}
     public boolean isUpgradable(){return upgradable;}
+    public void setIsUpgradable(Car selectedCar, Part selectedpart){
+        String feature = selectedpart.getPartFeature();
+        switch (feature) {
+            case "fuel economy":
+                if (fuelUpgradeable) {
+                    this.upgradable = true;
+                    System.out.println("Fuel Economy is upgraded");
+                } else {
+                    this.upgradable = false;
+                    System.out.println("Fuel Economy is not upgraded");
+                }
+                break;
+            case "top speed":
+                if (speedUpgradable) {
+                    this.upgradable = true;
+                    System.out.println("Top Speed is upgraded");
+                } else {
+                    this.upgradable = false;
+                    System.out.println("Top Speed is not upgraded");
+                }
+                break;
+            case "handling":
+                if (handlingUpgradeable) {
+                    this.upgradable = true;
+                    System.out.println("Handling is upgraded");
+                } else {
+                    this.upgradable = false;
+                    System.out.println("Handling is not upgraded");
+                }
+                break;
+            case "reliability":
+                if (reliabilityUpgradeable) {
+                    this.upgradable = true;
+                    System.out.println("Reliability is upgraded");
+                } else {
+                    this.upgradable = false;
+                    System.out.println("Reliability is not upgraded");
+                }
+                break;
+        }
+    }
     public ArrayList<String> getUpgrades() {return upgrades;}
 }
