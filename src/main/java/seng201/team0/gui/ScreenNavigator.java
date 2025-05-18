@@ -87,11 +87,14 @@ public class ScreenNavigator {
     }
 
     public RaceController launchRaceScreen(RaceManager raceManager, Race race, Route route, Car car) {
-        //RaceService raceService = new RaceService(race, route, car);
         RaceController controller = new RaceController(raceManager, race, route, car);
         launchScreen(controller);
         return controller;
-        //controller.getRaceService().startRace();
+    }
+
+    public void launchResultsScreen(RaceManager raceManager, Race race, Route route) {
+        ScreenController controller = new ResultsController(raceManager, race, route);
+        launchScreen(controller);
     }
     /**
      * Replaces the root border pane's center component with the screen defined by the given
