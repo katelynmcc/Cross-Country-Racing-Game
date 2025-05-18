@@ -93,14 +93,14 @@ public class CarSetupController extends ScreenController {
          */
         // Initializing the ListView
         carList.setCellFactory(new CarCellFactory());
-        carList.setItems(ShopService.getAllcars());/*changed to go through shopService*/
+        carList.setItems(ShopService.getAllCars());/*changed to go through shopService*/
 
         // Handling user input with ListViews
         // By default a user can only select one item, though we can allow multiple with
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            onCarClicked(ShopService.getAllcars(), carList.getSelectionModel().getSelectedIndices().getFirst());/*changed to go through shopService*/
+            onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst());/*changed to go through shopService*/
 
             /**
              * next is assigning buttons to their functions
