@@ -37,7 +37,6 @@ public class NPCRaceService implements Runnable{
         this.route = route;
         this.car = new Car();
         this.fuelLevel = car.getFuelEconomy();
-        this.raceController = raceController;
         distanceProgress = 0;
         double timePassed = 0;
         fStopNum = 1;
@@ -54,13 +53,10 @@ public class NPCRaceService implements Runnable{
         this.finishLatch = finishLatch;
     }
 
-    private final AtomicBoolean isPaused = new AtomicBoolean(false);
-
 
     public void refuel() {
         fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
         timePassed += 18;
-        isPaused.set(false);
     }
 
     public synchronized void startRace() {
@@ -70,19 +66,15 @@ public class NPCRaceService implements Runnable{
             //System.out.printf("Racer thread #%s started%n", Thread.currentThread().getName());
             int i = 1;
             while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
-                if (isPaused.get()) {
-                    continue;
-                }
-
-                System.out.println("Starting loop " + i + " of " + raceDuration);
                 distanceProgress += (double) car.getSpeed() / 10; // route.getDistance(); // controller needs this info for progress bar
-                System.out.println(distanceProgress + " should be less than " + (200 * fStopNum));
                 if (distanceProgress > 300 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
                     refuel();
                     fStopNum++;
                 }
                 if (fuelLevel < (double) car.getSpeed() / 10) { //run out of fuel
-                    System.out.println("Not enough fuel");
+                    setFinishTime(timePassed);
+                    finishTimes.put(id, timePassed);
+                    finishLatch.countDown();
                     break;
                 } else {
                     fuelLevel -= ((double) car.getSpeed() / 10);
@@ -90,8 +82,6 @@ public class NPCRaceService implements Runnable{
                 }
 
                 Random random = new Random();
-                System.out.println(String.format("%s & %s > %s numEvents: %s", !hasBrokenDown ? "True" : "Breakable",
-                        distanceProgress, (distanceProgress / car.getReliability()) * numOfEvents, numOfEvents));
                 if (!hasBrokenDown && (distanceProgress > (route.getDistance() / car.getReliability()) * numOfEvents)) {
                     numOfEvents++;
                     if (random.nextInt(11) <= 3) {
@@ -102,7 +92,6 @@ public class NPCRaceService implements Runnable{
                 if (distanceProgress/route.getDistance() > 1){
                     setFinishTime(timePassed);
                     finishTimes.put(id, timePassed);
-                    System.out.println("########################################" + timePassed);
                     finishLatch.countDown();
                 }
                 //random events go here!
@@ -115,11 +104,11 @@ public class NPCRaceService implements Runnable{
                 //   raceExecutor.killExecutor();
                 i++;
             }
+            setFinishTime(timePassed);
+            finishTimes.put(id, timePassed);
+            finishLatch.countDown();
+            System.out.printf("NPC %s finished Race%n", this.id);
         }, "NPCRaceThread").start();
-
-
-        //random events: pic up a passenger adds 30 mins, gain $100?
-        //fuel up adds 18 mins, gain full tank
     }
     
     private void setFinishTime(int timePassed){
@@ -134,11 +123,12 @@ public class NPCRaceService implements Runnable{
         readyLaunch.countDown();
         try {
             startLaunch.await();
+            System.out.println("Car" + this.id);
+            startRace();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        System.out.println("Car" + this.id);
-        startRace();
+
     }
     
 }
