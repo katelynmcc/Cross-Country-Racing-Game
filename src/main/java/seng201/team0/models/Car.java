@@ -198,7 +198,7 @@ public class Car implements Purchasable {
     public void setName(String name) {this.name = name;}
     public String getImage() {return carImage;}
     public void addUpgrade(String upgrade) {this.upgrades.add(upgrade);}
-    public int getSellPrice() {return (int) (buyPrice * 0.7);}
+    public int getSellPrice() {return (int) (buyPrice * 0.7) + 50 * upgrades.toArray().length;}
     public boolean isOwned() {return owned;}
     public boolean isUpgradable(){return upgradable;}
     public void setIsUpgradable(Car selectedCar, Part selectedpart){
