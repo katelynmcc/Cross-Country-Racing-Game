@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * RaceService runs all the logic behind the race, and initiates the consequential changes in the javaFX GUI
- * main @author Hannah
+ * @author Hannah
  */
 
 public class RaceService implements Runnable{
@@ -35,6 +35,7 @@ public class RaceService implements Runnable{
     int numBreakChances = 1;
     int numHitchChances = 1;
     int numWeatherChances = 1;
+    int trueSpeed;
     private CountDownLatch readyLaunch;
     private CountDownLatch startLaunch;
     private int finishTime;
@@ -108,6 +109,20 @@ public class RaceService implements Runnable{
         listener.travellerAppears();
     };
 
+    Runnable badWeather = () -> {
+        isPaused.getAndSet(true);
+        listener.badWeatherEvent();
+    };
+
+    Runnable showStartMessage = () -> {
+        isPaused.getAndSet(true);
+        listener.showStartMessage(trueSpeed);
+    };
+
+    Runnable endRace = () -> {
+        listener.onRaceEnded();
+    };
+
     /**
      * refuel() updates the car fuel level, adds some time passed, tells the RaceController to update its visuals for the user, then 'unpauses' the race
      */
@@ -116,7 +131,7 @@ public class RaceService implements Runnable{
         timePassed += 18;
         listener.onFuelChange(fuelLevel);
         listener.onTimePassed(timePassed);
-        isPaused.set(false);
+        isPaused.getAndSet(false);
     }
 
     /**
@@ -129,7 +144,7 @@ public class RaceService implements Runnable{
         } else {
             raceManager.setMoney(raceManager.getMoney() - 500);
             car.setBroken(false);
-            isPaused.set(false);
+            isPaused.getAndSet(false);
         }
     }
 
@@ -140,14 +155,14 @@ public class RaceService implements Runnable{
     public void takeTraveller() {
         raceManager.setMoney(raceManager.getMoney() + 100);
         timePassed += 30;
-        isPaused.set(false);
+        isPaused.getAndSet(false);
     }
 
     /**
      * noAction() tells the RaceService to continue the race, is used when the user chooses to take no action when given options
      */
     public void noAction() {
-        isPaused.set(false);
+        isPaused.getAndSet(false);
     }
 
     /**
@@ -160,25 +175,36 @@ public class RaceService implements Runnable{
             addListener(this.raceController);
             System.out.println("Starting Race");
             int raceDuration = race.getDuration() * 60; ///converting the duration from hours to minutes
+            trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) * (car.getSpeed() / 10));
+            System.out.println("true speed: " + trueSpeed);
             int i = 1;
+            /// alter car speed to be impacted by terrain & car handling --> notification on screen that they have to click OK to unpause
             while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
                 /// checking if waiting on user choice to continue race progression e.g. fuel up
                 if (isPaused.get()) {
                     continue;
                 }
+                if (distanceProgress == 0 && trueSpeed == car.getSpeed() && route.getTerrain() > 0 ) {
+                    Platform.runLater(() -> {showStartMessage.run();});
+                }
                 /// updating distanceProgress based on car travel every 6 mins ***if want to change to 3 swap 10 to 20
-                distanceProgress += (double) car.getSpeed() / 10; // route.getDistance(); // controller needs this info for progress bar'
+                distanceProgress += (double) trueSpeed / 10; // route.getDistance(); // controller needs this info for progress bar
+                if (distanceProgress >= route.getDistance()) {
+                    Platform.runLater(() -> {endRace.run();});
+                    break;
+                }
                 /// every 350kms pops up a fuel stop
                 if (distanceProgress > 350 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
                     Platform.runLater(() -> {askForRefuel.run();});
                     fStopNum++;
                 }
                 /// checks whether car has enough fuel to drive
-                if (fuelLevel < (double) car.getSpeed() / 10) { //if run out of fuel
+                System.out.println("### fuelLevel: " + fuelLevel + " & next distance: " + (double) trueSpeed / 10);
+                if (fuelLevel < (double) trueSpeed / 10) { //if run out of fuel
                     Platform.runLater(() -> {notifyNoFuel.run();});
                     break; ///ends the race if no fuel
                 } else {
-                    fuelLevel -= ((double) car.getSpeed() / 10);
+                    fuelLevel -= ((double) trueSpeed / 10);
                     timePassed += 6;
                 }
                 /// random events are called here
@@ -192,14 +218,22 @@ public class RaceService implements Runnable{
                         Platform.runLater(() -> {carBreaksDown.run();});
                     }
                 }
-                /// next is the stranded traveller, likely-hood is based on terrain & distance, and then a same chance as breakdown
-            if (route.getTerrain() < 3 && distanceProgress > (300 + (route.getTerrain() * 300)) * numHitchChances) {
-                numHitchChances++;
-                if (random.nextInt(11) <= 3) {
-                    System.out.println("Hitchhiker event happened here");
-                    Platform.runLater(() -> {travellerAppears.run();});
+                /// The stranded traveller, likely-hood is based on terrain & distance, and then a same chance as breakdown
+                if (route.getTerrain() < 3 && distanceProgress > (300 + (route.getTerrain() * 300)) * numHitchChances) {
+                    numHitchChances++;
+                    if (random.nextInt(11) <= 3) {
+                        Platform.runLater(() -> {travellerAppears.run();});
+                    }
                 }
-            }
+                /// weather event, more likely to happen when terrain is worse.
+                if (distanceProgress > (((double) route.getDistance() / route.getTerrain() + 1) * numBreakChances)
+                        && (route.getDistance() - distanceProgress) > 100) {
+                    numWeatherChances++;
+                    if (random.nextInt(11) <= 1) {
+                        Platform.runLater(() -> {badWeather.run();});
+                        break;
+                    }
+                }
                 if (distanceProgress/route.getDistance() > 1){
                     setFinishTime(timePassed);
                 }
@@ -217,6 +251,7 @@ public class RaceService implements Runnable{
                 i++;
             }
         }, "RacerThread").start();
+
 
 
         //random events: pic up a passenger adds 30 mins, gain $100?
