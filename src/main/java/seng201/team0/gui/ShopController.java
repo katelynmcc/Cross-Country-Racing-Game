@@ -166,6 +166,7 @@ public class ShopController extends ScreenController {
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
         buyButton.setDisable(true);
         sellButton.setDisable(true);
+        updateCarStats(ShopService.getAllcars().getFirst());
     }
 
     @Override
