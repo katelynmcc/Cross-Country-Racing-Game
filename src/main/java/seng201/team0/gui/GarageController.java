@@ -12,61 +12,25 @@ import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.ShopService;
+import seng201.team0.services.UpgradesService;
 
 import java.util.List;
 import java.util.Objects;
 
 public class GarageController extends ScreenController {
     @FXML
-    public Label carNameLabel;
-    @FXML
-    public Label speedLabel;
-    @FXML
-    public Label handlingLabel;
-    @FXML
-    public Label fuelLabel;
-    @FXML
-    public Label reliabilityLabel;
-    @FXML
-    public Button ownedCar1;
-    @FXML
-    public Button ownedCar2;
-    @FXML
-    public Button ownedCar3;
-    @FXML
-    public Button ownedCar4;
-    @FXML
-    public Button ownedCar5;
-    @FXML
-    public Button upgradeCar;
-    @FXML
-    public Button RaceWithCar;
-    @FXML
-    public Button raceCarButton;
-    @FXML
-    public Button part1;
-    public Button part2;
-    @FXML
-    public Button part3;
-    @FXML
-    public Button part4;
-    @FXML
-    public Label part1OwnedLabel;
-    @FXML
-    public Label part2OwnedLabel;
-    @FXML
-    public Label part3OwnedLabel;
-    @FXML
-    public Label part4OwnedLabel;
-    @FXML
-    public Label upgradesLabel;
-    @FXML
     private Button backButton;
-    public Car selectedCar;
-    public Part selectedPart;
-    private List<Button> ownedCarsButtons;
-    private List<Button> partButtons;
-    private static Car selectedRaceCar;
+    public Label carNameLabel; public Label speedLabel; public Label handlingLabel; public Label fuelLabel; public Label reliabilityLabel; public Label upgradesLabel;
+    public Button ownedCar1; public Button ownedCar2; public Button ownedCar3; public Button ownedCar4; public Button ownedCar5;
+    public Button upgradeCar; public Button RaceWithCar; public Button raceCarButton;
+    public Button part1; public Button part2; public Button part3; public Button part4;
+    public Label part1OwnedLabel; public Label part2OwnedLabel; public Label part3OwnedLabel; public Label part4OwnedLabel;
+
+    public Car selectedCar; public Part selectedPart; private static Car selectedRaceCar;
+    private List<Button> ownedCarsButtons; private List<Button> partButtons;
+
+    private UpgradesService upgradesService = new UpgradesService();
+
 
     private void onBackClicked() {
         getRaceManager().onReturnToMainRequested();
@@ -82,6 +46,7 @@ public class GarageController extends ScreenController {
             }
         }
     }
+
     public void onPartButtonClicked(int partIndex) { /*sets selected part to pink*/
         selectedPart = ShopService.getAllParts().get(partIndex);
         updatePartStats(selectedPart);
@@ -93,18 +58,19 @@ public class GarageController extends ScreenController {
             }
         }
     }
+
     public void updateCarStats(Car car) { /*updates car stats*/
         carNameLabel.setText(car.getName());
-        speedLabel.setText(String.format("Speed: %skm/hr, %b, %s", car.getSpeed(), car.isUpgradable(), car.getSpeedIndex()));
-        handlingLabel.setText(String.format("Hand: %s, %b, %s", car.getHandling(), car.isUpgradable(), car.getHandlingIndex()));
-        fuelLabel.setText(String.format("Fuel %skm/tank, %b, %s", car.getFuelEconomy(), car.isUpgradable(), car.getFuelIndex()));
-        reliabilityLabel.setText(String.format("R: %s, %b, %s", car.getReliabilityString(), car.isUpgradable(), car.getReliabilityIndex()));
+        speedLabel.setText(String.format("Top Speed: %skm/hr", car.getSpeed()));
+        handlingLabel.setText(String.format("Handling: %s", car.getHandling()));
+        fuelLabel.setText(String.format("Fuel Economy: %skm/tank", car.getFuelEconomy()));
+        reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
-    }
+    }//move
     public void updatePartStats(Part part) { /*updates part stats*/
         carNameLabel.setText(part.getName());
         speedLabel.setText(String.format("This part will improve your car's %s",part.getPartFeature()));
-        handlingLabel.setText(String.format("improves %s by %s",part.getPartFeature(), part.getImprovingValue()));
+        handlingLabel.setText(String.format("improves %s",part.getPartFeature()));
         fuelLabel.setText(String.format(" %s", part.getDescription()));
         reliabilityLabel.setText(String.format("You own %s of these", part.getAmountOwned()));
         upgradesLabel.setText("");
@@ -129,6 +95,7 @@ public class GarageController extends ScreenController {
         updatePartButtons();
         selectedRaceCar = ShopService.getOwnedCars().getFirst(); /*sets default race car to first owned car so that race can be opened without opening garage first*/
         setSelectedRaceCar(selectedRaceCar);
+        onCarButtonClicked(0);
 
     }
     public void updatePartButtons(){
@@ -143,13 +110,7 @@ public class GarageController extends ScreenController {
                 imageView.setFitWidth(60);
                 imageView.setFitHeight(57);
 
-                Label nameLabel = new Label(part.getName());
-                nameLabel.setWrapText(true);
-                nameLabel.setMaxWidth(100);
-                nameLabel.setAlignment(Pos.CENTER);
-                nameLabel.setTextAlignment(TextAlignment.CENTER);
-
-                VBox vbox = new VBox(imageView, nameLabel);
+                VBox vbox = new VBox(imageView);
                 vbox.setAlignment(Pos.CENTER);
                 vbox.setSpacing(5);
 
@@ -184,13 +145,7 @@ public class GarageController extends ScreenController {
                 imageView.setFitWidth(60);
                 imageView.setFitHeight(57);
 
-                Label nameLabel = new Label(ownedCar.getName());
-                nameLabel.setWrapText(true);
-                nameLabel.setMaxWidth(100);
-                nameLabel.setAlignment(Pos.CENTER);
-                nameLabel.setTextAlignment(TextAlignment.CENTER);
-
-                VBox vbox = new VBox(imageView, nameLabel);
+                VBox vbox = new VBox(imageView);
                 vbox.setAlignment(Pos.CENTER);
                 vbox.setSpacing(5);
 
@@ -215,11 +170,14 @@ public class GarageController extends ScreenController {
     }
     /*upgrades car if part owned and not used*/
     public void onUpgradeCarClicked() {
-        if (selectedCar != null) {
-            upgrade(selectedCar, selectedPart);
-            if (selectedCar.isUpgradable()) {
-                selectedCar.addUpgrade(String.valueOf(selectedPart.getName()));
-                selectedPart.use();
+        if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) { // move to car or upgradesService
+            upgradesService.upgrade(selectedCar, selectedPart);
+            if (upgradesService.getUpgraded()) {
+                onCarButtonClicked(ShopService.getOwnedCars().indexOf(selectedCar));
+            } else if (upgradesService.getHandlingError()){
+                upgradesLabel.setText("Car already has max handling");
+            } else {
+                upgradesLabel.setText(String.format("This car already has max %s", selectedPart.getPartFeature()));
             }
             updatePartOwnedLabels();
         } else {
@@ -231,48 +189,23 @@ public class GarageController extends ScreenController {
         setSelectedRaceCar(selectedRaceCar);
     }
     public void setSelectedRaceCar(Car car){
+        ImageView imageView = new ImageView(car.getImage());
+        imageView.setPreserveRatio(true);
+        imageView.setFitWidth(60);
+        imageView.setFitHeight(57);
+
+        VBox vbox = new VBox(imageView);
+        vbox.setAlignment(Pos.CENTER);
+        vbox.setSpacing(5);
+
+        raceCarButton.setGraphic(vbox);
+        raceCarButton.setDisable(false);
+
         selectedRaceCar = car;
-        raceCarButton.setText(selectedRaceCar.getName());
         getRaceManager().setRaceCar(selectedRaceCar);
     }
     public void OnRaceCarClicked() {
         updateCarStats(selectedRaceCar);
     }
-    public void upgrade(Car car, Part part){ /*upgrades car*/
-        String feature = part.getPartFeature();
-        if (car.isUpgradable()) {
-            switch (feature) {
-                case "fuel economy":
-                    if (!car.getFuelIsMax()){
-                        car.setFuelEconomy(car.getFuelIndex() + 1);
-                    }
-                    break;
-                case "top speed":
-                    if (!car.getSpeedIsMax()) {
-                        car.setSpeed(car.getSpeedIndex() + 1);
-                    }
-                    break;
-                case "handling":
-                    if (!car.getHandlingIsMax()) {
-                        car.setHandling(car.getHandlingIndex() + 1);
-                    }
-                    break;
-                case "reliability":
-                    if (!car.getReliabilityIsMax()){
-                        String prevReliability = car.getReliabilityString();
-                        car.setReliability(car.getReliabilityIndex() + 1);
-                        if(Objects.equals(car.getReliabilityString(), prevReliability)) {
-                            car.setReliability(car.getReliabilityIndex() + 1);
 
-                        }
-                        System.out.println(car.getReliabilityString());
-                        System.out.println(prevReliability);
-                    }
-                    break;
-
-            }
-        } else {
-            upgradesLabel.setText(String.format("This car already has max %s", part.getPartFeature()));
-    }
-        upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
-}}
+}

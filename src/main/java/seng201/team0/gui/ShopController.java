@@ -151,14 +151,14 @@ public class ShopController extends ScreenController {
         partList.setCellFactory(new PartCellFactory());
         partList.setItems(FXCollections.observableArrayList(getRaceManager().getDefaultParts()));
         carList.setCellFactory(new CarCellFactory());
-        carList.setItems(ShopService.getAllcars());
+        carList.setItems(ShopService.getAllCars());
         // Handling user input with ListViews
         // By default a user can only select one item, though we can allow multiple with
         partList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            onCarClicked(ShopService.getAllcars(), carList.getSelectionModel().getSelectedIndices().getFirst());
+            onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst());
         });
         partList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>) r -> {
             onPartClicked(ShopService.getAllParts(), partList.getSelectionModel().getSelectedIndices().getFirst());
@@ -166,6 +166,7 @@ public class ShopController extends ScreenController {
         moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
         buyButton.setDisable(true);
         sellButton.setDisable(true);
+        updateCarStats(ShopService.getAllCars().getFirst());
     }
 
     @Override
@@ -191,7 +192,7 @@ public class ShopController extends ScreenController {
             } else {
                 fundsLabel.setText("Insufficient funds");
             }
-            onCarClicked(ShopService.getAllcars(), selectedCarIndex);
+            onCarClicked(ShopService.getAllCars(), selectedCarIndex);
 
         } else if (selectedPart != null) {
             if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
@@ -216,7 +217,7 @@ public class ShopController extends ScreenController {
             getRaceManager().setMoney(money + selectedCar.getSellPrice());
             selectedCar.sell();
             sellButton.setDisable(true);
-            onCarClicked(ShopService.getAllcars(), selectedCarIndex);
+            onCarClicked(ShopService.getAllCars(), selectedCarIndex);
         } else if (selectedPart != null && !ShopService.getUnownedParts().contains(selectedPart)) {
             getRaceManager().setMoney(money + selectedPart.getSellPrice());
             selectedPart.sell();

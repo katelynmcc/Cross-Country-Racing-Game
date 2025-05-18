@@ -5,10 +5,8 @@ import seng201.team0.services.ShopService;
 import java.util.Random;
 
 public class Part { /* edit later based on what is decided */
-    private boolean owned = false; /* added owned and set to false by default*/
     private String name;
     private int cost;
-    private int sellPrice; /* changed to int and handle further down*/
     private static final int[] COST = {50, 100, 175, 250, 300, 400};
     private String description;
     private double improvingValue;
@@ -48,7 +46,8 @@ public class Part { /* edit later based on what is decided */
     }
 
     public void sell() {
-        this.owned = false;
+        /* added owned and set to false by default*/
+        boolean owned = false;
         removeOwnedPart(this);
         addUnownedPart(this);
         this.amountOwned -= 1;
@@ -151,8 +150,8 @@ public class Part { /* edit later based on what is decided */
         ShopService.getOwnedParts().remove(part);
     }
     public int getSellPrice() {
-        sellPrice = (int) (cost * 0.7);
-        return sellPrice;
+        /* changed to int and handle further down*/
+        return (int) (cost * 0.7);
     }
 
 }
