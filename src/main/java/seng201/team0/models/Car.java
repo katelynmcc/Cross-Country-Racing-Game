@@ -107,6 +107,7 @@ public class Car implements Purchasable {
     public int getSpeedIndex(){return speedIndex;}
     public void setSpeedIndex(int chosenValue) {this.speedIndex = chosenValue;}
     public boolean getSpeedIsMax(){return speedIsMax;}
+    public void setSpeedIsMax(boolean chosenValue) {this.speedIsMax = chosenValue;}
     public void setSpeedIsMax(int speed){
         if (speed == 250){
             this.speedUpgradable = false;
@@ -127,6 +128,7 @@ public class Car implements Purchasable {
     public int getHandlingIndex() {return handlingIndex;}
     public void setHandlingIndex(int chosenValue) {this.handlingIndex = chosenValue;}
     public boolean getHandlingIsMax(){return handlingIsMax;}
+    public void setHandlingIsMax(boolean handlingIsMax) {this.handlingIsMax = handlingIsMax;}
     public void setHandlingIsMax(int handlingIndex) {
         if (handlingIndex == 4) {
             this.handlingUpgradeable = false;
@@ -136,6 +138,7 @@ public class Car implements Purchasable {
             this.handlingIsMax = false;
         }
     }
+
     public int getReliability() {return reliability;}
     public String getReliabilityString() {
         if (reliability >= 5) {
@@ -160,6 +163,7 @@ public class Car implements Purchasable {
     public int getReliabilityIndex() {return reliabilityIndex;}
     public void setReliabilityIndex(int chosenValue) {this.reliabilityIndex = chosenValue;}
     public boolean getReliabilityIsMax(){return reliabilityIsMax;}
+    public void setReliabilityIsMax(boolean reliabilityIsMax) {this.reliabilityIsMax = reliabilityIsMax;}
     public void setReliabilityIsMax(int reliability){
         if(reliability == 1){
             this.reliabilityUpgradeable = false;
@@ -180,6 +184,7 @@ public class Car implements Purchasable {
     public int getFuelIndex() {return fuelIndex;}
     public void setFuelIndex(int chosenValue) {this.fuelIndex = chosenValue;}
     public boolean getFuelIsMax(){return fuelIsMax;}
+    public void setFuelIsMax(boolean fuelIsMax) {}
     public void setFuelIsMax(int fuelEconomy){
         if(fuelEconomy == 700){
             this.fuelUpgradeable = false;
