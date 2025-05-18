@@ -23,7 +23,6 @@ public class Route {
         this.terrain = idNum;
         this.difficulty = generateDifficulty();
         this.description = generateDescription();
-        System.out.println(description);
     }
 
     public String generateDifficulty() {
@@ -71,6 +70,7 @@ public class Route {
         return difficulty;
     }
     public int getTerrain() { return terrain; }
+    public String getTerrainName() {return TERRAIN[terrain];}
 
 
 }
