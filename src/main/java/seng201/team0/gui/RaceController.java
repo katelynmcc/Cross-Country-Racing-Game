@@ -166,7 +166,25 @@ public class RaceController extends ScreenController implements RaceListener{
         notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
         noButton.setVisible(false);
         yesButton.setText("OK");
-        yesButton.setOnAction(event -> {getRaceManager().onReturnToMainRequested();});
+        yesButton.setOnAction(event -> {
+            getRaceManager().onReturnToMainRequested();
+            hideNotifications();});
+    }
+
+    @Override
+    public void travellerAppears() {
+        showNotifications();
+        notificationLabel.setText("A hitcher hiker has appeared! They'll pay you $100 to take them with you, but will cause a delay of 30 minutes...");
+        detailLabel.setText("Take Hitch Hiker [ Gain: $100\tLose: 30 minutes ]");
+        noButton.setText("Leave them");
+        noButton.setOnAction(event -> {
+            raceService.noAction();
+            hideNotifications();
+        });
+        yesButton.setText("Take them");
+        yesButton.setOnAction(event -> {
+            raceService.takeTraveller();
+            hideNotifications();});
     }
 
     private void hideNotifications() {
