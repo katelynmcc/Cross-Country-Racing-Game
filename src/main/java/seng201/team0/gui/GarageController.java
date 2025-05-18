@@ -130,6 +130,7 @@ public class GarageController extends ScreenController {
         updatePartButtons();
         selectedRaceCar = ShopService.getOwnedCars().getFirst(); /*sets default race car to first owned car so that race can be opened without opening garage first*/
         setSelectedRaceCar(selectedRaceCar);
+        onCarButtonClicked(0);
 
     }
     public void updatePartButtons(){
@@ -222,8 +223,19 @@ public class GarageController extends ScreenController {
         setSelectedRaceCar(selectedRaceCar);
     }
     public void setSelectedRaceCar(Car car){
+        ImageView imageView = new ImageView(car.getImage());
+        imageView.setPreserveRatio(true);
+        imageView.setFitWidth(60);
+        imageView.setFitHeight(57);
+
+        VBox vbox = new VBox(imageView);
+        vbox.setAlignment(Pos.CENTER);
+        vbox.setSpacing(5);
+
+        raceCarButton.setGraphic(vbox);
+        raceCarButton.setDisable(false);
+
         selectedRaceCar = car;
-        raceCarButton.setText(selectedRaceCar.getName());
         getRaceManager().setRaceCar(selectedRaceCar);
     }
     public void OnRaceCarClicked() {
@@ -249,9 +261,17 @@ public class GarageController extends ScreenController {
                 break;
             case "handling":
                 if (!car.getHandlingIsMax()) {
-                    car.setHandling(car.getHandlingIndex() + 1);
-                    System.out.println(car.getHandling());
-                    upgraded = true;
+                    try {
+                        car.setHandling(car.getHandlingIndex() + 1);
+                        System.out.println(car.getHandling());
+                        upgraded = true;
+                    } catch (Exception e) {
+                        System.out.println("Car already has max handling");
+                        upgradesLabel.setText("Car already has max handling");
+                        upgraded = false;
+                    }
+
+
                 }
                 break;
             case "reliability":
