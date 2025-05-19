@@ -60,8 +60,8 @@ public class Route {
     public void setDistance(int distance) {
         this.distance = distance;
     }
-    public String getFuelStops() {
-        return String.valueOf(fuelStops);
+    public int getFuelStops() {
+        return fuelStops;
     }
     public void setFuelStops(int fuelStops) {
         this.fuelStops = fuelStops;
