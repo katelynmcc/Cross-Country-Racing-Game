@@ -40,6 +40,11 @@
                   <Insets bottom="10.0" left="55.0" right="55.0" top="10.0" />
                </VBox.margin>
             </Label>
+            <Label fx:id="moneyLabel" text="Money: $-,---" wrapText="true">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="10.0" right="5.0" top="5.0" />
+               </VBox.margin>
+            </Label>
             <Label fx:id="speedLabel" text="Speed: --km/h" wrapText="true">
                <VBox.margin>
                   <Insets bottom="5.0" left="10.0" right="5.0" top="5.0" />
@@ -62,7 +67,7 @@
             </Label>
          </children>
       </VBox>
-      <Label fx:id="raceNameLabel" text="Race Name, Route Name" GridPane.valignment="TOP">
+      <Label fx:id="raceNameLabel" text="Race Name, Route Name" GridPane.columnSpan="2" GridPane.valignment="TOP">
          <font>
             <Font name="DejaVu Serif Bold" size="20.0" />
          </font>
