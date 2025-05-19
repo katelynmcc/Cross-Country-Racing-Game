@@ -126,20 +126,25 @@ public class RaceService implements Runnable{
      * refuel() updates the car fuel level, adds some time passed, tells the RaceController to update its visuals for the user, then 'unpauses' the race
      */
     public void refuel() {
-        fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
-        timePassed += 18;
-        listener.onFuelChange(fuelLevel);
-        listener.onTimePassed(timePassed);
+        if (raceManager.getMoney() < 50) {
+            listener.insufficientFunds("fuel");
+        } else {
+            raceManager.setMoney(raceManager.getMoney() - 50);
+            fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
+            timePassed += 18;
+            listener.onFuelChange(fuelLevel);
+            listener.onTimePassed(timePassed);
+        }
         isPaused.getAndSet(false);
     }
 
     /**
      * fixCar() checks if the user has enough money to fix their car, if not it will tell RaceController to tell the user.
-     * Otherwise, it will take money form the user, update the cars state to not broken, and resume the race.
+     * Otherwise, it will take money from the user, update the cars state to not broken, and resume the race.
      */
     public void fixCar() {
         if (raceManager.getMoney() < 500) {
-            listener.insufficientFunds();
+            listener.insufficientFunds("break");
             setFinishTime(race.getDuration() * 60);
         } else {
             raceManager.setMoney(raceManager.getMoney() - 500);
@@ -206,7 +211,7 @@ public class RaceService implements Runnable{
                 if (fuelLevel < (double) trueSpeed / 60) { //if run out of fuel
                     Platform.runLater(() -> {notifyNoFuel.run();});
                     setFinishTime(raceDuration);
-                    reasonComplete = "You ran out of Fuel, and had to forfeit the race.";
+                    reasonComplete = "You ran out of fuel, and had to forfeit the race.";
                     break; ///ends the race if no fuel
                 } else {
                     fuelLevel -= ((double) trueSpeed / 60);
