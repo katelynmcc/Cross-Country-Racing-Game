@@ -21,7 +21,7 @@ public class Car implements Purchasable {
     private static final int[] SPEED = {150, 165, 180, 185, 190, 205, 210, 235, 250}; //this is km/Hour
     private static final String[] HANDLING = {"Poor", "Okay", "Good", "Great", "Excellent"};
     private static final int[] RELIABILITY = {5, 5, 4, 4, 3, 3, 2, 2, 1};
-    private static final int[] FUEL_ECONOMY = {400, 450, 500, 525, 550, 575, 600, 650, 700}; //this is travel-able distance on a full tank in km
+    private static final int[] FUEL_ECONOMY = {415, 430, 445, 480, 505, 525, 555, 570, 585}; //this is travel-able distance on a full tank in km
 
 
 
@@ -46,11 +46,10 @@ public class Car implements Purchasable {
         } else {
             difficulty = 0;
         }
-        this.speed = CarService.carRandomizerInt(this, SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
+        this.speed = random.nextInt(190, 250); //CarService.carRandomizerInt(this, SPEED, difficulty, random, "speed"); /*added feature to check if fully upgraded */
         this.handling = CarService.carRandomizerString(this, HANDLING, difficulty, random);
         this.reliability = CarService.carRandomizerInt(this, RELIABILITY, difficulty, random, "reliability");
         this.fuelEconomy = CarService.carRandomizerInt(this, FUEL_ECONOMY, difficulty, random, "fuelEconomy");
-        this.buyPrice = CarService.priceCalculator(difficulty);
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
         this.isBroken = false;

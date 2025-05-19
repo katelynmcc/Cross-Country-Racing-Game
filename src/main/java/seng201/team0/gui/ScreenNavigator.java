@@ -12,6 +12,7 @@ import seng201.team0.models.Route;
 import seng201.team0.services.RaceService;
 
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * Class that handles navigation between various {@link ScreenController}s. This navigator
@@ -87,11 +88,14 @@ public class ScreenNavigator {
     }
 
     public RaceController launchRaceScreen(RaceManager raceManager, Race race, Route route, Car car) {
-        //RaceService raceService = new RaceService(race, route, car);
         RaceController controller = new RaceController(raceManager, race, route, car);
         launchScreen(controller);
         return controller;
-        //controller.getRaceService().startRace();
+    }
+
+    public void launchResultsScreen(RaceManager raceManager, Race race, Route route, Map<Integer, Integer> finishTimes, String reasonFailed) {
+        ScreenController controller = new ResultsController(raceManager, race, route, finishTimes, reasonFailed);
+        launchScreen(controller);
     }
     /**
      * Replaces the root border pane's center component with the screen defined by the given

@@ -17,13 +17,12 @@ public class Route {
     public Route(int duration, int idNum) {
         Random random = new Random();
         this.name = NAME[idNum];
-        int distanceBase = 150 * (duration/2);
+        int distanceBase = 200 * (duration/2);
         this.distance = random.nextInt((distanceBase), distanceBase + (distanceBase/5) * 2);
         this.fuelStops = (distance - 50) / 200;
         this.terrain = idNum;
         this.difficulty = generateDifficulty();
         this.description = generateDescription();
-        System.out.println(description);
     }
 
     public String generateDifficulty() {
@@ -71,6 +70,7 @@ public class Route {
         return difficulty;
     }
     public int getTerrain() { return terrain; }
+    public String getTerrainName() {return TERRAIN[terrain];}
 
 
 }

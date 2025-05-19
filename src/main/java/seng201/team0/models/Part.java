@@ -7,7 +7,7 @@ import java.util.Random;
 public class Part { /* edit later based on what is decided */
     private String name;
     private int cost;
-    private static final int[] COST = {50, 100, 175, 250, 300, 400};
+    private static final int[] COST = {680, 750, 815, 945, 1000, 1250};
     private String description;
     private double improvingValue;
     private String carFeature;
