@@ -43,11 +43,11 @@ public class RaceService implements Runnable{
 
     /**
      * The RaceService Constructor
-     * @param raceManager RaceManager
-     * @param race Race
-     * @param route Route
-     * @param car Car
-     * @param raceController RaceController
+     * @param raceManager RaceManager - hub of players info & managing flow of game
+     * @param race Race being driven
+     * @param route Route being driven
+     * @param car the players car
+     * @param raceController the RaceController that is listening for changes in race status
      */
     public RaceService(RaceManager raceManager, Race race, Route route, Car car, RaceController raceController) {
         this.raceManager = raceManager;
@@ -57,11 +57,15 @@ public class RaceService implements Runnable{
         this.fuelLevel = car.getFuelEconomy();
         this.raceController = raceController;
         distanceProgress = 0;
-        double timePassed = 0;
         fStopNum = 1;
         hasBrokenDown = false;
     }
 
+    /**
+     * A RaceService Constructor that is introducing the CountDownLatches from the RaceManager
+     * @param readyLaunch a countdownLatch signal the raceService will activate when running
+     * @param startLaunch a countDownLatch signal that the raceService will wait for.
+     */
     public RaceService(CountDownLatch readyLaunch, CountDownLatch startLaunch) {
         this.readyLaunch = readyLaunch;
         this.startLaunch = startLaunch;
@@ -76,6 +80,9 @@ public class RaceService implements Runnable{
         this.listener = listener;
     }
 
+    /**
+     * initializes our isPaused attribute that is used to 'pause' race progression when event occur so the play can react.
+     */
     private final AtomicBoolean isPaused = new AtomicBoolean(false);
 
     /**
@@ -153,6 +160,10 @@ public class RaceService implements Runnable{
         }
     }
 
+    /**
+     * dontFixCar() sets the finishTime of the player when they chose to or cannot repair their car during a race.
+     */
+
     public void dontFixCar() {
         setFinishTime(race.getDuration() * 60);
     }
@@ -175,7 +186,6 @@ public class RaceService implements Runnable{
     }
 
     /**
-     * may break up into smaller methods???
      * startRace() starts a new thread that performs a while loop to slowly progress the users progress in the race.
      * It tracks the distance progress, time, fuel levels, and initiates random events.
      */
@@ -220,17 +230,19 @@ public class RaceService implements Runnable{
                 /// random events are called here
                 Random random = new Random();
                 /// determines chance of breakdown based on car reliability 5 = 5 chances, 1 = 1 chance
-                if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)) {
+                if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)
+                        && (route.getDistance() - distanceProgress) > 50) {
                     numBreakChances++;
-                    if (random.nextInt(11) <= 3) {
+                    if (random.nextInt(11) <= 4) {
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> {carBreaksDown.run();});
                     }
                 }
-                /// The stranded traveller, likely-hood is based on terrain & distance, and then a same chance as breakdown
-                if (route.getTerrain() < 3 && distanceProgress > (300 + (route.getTerrain() * 300)) * numHitchChances) {
+                /// The stranded traveller, frequency of chance is based on terrain & distance, and then a same chance as breakdown
+                if (distanceProgress > (100 + (route.getTerrain() * 100)) * numHitchChances
+                        && (route.getDistance() - distanceProgress) > 150) {
                     numHitchChances++;
-                    if (random.nextInt(11) <= 3) {
+                    if (random.nextInt(11) <= 4) { /// 50% chance
                         Platform.runLater(() -> {travellerAppears.run();});
                     }
                 }
@@ -247,6 +259,7 @@ public class RaceService implements Runnable{
                 Platform.runLater(() -> {
                     updateScreenState.run();
                 });
+                /// adds the tangible progression of time for user
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
@@ -257,12 +270,25 @@ public class RaceService implements Runnable{
         }, "RacerThread").start();
     }
 
+    /**
+     * setFinishTime() takes the time passed and sets it as the finished time at the end f a players race (natural or because of external circumstances).
+     * @param timePassed int - the players time progression in the race
+     */
     public void setFinishTime(int timePassed){
         this.finishTime = timePassed;
     }
+
+    /**
+     * getFinishTime() is a getter for the int parameter finishTime
+     * @return the int finishTime
+     */
     public int getFinishTime() {
         return finishTime;
     }
+
+    /**
+     * Overridden run() method to add countdown and await features.
+     */
     @Override
     public void run() {
         readyLaunch.countDown();
