@@ -82,13 +82,12 @@ public class ResultsController extends ScreenController {
                     if (entry.getValue() < race.getDuration() * 60) {
                         playerTime = String.format("%d:%02d", entry.getValue() / 60, entry.getValue() % 60);
                         leaderboard.add(String.format("[%s] %s",
-
                                 playerTime, NameService.capitalize(raceManager.getName())));
                     }
                 } else if (entry.getValue() < race.getDuration() * 60) {
                     /// didn't finish race, so don't get a placing or prize
                     leaderboard.add(String.format("[%d:%02d] %s",
-                            entry.getValue() / 60, entry.getValue() % 60, raceManager.getNPCnames().get(entry.getKey())));
+                            entry.getValue() / 60, entry.getValue() % 60, raceManager.getNPCNames().get(entry.getKey())));
                 }
             });
     }
@@ -127,16 +126,16 @@ public class ResultsController extends ScreenController {
     }
 
     public void onOKClicked() {
-        getRaceManager().onResultsRead(prizeMoney);
+        getRaceManager().onResultsRead(prizeMoney, placing);
     }
 
     public void initialize() {
         background.setStyle(String.format("-fx-background-image: url('%s');", backgroundImage));
         raceNameLabel.setText(String.format("%s, %s", race.getName(), route.getName()));
-        raceDetailLabel.setText(String.format("%s terrain", route.getTerrainName()));
+        raceDetailLabel.setText(String.format("%s terrain", NameService.capitalize(route.getTerrainName())));
         List<Label> leaderboardLabels = List.of(place1Label, place2Label, place3Label, place4Label, place5Label, place6Label,
                 place7Label, place8Label, place9Label, place10Label);
-        for (int i = 0; i < leaderboardLabels.size() || i < leaderboard.size(); i++) {
+        for (int i = 0; i < leaderboardLabels.size() && i < leaderboard.size(); i++) {
             displayLeaderboard(leaderboardLabels, i);
         }
         int i = 0;

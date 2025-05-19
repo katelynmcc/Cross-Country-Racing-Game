@@ -30,6 +30,7 @@ import static java.util.Collections.shuffle;
 public class RaceManager {
     private String name;
     private int money;
+    private int totalPrizeMoney;
     private String difficulty;
     private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
     private int seasonLength;
@@ -43,6 +44,9 @@ public class RaceManager {
     private Car raceCar;
     private Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
     private final List<String> NPCnames = new ArrayList<>();
+    private int totalPlace;
+    private int totalPlacings;
+
 
     /**
      * Creates a new RaceManager, with default cars, parts, and races always present.
@@ -183,11 +187,34 @@ public class RaceManager {
         navigator.launchResultsScreen(this, race, route, finishTimes, reasonFailed);
     }
 
-    public void onResultsRead(int prizeMoney) {
+    public void onResultsRead(int prizeMoney, int placing) {
         money += prizeMoney;
-        racesEntered += 1;
-        navigator.launchMainScreen(this);
+        updateTotalPrizeMoney(prizeMoney);
         finishTimes.clear();
+        racesEntered += 1;
+        if (placing > 0) {
+            totalPlace += placing;
+            totalPlacings += 1;
+        }
+        if (racesEntered == seasonLength) {
+            onGameComplete();
+        } else {
+            navigator.launchMainScreen(this);
+        }
+    }
+
+    public void onGameComplete() {
+        navigator.launchEndScreen(this);
+    }
+
+    public void onQuitRequested() {
+        System.exit(0);
+        System.out.println("the game ended :)");
+    }
+
+    public void onPlayAgainRequested() {
+        System.exit(0);
+        //FXAppEntry.start();
     }
 
     public String formatTime(int time) {
@@ -196,13 +223,21 @@ public class RaceManager {
 
     public String getName() {return name;}
 
-    public List<String> getNPCnames() {
+    public List<String> getNPCNames() {
         return NPCnames;
     }
 
     public int getMoney() {
         return money;
     }
+
+    public void updateTotalPrizeMoney(int prizeMoney) {
+        this.totalPrizeMoney += prizeMoney;
+    }
+    public int getTotalPrizeMoney() {
+        return totalPrizeMoney;
+    }
+
     public void setMoney(int money) { /* set money*/
         this.money = money;
     }
@@ -215,6 +250,10 @@ public class RaceManager {
 
     public int getRacesEntered() {
         return racesEntered;
+    }
+
+    public int getAveragePlacing() {
+        return totalPlace / totalPlacings;
     }
     public List<Car> getOwnedCars() {
         return ownedCars;
