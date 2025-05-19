@@ -19,7 +19,7 @@ public class UpgradesServiceTest {
     @BeforeEach
     public void setupTest() {
         testUpgradesService = new UpgradesService();
-        testCar = new Car("TestCar1", 250, "Excellent", 1, 700, 3500);
+        testCar = new Car("TestCar1", 250, "Excellent", 1, 585, 3500);
 
         testSuspension = new Part("Suspension", "reliability", .2, "/images/suspension.png");
         testFuelTank = new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png");
@@ -30,7 +30,7 @@ public class UpgradesServiceTest {
 
     @Test
     public void testUpgradeMaxSpeed() {
-        testCar.setSpeed(8);
+        testCar.setSpeedIsMax(8);
         testUpgradesService.upgrade(testCar, testTurboBoost);
         assertFalse(testUpgradesService.getUpgraded());
         assertFalse(testCar.getUpgrades().contains("Turbo Boost"));
@@ -38,7 +38,7 @@ public class UpgradesServiceTest {
 
     @Test
     public void testUpgradeMaxReliability() {
-        testCar.setReliability(8);
+        testCar.setReliabilityIsMax(8);
         testUpgradesService.upgrade(testCar, testSuspension);
         assertFalse(testUpgradesService.getUpgraded());
         assertFalse(testCar.getUpgrades().contains("Suspension"));
@@ -46,7 +46,7 @@ public class UpgradesServiceTest {
 
     @Test
     public void testUpgradeMaxFuel() {
-        testCar.setFuelEconomy(8);
+        testCar.setFuelIsMax(8);
         testUpgradesService.upgrade(testCar, testFuelTank);
         assertFalse(testUpgradesService.getUpgraded());
         assertFalse(testCar.getUpgrades().contains("Fuel Tank"));
@@ -54,7 +54,7 @@ public class UpgradesServiceTest {
 
     @Test
     public void testUpgradeMaxHandling() {
-        testCar.setHandling(4);
+        testCar.setHandlingIsMax(4);
         testUpgradesService.upgrade(testCar, testTires);
         assertFalse(testUpgradesService.getUpgraded());
         assertFalse(testCar.getUpgrades().contains("Tires"));
