@@ -9,6 +9,7 @@ import seng201.team0.models.Part;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
 import seng201.team0.services.NPCRaceService;
+import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
 import javafx.application.Platform;
@@ -18,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+
+import static java.util.Collections.shuffle;
 
 /**
  * RaceManager that stores important features that will endure throughout the game.
@@ -38,6 +41,8 @@ public class RaceManager {
     private final ScreenNavigator navigator;
     private final List<Race> defaultRaces = new ArrayList<>();
     private Car raceCar;
+    private Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
+    private final List<String> NPCnames = new ArrayList<>();
 
     /**
      * Creates a new RaceManager, with default cars, parts, and races always present.
@@ -46,8 +51,17 @@ public class RaceManager {
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         this.money = 10000;
-
-
+        this.NPCnames.addAll(List.of("Mikaela Matthews", "Preston Rojas", "Adaline Marks", "Amos Keith",
+                "Elyse Jarvis", "Marlon Harding", "Aniya Dunn", "Dawson Lawrence", "Lauren Black",
+                "Matteo Schmitt", "Queen Greer", "Riccardo Perez", "Eleanor Anthony", "Shiloh Carrillo",
+                "Harry Sutton", "Warren Hensley", "Malaya Pruitt", "Katlin Cantu", "Galileo Kerr",
+                "Louie Andrews", "Payton Buckley", "Aryan Landry", "Imogen Barnes", "Damian Ford",
+                "Alexandra Beltran", "Ricky Morris", "Genesis Riley", "Alex Juarez", "Juliet Robbins",
+                "Finnegan Dickson", "Emmalynn Elliott", "Blake Rosario", "Louisa Schultz", "Cody Munoz",
+                "Robin Robinson", "Matthew Ellison", "Raina Dominguez", "Maddison Rich", "Sunny Hampton",
+                "Hank May", "Adriana Tucker", "Ivan Hugh", "Zachary Hampton", "Hank Hopkins",
+                "Gabriela Gross", "Quinn Reese", "Rosemary Lynch", "Zane Barron", "Anya Waters",
+                "Maximilian Giles"));
         //need to create a default list of parts, cars, and races.
         navigator.launchWelcomeScreen(this);
     }
@@ -123,52 +137,57 @@ public class RaceManager {
         CountDownLatch finishlatch = new CountDownLatch(entries);
         RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
         PauseTransition pause = new PauseTransition(Duration.millis(100));
-        Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
 
         pause.setOnFinished(event -> {
             new Thread(() -> {
-                new Thread(new RaceService(readyLaunch, startLaunch)).start();
+                int playerTime;
+                new Thread(new RaceService(readyLaunch, startLaunch/*, userFinished)*/)).start();
                 for(int i = 1; i <= entries; i++) {
                     new Thread(new NPCRaceService(i, readyLaunch, startLaunch, race, route, finishTimes, finishlatch)).start();
                 }
                 try {
                     readyLaunch.await();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                System.out.println("All cars ready. start race");
-                startLaunch.countDown();
-                Platform.runLater(() -> controller.getRaceService().startRace());
-
-                try {
-                    finishlatch.await();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                int playerTime = controller.getRaceService().getFinishTime();
-                int i = 1;
-                while (i > playerTime) {
+                    System.out.println("All cars ready. start race");
+                    startLaunch.countDown();
+                    Platform.runLater(() -> controller.getRaceService().startRace());
                     try {
-                        Thread.sleep(200);
+                        finishlatch.await();
+                       // userFinished.await();
+                        System.out.println("All cars have finished, finishlatch.await() fulfilled");
+                        playerTime = controller.getRaceService().getFinishTime();
+                        int i = 1;
+                        while (i > playerTime) {
+                            try {
+                                Thread.sleep(100);
+                            } catch (InterruptedException e) {
+                                throw new RuntimeException(e);
+                            }
+                            playerTime = controller.getRaceService().getFinishTime();
+                        }
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
-                    playerTime = controller.getRaceService().getFinishTime();
-
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
                 System.out.println("Player time: " + formatTime(playerTime));
-
-                System.out.println("\n--- NPC Leaderboard ---");
-                finishTimes.entrySet().stream()
-                        .sorted(Map.Entry.comparingByValue())
-                        .forEach(entry -> {
-                            String formattedTime = formatTime(entry.getValue());
-                            System.out.println("NPC " + entry.getKey() + ": " + formattedTime);
-                        });
+                shuffle(NPCnames);
+                finishTimes.put(0, playerTime);
             }).start();
         });
         pause.play();
       //start race from here
+    }
+
+    public void onRaceComplete(Race race, Route route, String reasonFailed) {
+        navigator.launchResultsScreen(this, race, route, finishTimes, reasonFailed);
+    }
+
+    public void onResultsRead(int prizeMoney) {
+        money += prizeMoney;
+        racesEntered += 1;
+        navigator.launchMainScreen(this);
+        finishTimes.clear();
     }
 
     public String formatTime(int time) {
@@ -176,6 +195,10 @@ public class RaceManager {
     }
 
     public String getName() {return name;}
+
+    public List<String> getNPCnames() {
+        return NPCnames;
+    }
 
     public int getMoney() {
         return money;
