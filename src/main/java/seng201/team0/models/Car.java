@@ -4,7 +4,6 @@ import seng201.team0.gui.CarSetupController;
 import seng201.team0.services.CarService;
 
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Random;
 
 public class Car implements Purchasable {
@@ -100,15 +99,15 @@ public class Car implements Purchasable {
     public int getSpeed() {return speed;}
     public void setSpeed(int chosenValue) {
         this.speed = SPEED[chosenValue];
-        setSpeedIsMax(speed);
         setSpeedIndex(chosenValue);
+        setSpeedIsMax(chosenValue);
         }
     public int getSpeedIndex(){return speedIndex;}
     public void setSpeedIndex(int chosenValue) {this.speedIndex = chosenValue;}
     public boolean getSpeedIsMax(){return speedIsMax;}
     public void setSpeedIsMax(boolean chosenValue) {this.speedIsMax = chosenValue;}
-    public void setSpeedIsMax(int speed){
-        if (speed == 250){
+    public void setSpeedIsMax(int speedIndex){
+        if (speedIndex == 8){
             this.speedUpgradable = false;
             this.speedIsMax = true;
         } else {
@@ -122,7 +121,7 @@ public class Car implements Purchasable {
     public void setHandling(int chosenValue) {
         this.handling = HANDLING[chosenValue];
         setHandlingIndex(chosenValue);
-        setHandlingIsMax(handlingIndex);
+        setHandlingIsMax(chosenValue);
         }
     public int getHandlingIndex() {return handlingIndex;}
     public void setHandlingIndex(int chosenValue) {this.handlingIndex = chosenValue;}
@@ -156,15 +155,15 @@ public class Car implements Purchasable {
     }
     public void setReliability(int chosenValue) {
         this.reliability = RELIABILITY[chosenValue];
-        setReliabilityIsMax(reliability);
         setReliabilityIndex(chosenValue);
+        setReliabilityIsMax(chosenValue);
         }
     public int getReliabilityIndex() {return reliabilityIndex;}
     public void setReliabilityIndex(int chosenValue) {this.reliabilityIndex = chosenValue;}
     public boolean getReliabilityIsMax(){return reliabilityIsMax;}
     public void setReliabilityIsMax(boolean reliabilityIsMax) {this.reliabilityIsMax = reliabilityIsMax;}
-    public void setReliabilityIsMax(int reliability){
-        if(reliability == 1){
+    public void setReliabilityIsMax(int reliabilityIndex){
+        if(reliabilityIndex == 8){
             this.reliabilityUpgradeable = false;
             this.reliabilityIsMax = true;
         } else {
@@ -177,15 +176,15 @@ public class Car implements Purchasable {
     public int getFuelEconomy() {return fuelEconomy;}
     public void setFuelEconomy(int chosenValue) {
         this.fuelEconomy = FUEL_ECONOMY[chosenValue];
-        setFuelIsMax(fuelEconomy);
         setFuelIndex(chosenValue);
+        setFuelIsMax(chosenValue);
         }
     public int getFuelIndex() {return fuelIndex;}
     public void setFuelIndex(int chosenValue) {this.fuelIndex = chosenValue;}
     public boolean getFuelIsMax(){return fuelIsMax;}
     public void setFuelIsMax(boolean fuelIsMax) {}
-    public void setFuelIsMax(int fuelEconomy){
-        if(fuelEconomy == 700){
+    public void setFuelIsMax(int fuelIndex){
+        if(fuelIndex == 8){
             this.fuelUpgradeable = false;
             this.fuelIsMax = true;
         } else {
