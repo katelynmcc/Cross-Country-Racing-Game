@@ -39,6 +39,7 @@ public class RaceService implements Runnable{
     private CountDownLatch readyLaunch;
     private CountDownLatch startLaunch;
     private int finishTime;
+    private String reasonComplete = "";
 
     /**
      * The RaceService Constructor
@@ -55,12 +56,10 @@ public class RaceService implements Runnable{
         this.car = car;
         this.fuelLevel = car.getFuelEconomy();
         this.raceController = raceController;
-
         distanceProgress = 0;
         double timePassed = 0;
         fStopNum = 1;
         hasBrokenDown = false;
-        //this.userThread = new Thread(new RacerThread(race, route, car), "User");
     }
 
     public RaceService(CountDownLatch readyLaunch, CountDownLatch startLaunch) {
@@ -119,7 +118,7 @@ public class RaceService implements Runnable{
         listener.showStartMessage(trueSpeed);
     };
 
-    Runnable endRace = () -> {
+    Runnable completeRace = () -> {
         listener.onRaceEnded();
     };
 
@@ -141,11 +140,16 @@ public class RaceService implements Runnable{
     public void fixCar() {
         if (raceManager.getMoney() < 500) {
             listener.insufficientFunds();
+            setFinishTime(race.getDuration() * 60);
         } else {
             raceManager.setMoney(raceManager.getMoney() - 500);
             car.setBroken(false);
             isPaused.getAndSet(false);
         }
+    }
+
+    public void dontFixCar() {
+        setFinishTime(race.getDuration() * 60);
     }
 
     /**
@@ -176,10 +180,9 @@ public class RaceService implements Runnable{
             System.out.println("Starting Race");
             int raceDuration = race.getDuration() * 60; ///converting the duration from hours to minutes
             trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) * (car.getSpeed() / 10));
-            System.out.println("true speed: " + trueSpeed);
             int i = 1;
             /// alter car speed to be impacted by terrain & car handling --> notification on screen that they have to click OK to unpause
-            while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
+            while (i <= raceDuration && distanceProgress/route.getDistance() <= 1) {
                 /// checking if waiting on user choice to continue race progression e.g. fuel up
                 if (isPaused.get()) {
                     continue;
@@ -187,10 +190,11 @@ public class RaceService implements Runnable{
                 if (distanceProgress == 0 && trueSpeed == car.getSpeed() && route.getTerrain() > 0 ) {
                     Platform.runLater(() -> {showStartMessage.run();});
                 }
-                /// updating distanceProgress based on car travel every 6 mins ***if want to change to 3 swap 10 to 20
-                distanceProgress += (double) trueSpeed / 10; // route.getDistance(); // controller needs this info for progress bar
+                /// updating distanceProgress based on car travel every 1 minute
+                distanceProgress += (double) trueSpeed / 60; // route.getDistance(); // controller needs this info for progress bar
                 if (distanceProgress >= route.getDistance()) {
-                    Platform.runLater(() -> {endRace.run();});
+                    Platform.runLater(() -> {completeRace.run();});
+                    setFinishTime(timePassed);
                     break;
                 }
                 /// every 350kms pops up a fuel stop
@@ -199,13 +203,14 @@ public class RaceService implements Runnable{
                     fStopNum++;
                 }
                 /// checks whether car has enough fuel to drive
-                System.out.println("### fuelLevel: " + fuelLevel + " & next distance: " + (double) trueSpeed / 10);
-                if (fuelLevel < (double) trueSpeed / 10) { //if run out of fuel
+                if (fuelLevel < (double) trueSpeed / 60) { //if run out of fuel
                     Platform.runLater(() -> {notifyNoFuel.run();});
+                    setFinishTime(raceDuration);
+                    reasonComplete = "You ran out of Fuel, and had to forfeit the race.";
                     break; ///ends the race if no fuel
                 } else {
-                    fuelLevel -= ((double) trueSpeed / 10);
-                    timePassed += 6;
+                    fuelLevel -= ((double) trueSpeed / 60);
+                    timePassed += 1;
                 }
                 /// random events are called here
                 Random random = new Random();
@@ -213,7 +218,6 @@ public class RaceService implements Runnable{
                 if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)) {
                     numBreakChances++;
                     if (random.nextInt(11) <= 3) {
-                        hasBrokenDown = true;
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> {carBreaksDown.run();});
                     }
@@ -231,32 +235,23 @@ public class RaceService implements Runnable{
                     numWeatherChances++;
                     if (random.nextInt(11) <= 1) {
                         Platform.runLater(() -> {badWeather.run();});
+                        setFinishTime(raceDuration);
                         break;
                     }
                 }
-                if (distanceProgress/route.getDistance() > 1){
-                    setFinishTime(timePassed);
-                }
-                //random events go here!
-
                 Platform.runLater(() -> {
                     updateScreenState.run();
                 });
                 try {
-                    Thread.sleep(200);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-                //   raceExecutor.killExecutor();
                 i++;
             }
         }, "RacerThread").start();
+    }
 
-
-
-        //random events: pic up a passenger adds 30 mins, gain $100?
-        //fuel up adds 18 mins, gain full tank
-        }
     public void setFinishTime(int timePassed){
         this.finishTime = timePassed;
     }
