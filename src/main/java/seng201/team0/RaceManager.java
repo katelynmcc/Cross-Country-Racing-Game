@@ -86,7 +86,7 @@ public class RaceManager {
      * @param difficulty
      */
     public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
-        this.name = name;
+        this.name = NameService.capitalize(name);
         this.seasonLength = seasonLength;
         this.racesEntered = 0;
         this.difficulty = DIFFICULTY[difficulty];
@@ -209,13 +209,14 @@ public class RaceManager {
 
     public void onQuitRequested() {
         System.exit(0);
-        System.out.println("the game ended :)");
     }
 
     public void onPlayAgainRequested() {
         System.exit(0);
-        //FXAppEntry.start();
+        String[] args = {};
+        App.main(args);
     }
+
 
     public String formatTime(int time) {
         return String.format("Time Passed: %d:%02d hours%n", time / 60, time% 60);
