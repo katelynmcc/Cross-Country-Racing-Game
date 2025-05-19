@@ -88,7 +88,6 @@ public class NPCRaceService implements Runnable{
                 if (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances) {
                     numBreakChances++;
                     if (random.nextInt(20) == 0) {
-                        System.out.printf("NPC %s broke down\n", this.id);
                         finishTimes.put(id, raceDuration);
                         finishLatch.countDown();
                         break;
