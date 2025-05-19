@@ -170,7 +170,6 @@ public class Car implements Purchasable {
             this.reliabilityUpgradeable = true;
             this.reliabilityIsMax = false;
         }
-
     }
 
     public int getFuelEconomy() {return fuelEconomy;}
