@@ -13,8 +13,8 @@ import seng201.team0.models.Part;
 import seng201.team0.services.ShopService;
 
 /**
- * Custom cell factory for Cars and Parts to use in ListView
- * @author seng201 teaching team
+ * Custom cell factory for Parts to use in ListView
+ * @author seng201 teaching team, with edits by Hannah
  */
 public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>> {
     @Override
@@ -26,28 +26,22 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                 if (empty || part == null) {
                     setGraphic(null);
                 } else {
-
-                    // Create a new HBox to store the elements to be displayed
                     HBox hBox = new HBox(5);
-                    // Add a 'hero' image of a rocket
-                    // Rocket emoji taken from: https://creazilla.com/media/clipart/3172319/gears
+                    /// Add image of Part to listView
                     ImageView imageView = new ImageView(part.getImageURL());
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(60);
                     imageView.setFitHeight(60);
 
-                    // Add an inner VBox to hold rocket info
                     VBox vBox = new VBox(5);
-                    // Add rocket name label (separated from the others, so we can also change the font size)
+                    /// Add Part name label and detail label
                     Label nameLabel = new Label(part.getName());
-                    nameLabel.setFont(new Font(20));
-                    // Add the fuel and cleanliness labels to the VBox
+                    nameLabel.setFont(new Font("DejaVu Serif",20));
+                    Label detailsLabel = getDetailsLabel(part);
                     vBox.getChildren().addAll(
                             nameLabel,
-                            new Label(String.format("$%,d", part.getCost()))
+                            detailsLabel
                     );
-                    // Add the image and the VBox to the HBox
-
                     hBox.getChildren().addAll(
                             imageView,
                             vBox
@@ -65,5 +59,23 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                 }
             }
         };
+    }
+
+    /**
+     * Sets the detail Label based on the users purchase history
+     * @param part the part the label is for
+     * @return a Label of the parts relevant shop information
+     * @author Hannah
+     */
+    private static Label getDetailsLabel(Part part) {
+        Label detailsLabel = new Label();
+        if (ShopService.getOwnedParts().contains(part)) {
+            detailsLabel.setText(String.format("$%,d\tYou own one or more of these", part.getCost()));
+        } else if (!ShopService.getUnownedParts().contains(part)) {
+            detailsLabel.setText("You have bought out all stock of this part");
+        } else {
+            detailsLabel.setText(String.format("$%,d", part.getCost()));
+        }
+        return detailsLabel;
     }
 }
