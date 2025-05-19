@@ -27,6 +27,8 @@ public class EndController extends ScreenController {
     private Label totalMoneyWonLabel;
     @FXML
     private Button quitButton;
+    @FXML
+    private Button playAgainButton;
 
     /**
      * Constructs the controller and links it with the race manager
@@ -59,6 +61,7 @@ public class EndController extends ScreenController {
         setPlacing(getRaceManager().getAveragePlacing());
         totalMoneyWonLabel.setText(String.format("TotalPrize Money Won: $%,d", getRaceManager().getTotalPrizeMoney()));
         quitButton.setOnAction(event -> getRaceManager().onQuitRequested());
+        playAgainButton.setOnAction(event -> {getRaceManager().onPlayAgainRequested();});
     }
 
     @Override
