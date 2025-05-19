@@ -97,6 +97,11 @@ public class ScreenNavigator {
         ScreenController controller = new ResultsController(raceManager, race, route, finishTimes, reasonFailed);
         launchScreen(controller);
     }
+
+    public void launchEndScreen(RaceManager raceManager) {
+        ScreenController controller = new EndController(raceManager);
+        launchScreen(controller);
+    }
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.
