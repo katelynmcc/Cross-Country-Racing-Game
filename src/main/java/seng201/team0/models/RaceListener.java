@@ -9,7 +9,7 @@ public interface RaceListener {
     public void askForRefuel(double distanceProgress);
     public void notifyNoFuel();
     public void carBreaksDown();
-    public void insufficientFunds();
+    public void insufficientFunds(String cause);
     public void travellerAppears();
     public void badWeatherEvent();
     public void showStartMessage(int trueSpeed);
