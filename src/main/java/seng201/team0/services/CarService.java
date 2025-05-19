@@ -79,7 +79,7 @@ public class CarService {
             } else if (statCounter <= 17){
                 price = 5000;
             } else {
-                price = 62500;
+                price = 6250;
             }
         } else {
             if (statCounter <= 4){
@@ -87,7 +87,7 @@ public class CarService {
             } else if (statCounter <= 6) {
                 price = 7500;
             } else if (statCounter <= 8) {
-                price = 10000;
+                price = 8000;
             } else {
                 price = 10000;
             }
@@ -96,4 +96,7 @@ public class CarService {
         return price;
 
     }
+
+    public void setStatCounter(int testStatCounter){statCounter = testStatCounter;}
+
 }

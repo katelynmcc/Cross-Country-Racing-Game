@@ -34,7 +34,6 @@ public class Part { /* edit later based on what is decided */
         this.amountOwned = getAmountOwned();
         this.partImage = imageURL;
         setDescription(name);
-        System.out.println(description);
     }
 /* added buy and sell to part*/
     public void buy() {

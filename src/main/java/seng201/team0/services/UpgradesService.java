@@ -18,13 +18,11 @@ public class UpgradesService {
                 if (!car.getFuelIsMax()){
                     car.setFuelEconomy(car.getFuelIndex() + 1);
                     upgraded = true;
-                    System.out.println(car.getFuelEconomy());
                 }
                 break;
             case "top speed":
                 if (!car.getSpeedIsMax()) {
                     car.setSpeed(car.getSpeedIndex() + 1);
-                    System.out.println(car.getSpeed());
                     upgraded = true;
                 }
                 break;
@@ -32,10 +30,8 @@ public class UpgradesService {
                 if (!car.getHandlingIsMax()) {
                     try {
                         car.setHandling(car.getHandlingIndex() + 1);
-                        System.out.println(car.getHandling());
                         upgraded = true;
                     } catch (Exception e) {
-                        System.out.println("Car already has max handling");
                         upgraded = false;
                         handlingError = true;
 
@@ -50,11 +46,8 @@ public class UpgradesService {
                     car.setReliability(car.getReliabilityIndex() + 1);
                     if(Objects.equals(car.getReliabilityString(), prevReliability)) {
                         car.setReliability(car.getReliabilityIndex() + 1);
-
                     }
                     upgraded = true;
-                    System.out.println(car.getReliabilityString());
-                    System.out.println(prevReliability);
                 }
                 break;
 
@@ -63,7 +56,6 @@ public class UpgradesService {
         if (upgraded) {
             car.addUpgrade(String.valueOf(part.getName()));
             part.use();
-            System.out.println(part.getName() + " has been used");
         }
 
 

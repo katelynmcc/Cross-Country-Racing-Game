@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UpgradesServiceTest {
     private UpgradesService testUpgradesService;
-    private Car testCar1;
+    private Car testCar;
     private Part testSuspension;
     private Part testFuelTank;
     private Part testTurboBoost;
@@ -18,9 +18,9 @@ public class UpgradesServiceTest {
 
     @BeforeEach
     public void setupTest() {
-        // Use CounterService directly
         testUpgradesService = new UpgradesService();
-        testCar1 = new Car("TestCar", 250, "Excellent", 1, 700, 3500);
+        testCar = new Car("TestCar1", 250, "Excellent", 1, 700, 3500);
+
         testSuspension = new Part("Suspension", "reliability", .2, "/images/suspension.png");
         testFuelTank = new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png");
         testTurboBoost = new Part("Turbo Boost", "top speed", 60, "/images/turbo.png");
@@ -29,14 +29,80 @@ public class UpgradesServiceTest {
     }
 
     @Test
-    public void testUpgrade() {
-        testUpgradesService.upgrade(testCar1, testSuspension);
-        testUpgradesService.upgrade(testCar1, testFuelTank);
-        testUpgradesService.upgrade(testCar1, testTurboBoost);
-        testUpgradesService.upgrade(testCar1, testTires);
-        testCar1.setHandlingIsMax(true);
-        testCar1.setFuelIsMax(true);
-        testCar1.setReliabilityIsMax(true);
+    public void testUpgradeMaxSpeed() {
+        testCar.setSpeed(8);
+        testUpgradesService.upgrade(testCar, testTurboBoost);
         assertFalse(testUpgradesService.getUpgraded());
+        assertFalse(testCar.getUpgrades().contains("Turbo Boost"));
+    }
+
+    @Test
+    public void testUpgradeMaxReliability() {
+        testCar.setReliability(8);
+        testUpgradesService.upgrade(testCar, testSuspension);
+        assertFalse(testUpgradesService.getUpgraded());
+        assertFalse(testCar.getUpgrades().contains("Suspension"));
+    }
+
+    @Test
+    public void testUpgradeMaxFuel() {
+        testCar.setFuelEconomy(8);
+        testUpgradesService.upgrade(testCar, testFuelTank);
+        assertFalse(testUpgradesService.getUpgraded());
+        assertFalse(testCar.getUpgrades().contains("Fuel Tank"));
+    }
+
+    @Test
+    public void testUpgradeMaxHandling() {
+        testCar.setHandling(4);
+        testUpgradesService.upgrade(testCar, testTires);
+        assertFalse(testUpgradesService.getUpgraded());
+        assertFalse(testCar.getUpgrades().contains("Tires"));
+    }
+
+    @Test
+    public void testUpgradeSpeed() {
+        testCar.setSpeed(7);
+        testUpgradesService.upgrade(testCar, testTurboBoost);
+        assertTrue(testUpgradesService.getUpgraded());
+        assertTrue(testCar.getUpgrades().contains("Turbo Boost"));
+    }
+
+    @Test
+    public void testUpgradeHandling() {
+        testCar.setHandling(3);
+        testUpgradesService.upgrade(testCar, testTires);
+        assertTrue(testUpgradesService.getUpgraded());
+        assertTrue(testCar.getUpgrades().contains("Tires"));
+    }
+
+    @Test
+    public void testUpgradeFuel() {
+        testCar.setFuelEconomy(7);
+        testUpgradesService.upgrade(testCar, testFuelTank);
+        assertTrue(testUpgradesService.getUpgraded());
+        assertTrue(testCar.getUpgrades().contains("Fuel Tank"));
+    }
+
+    @Test
+    public void testUpgradeReliabilityUpperIndex() {
+        testCar.setReliability(7);
+        testUpgradesService.upgrade(testCar, testSuspension);
+        assertTrue(testUpgradesService.getUpgraded());
+        assertTrue(testCar.getUpgrades().contains("Suspension"));
+    }
+
+    @Test
+    public void testUpgradeReliabilityLowerIndex() {
+        testCar.setReliability(6);
+        int prevValue = testCar.getReliability();
+        testUpgradesService.upgrade(testCar, testSuspension);
+        int newValue = testCar.getReliability();
+        assertNotEquals(prevValue, newValue);
+        assertTrue(testUpgradesService.getUpgraded());
+        assertTrue(testCar.getUpgrades().contains("Suspension"));
     }
 }
+
+
+
