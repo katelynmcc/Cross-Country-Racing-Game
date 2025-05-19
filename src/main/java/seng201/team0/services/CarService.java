@@ -79,7 +79,7 @@ public class CarService {
             } else if (statCounter <= 17){
                 price = 5000;
             } else {
-                price = 62500;
+                price = 6250;
             }
         } else {
             if (statCounter <= 4){
