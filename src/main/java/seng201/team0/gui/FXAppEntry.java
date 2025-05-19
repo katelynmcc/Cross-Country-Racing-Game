@@ -6,7 +6,7 @@ import seng201.team0.RaceManager;
 
 /**
  * Class that starts the JavaFX application thread.
- * @author seng201 teaching team & some edits from Hannah
+ * @author seng201 teaching team and some edits from Hannah
  */
 public class FXAppEntry extends Application {
 

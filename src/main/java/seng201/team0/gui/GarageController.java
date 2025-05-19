@@ -17,7 +17,13 @@ import seng201.team0.services.UpgradesService;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * The controller class for the CarSetupScreen, manages the different elements of the screen and links it with necessary behaviours
+ * Also links actions to shop and car service features such as installing parts
+ * @author Hannah and Katelyn
+ */
 public class GarageController extends ScreenController {
+    /// FXML features of the garage
     @FXML
     private Button backButton;
     public Label carNameLabel; public Label speedLabel; public Label handlingLabel; public Label fuelLabel; public Label reliabilityLabel; public Label upgradesLabel;
@@ -26,15 +32,34 @@ public class GarageController extends ScreenController {
     public Button part1; public Button part2; public Button part3; public Button part4;
     public Label part1OwnedLabel; public Label part2OwnedLabel; public Label part3OwnedLabel; public Label part4OwnedLabel;
 
+    /**
+     * selectedCar - the most recently clicked car
+     * selectedPart - the most recently clicked part
+     * selectedRaceCar - the car chosen by player or default as the car they will race with
+     */
     public Car selectedCar; public Part selectedPart; private static Car selectedRaceCar;
-    private List<Button> ownedCarsButtons; private List<Button> partButtons;
+    /***
+     * ownedCarsButtons, partsButtons:
+     * lists of related buttons for easier access when implementing button actions
+     */
+    private List<Button> ownedCarsButtons;
+    private List<Button> partButtons;
+
 
     private UpgradesService upgradesService = new UpgradesService();
 
 
+    /**
+     * onBackClicked() asks race manager to prepare and set up the main screen
+     */
     private void onBackClicked() {
         getRaceManager().onReturnToMainRequested();
     }
+
+    /**
+     * onCarButtonClicked()
+     * @param carIndex
+     */
     public void onCarButtonClicked(int carIndex) { /*tut 2 */
         selectedCar = ShopService.getOwnedCars().get(carIndex);
         updateCarStats(selectedCar);

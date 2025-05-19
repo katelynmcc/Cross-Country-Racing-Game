@@ -28,7 +28,15 @@ public class Car implements Purchasable {
     private static final int[] FUEL_ECONOMY = {415, 430, 445, 480, 505, 525, 555, 570, 585}; //this is travel-able distance on a full tank in km
 
 
-    /** Car constructor used for testing*/
+    /**
+     * Car constructor used for testing
+     * @param name name of the car
+     * @param speed how far the car drives per hr
+     * @param handling handling of the car
+     * @param reliability reliability of the car
+     * @param fuelEconomy distance the car is able to travel on a full tank
+     * @param buyPrice how much the car costs
+     */
     public Car(String name, int speed, String handling, int reliability, int fuelEconomy, int buyPrice) {
         this.name = name;
         this.speed = speed;
@@ -60,7 +68,11 @@ public class Car implements Purchasable {
         this.isBroken = false;
         this.carImage = "/images/car.png";
     }
-    /** Player Car Constructor*/
+    /**
+     * Player Car Constructor
+     * @param name the name of the car
+     * @param imageURL the file location of the image of this car
+     */
     public Car(String name, String imageURL) {
         Random random = new Random();
         this.name = name;
@@ -102,12 +114,19 @@ public class Car implements Purchasable {
     /** gets description*/
     public String getDescription() {return description;}
     public void setIsBroken(boolean broken) {this.isBroken = broken;}
-    /** gets the car's top speed*/
+    /**
+     * gets the car's top speed
+     * @return the speed of the car
+     */
     public int getSpeed() {return speed;}
-    /** sets the car's speed by taking an integer chosenValue as input
+
+    /**
+     *  Sets the car's speed by taking an integer chosenValue as input
      *  and sets the speed to the corresponding index in the array SPEED.
      *  it also sets the speedIndex value to the chosenValue and
-     *  sets speedIsMax using the chosenValue as input*/
+     *  sets speedIsMax using the chosenValue as input
+     *  @param chosenValue is a random index value with a range determined by the difficulty,
+     *                    which is used to assign the speed from the set SPEED*/
     public void setSpeed(int chosenValue) {
         this.speed = SPEED[chosenValue];
         setSpeedIndex(chosenValue);
