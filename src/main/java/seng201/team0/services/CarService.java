@@ -27,7 +27,7 @@ public class CarService {
         int chosenValue = lower + random.nextInt(upper - lower);
         if (Objects.equals(feature, "fuelEconomy")) { /*checks if it is already at the best value*/
             car.setFuelEconomy(chosenValue);
-        }else if (Objects.equals(feature, "speed")){
+        } else if (Objects.equals(feature, "speed")){
             car.setSpeed(chosenValue);
         } else if (Objects.equals(feature, "reliability")){
             car.setReliability(chosenValue);
