@@ -4,10 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import seng201.team0.RaceManager;
 
-import java.io.IOException;
-
 /**
  * Controller for the Starting Page of app; "WelcomeScreen.fxml"
+ * @author Hannah
  */
 
 public class WelcomeController extends ScreenController {
