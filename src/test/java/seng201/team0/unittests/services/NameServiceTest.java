@@ -4,8 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.services.NameService;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class NameServiceTest {
     private String name;
@@ -31,5 +30,17 @@ public class NameServiceTest {
 
         name = "tn";
         assertFalse(NameService.checkName(name));
+    }
+
+    @Test
+    public void capitializeTest(){
+        name = "testName";
+        assertEquals("Testname", NameService.capitalize(name));
+    }
+
+    @Test
+    public void uncapitalizeTest() {
+        name = "TestName";
+        assertEquals("testname", NameService.uncapitalize(name));
     }
 }
