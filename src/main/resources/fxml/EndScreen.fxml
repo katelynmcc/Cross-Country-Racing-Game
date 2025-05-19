@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="750.0" style="-fx-background-color: lavenderblush;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="750.0" style="-fx-background-image: url('/images/city_road.png');" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.EndController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="389.0" minWidth="10.0" prefWidth="375.0" />
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="386.0" minWidth="10.0" prefWidth="375.0" />
@@ -23,6 +23,9 @@
          <GridPane.margin>
             <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
          </GridPane.margin>
+         <font>
+            <Font name="DejaVu Serif Bold" size="13.0" />
+         </font>
       </Label>
       <Label text="GAME OVER!" GridPane.columnSpan="2" GridPane.halignment="CENTER">
          <font>
@@ -32,7 +35,7 @@
             <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
          </GridPane.margin>
       </Label>
-      <GridPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="300.0" prefWidth="450.0" style="-fx-border-color: pink; -fx-border-width: 3; -fx-border-radius: 5;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+      <GridPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="300.0" prefWidth="300.0" style="-fx-background-color: white;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
@@ -47,19 +50,31 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
          <children>
-            <Label text="total prize money won" GridPane.rowIndex="4" />
-            <Label text="Number of race participated" GridPane.rowIndex="2" />
-            <Label text="Season Length" GridPane.rowIndex="1" />
-            <Label text="average race placing" GridPane.rowIndex="3" />
-            <Label prefHeight="18.0" prefWidth="46.0" text="Name" GridPane.halignment="CENTER" />
+            <Label fx:id="totalMoneyWonLabel" text="total prize money won" GridPane.rowIndex="4">
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </GridPane.margin></Label>
+            <Label fx:id="raceParticpatedLabel" text="Number of race participated" GridPane.rowIndex="2">
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </GridPane.margin></Label>
+            <Label fx:id="seasonLabel" text="Season Length" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </GridPane.margin></Label>
+            <Label fx:id="placingLabel" text="average race placing" GridPane.rowIndex="3">
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </GridPane.margin></Label>
+            <Label fx:id="nameLabel" alignment="CENTER" prefHeight="18.0" prefWidth="234.0" text="Name" wrapText="true" GridPane.halignment="CENTER" />
          </children>
       </GridPane>
-      <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="PLAY AGAIN" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.valignment="TOP">
+      <Button fx:id="playAgainButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="PLAY AGAIN" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <GridPane.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
       </Button>
-      <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="QUIT" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+      <Button fx:id="quitButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="QUIT" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <GridPane.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
