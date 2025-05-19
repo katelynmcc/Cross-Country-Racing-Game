@@ -17,7 +17,7 @@ public class CarServiceTest {
     private int price;
 
     @BeforeEach
-    public void setUpTest() {
+    public void setupTest() {
         testCarService = new CarService();
     }
 
@@ -50,7 +50,7 @@ public class CarServiceTest {
         Difficulty.setDifficulty(0);
         testCar = new Car("TestCar", "/images/toyota.png");
         int fuel = testCar.getFuelEconomy();
-        assertTrue(fuel <= 700 && fuel >= 575);
+        assertTrue(fuel <= 585 && fuel >= 525);
     }
 
     @Test
@@ -58,7 +58,7 @@ public class CarServiceTest {
         Difficulty.setDifficulty(1);
         testCar = new Car("TestCar", "/images/toyota.png");
         int fuel = testCar.getFuelEconomy();
-        assertTrue(fuel <= 600 && fuel >= 500);
+        assertTrue(fuel <= 555 && fuel >= 445);
     }
 
     @Test
@@ -66,7 +66,7 @@ public class CarServiceTest {
         Difficulty.setDifficulty(2);
         testCar = new Car("TestCar", "/images/toyota.png");
         int fuel = testCar.getFuelEconomy();
-        assertTrue(fuel <= 525 && fuel >= 400);
+        assertTrue(fuel <= 480 && fuel >= 415);
     }
 
     @Test
