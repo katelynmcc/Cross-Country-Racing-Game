@@ -19,7 +19,7 @@ public class ShopService { /*added owned and unowned lists */
     public static void initialize() {
        if (!initialized) {
            unownedCars.addAll(allCars);
-           unownedParts.addAll(allParts); /*adds 5 of each part */
+           unownedParts.addAll(allParts);
            unownedParts.addAll(allParts);
            unownedParts.addAll(allParts);
            unownedParts.addAll(allParts);

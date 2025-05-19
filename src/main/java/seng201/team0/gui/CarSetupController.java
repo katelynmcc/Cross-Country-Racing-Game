@@ -111,22 +111,6 @@ public class CarSetupController extends ScreenController {
         continueButton.setDisable(true); /*buying at least 1 car is required to continue*/
 
     }
-    /*adds and removed cars from lists*/
-    public static void addUnownedCar(Car car) {
-        ShopService.getUnownedCars().add(car);
-    }
-
-    public static void removeUnownedCar(Car car) {
-        ShopService.getUnownedCars().remove(car);
-    }
-
-    public static void addOwnedCar(Car car) {
-        ShopService.getOwnedCars().add(car);
-    }
-
-    public static void removeOwnedCar(Car car) {
-        ShopService.getOwnedCars().remove(car);
-    }
 
     private void onContinueClicked() {
         getRaceManager().onCarSetupComplete(ShopService.getOwnedCars()); /*changed to go through shop service*/

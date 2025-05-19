@@ -4,7 +4,7 @@ import seng201.team0.services.ShopService;
 
 import java.util.Random;
 
-public class Part { /* edit later based on what is decided */
+public class Part {
     private String name;
     private int cost;
     private static final int[] COST = {680, 750, 815, 945, 1000, 1250};
@@ -35,65 +35,22 @@ public class Part { /* edit later based on what is decided */
         this.partImage = imageURL;
         setDescription(name);
     }
-/* added buy and sell to part*/
     public void buy() {
-        this.amountOwned += 1;
-        addOwnedPart(this);
-        removeUnownedPart(this);
-
-        //should change car status in default to "Owned" and add the car to the RaceManager ownedCars list
+        amountOwned += 1;
+        ShopService.getOwnedParts().add(this);
+        ShopService.getUnownedParts().remove(this);
     }
 
     public void sell() {
-        /* added owned and set to false by default*/
-        boolean owned = false;
-        removeOwnedPart(this);
-        addUnownedPart(this);
-        this.amountOwned -= 1;
-        //should change car status to unowned and remove the car from the RaceManager ownedCars list
+        amountOwned -= 1;
+        ShopService.getOwnedParts().remove(this);
+        ShopService.getUnownedParts().add(this);
     }
-    public void use() { /*handles upgrading a car*/
-        this.amountOwned -= 1;
-        removeOwnedPart(this);
-    }
-    public void checkAmount(Part part){
-        if (!removed && amountLeft > 0) {
-            ShopService.getUnownedParts().remove(part);
-            System.out.println(amountLeft);
-            System.out.println(ShopService.getUnownedParts());
-
-            counter +=1;
-            if (counter == 5) {
-                removed = true;
-            }
-
-        } else if (removed && amountLeft == 1) {
-            ShopService.getUnownedParts().add(part);
-            removed = false;
-        } else {
-            blocked = true;
-        }
-    }
-
-    public String getImageURL() {
-        return partImage;
-    }
-
-    public boolean getBlocked (){
-        return blocked;
-    }
-    public int getCost() {
-        return cost;
-    }
-    public void setCost(int cost) {
-        this.cost = cost;
-    }
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
+    public void use() {ShopService.getOwnedParts().remove(this);}
+    public String getImageURL() {return partImage;}
+    public int getCost() {return cost;}
+    public String getName() {return name;}
+    public void setName(String name) {this.name = name;}
     public void setDescription(String partName) {
         switch (partName) {
             case "Suspension":
@@ -115,42 +72,10 @@ public class Part { /* edit later based on what is decided */
         }
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public String getPartFeature() {
-        return carFeature;
-    }
-
-    public double getImprovingValue() {
-        return improvingValue;
-    }
-    /*added: isOwned, list adders and removers, sellPrice handling*/
-    public int getAmountOwned() {
-        return amountOwned;
-    }
-    public void setAmountOwned(int amountOwned) {
-        this.amountOwned = amountOwned;
-    }
-    public static void addUnownedPart(Part part) {
-        ShopService.getUnownedParts().add(part);
-    }
-
-    public static void removeUnownedPart(Part part) {
-        ShopService.getUnownedParts().remove(part);
-    }
-
-    public static void addOwnedPart(Part part) {
-        ShopService.getOwnedParts().add(part);
-    }
-
-    public static void removeOwnedPart(Part part) {
-        ShopService.getOwnedParts().remove(part);
-    }
-    public int getSellPrice() {
-        /* changed to int and handle further down*/
-        return (int) (cost * 0.7);
-    }
+    public String getDescription() {return description;}
+    public String getPartFeature() {return carFeature;}
+    public double getImprovingValue() {return improvingValue;}
+    public int getAmountOwned() {return amountOwned;}
+    public int getSellPrice() {return (int) (cost * 0.7);}
 
 }

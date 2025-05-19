@@ -34,10 +34,7 @@ public class UpgradesService {
                     } catch (Exception e) {
                         upgraded = false;
                         handlingError = true;
-
                     }
-
-
                 }
                 break;
             case "reliability":
@@ -50,16 +47,12 @@ public class UpgradesService {
                     upgraded = true;
                 }
                 break;
-
-
         }
         if (upgraded) {
             car.addUpgrade(String.valueOf(part.getName()));
             part.use();
         }
-
-
-        }
+    }
     public boolean getUpgraded(){return upgraded;}
     public boolean getHandlingError(){return handlingError;}
 
