@@ -37,4 +37,5 @@ public class CarTest {
         testCar.setDescription();
         assertEquals(testDescription, testCar.getDescription());
     }
+    //copy tests for car generation
 }
