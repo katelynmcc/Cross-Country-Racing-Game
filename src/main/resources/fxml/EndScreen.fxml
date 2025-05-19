@@ -69,15 +69,21 @@
             <Label fx:id="nameLabel" alignment="CENTER" prefHeight="18.0" prefWidth="234.0" text="Name" wrapText="true" GridPane.halignment="CENTER" />
          </children>
       </GridPane>
-      <Button fx:id="playAgainButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="PLAY AGAIN" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.valignment="TOP">
+      <Button fx:id="playAgainButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="125.0" style="-fx-background-color: yellowgreen;" text="PLAY AGAIN" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <GridPane.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
+         <font>
+            <Font name="DejaVu Serif Bold" size="13.0" />
+         </font>
       </Button>
-      <Button fx:id="quitButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="QUIT" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+      <Button fx:id="quitButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="125.0" style="-fx-background-color: indianred;" text="QUIT" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <GridPane.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </GridPane.margin>
+         <font>
+            <Font name="DejaVu Serif Bold" size="13.0" />
+         </font>
       </Button>
    </children>
 </GridPane>
