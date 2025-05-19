@@ -144,7 +144,7 @@ public class RaceController extends ScreenController implements RaceListener{
         notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
         fuelLabel.setText("Fuel: empty!");
         yesButton.setText("See results");
-        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route, "You ran out of Fuel, and had to forfeit the race.");});
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "You ran out of Fuel, and had to forfeit the race."));
     }
 
     @Override
@@ -176,15 +176,15 @@ public class RaceController extends ScreenController implements RaceListener{
                 noButton.setVisible(false);
                 detailLabel.setVisible(false);
                 yesButton.setText("OK");
-                yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route,
-                            "You forfeited this race because you couldn't afford to fix your car after it broke down.");});
+                yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route,
+                            "You forfeited this race because you couldn't afford to fix your car after it broke down."));
                 break;
             case "fuel":
                 notificationLabel.setText("You don't have enough money to refuel your car...");
                 noButton.setVisible(false);
                 detailLabel.setVisible(false);
                 yesButton.setText("OK");
-                yesButton.setOnAction(event -> {raceService.noAction();});
+                yesButton.setOnAction(event -> raceService.noAction());
             }
         }
 
@@ -215,7 +215,7 @@ public class RaceController extends ScreenController implements RaceListener{
                 Terrible weather has affected your route.
                 You and all other cars on this route must retire""");
         yesButton.setText("OK");
-        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route, "There was a terrible storm that affected your route, so you had to retire form the race");});
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "There was a terrible storm that affected your route, so you had to retire form the race"));
     }
 
     @Override
@@ -223,7 +223,7 @@ public class RaceController extends ScreenController implements RaceListener{
         showNotifications();
         noButton.setVisible(false);
         notificationLabel.setText(String.format("Because this route is %s, you cannot drive at full speed.\nYour car's handling can mitigate this."
-                , route.getTerrainName(), NameService.uncapitalize(car.getHandling())));
+                , route.getTerrainName()));
         detailLabel.setText(String.format("[ Top Speed: %s km/hr ]", speed));
         yesButton.setText("OK");
         yesButton.setOnAction(event -> {
@@ -238,7 +238,7 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setVisible(true);
         yesButton.setText("See results");
         //in future will automatically open race end stat screen
-        yesButton.setOnAction(event -> {getRaceManager().onRaceComplete(race, route, "");});
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, ""));
     }
 
     private void hideNotifications() {
