@@ -1,5 +1,6 @@
 package seng201.team0.services;
 
+import javafx.application.Platform;
 import seng201.team0.RaceManager;
 import seng201.team0.gui.RaceController;
 import seng201.team0.models.Car;
@@ -24,12 +25,15 @@ public class NPCRaceService implements Runnable{
     private double fuelLevel;
     int fStopNum;
     private boolean hasBrokenDown;
-    int numOfEvents = 1;
+    int numBreakChances = 1;
+    int numHitchChances = 1;
     private int id;
     private CountDownLatch readyLaunch;
     private CountDownLatch startLaunch;
     private Map<Integer, Integer> finishTimes;
     private int finishTime;
+    int trueSpeed;
+
 
     public NPCRaceService(RaceManager raceManager, Race race, Route route) {
         this.raceManager = raceManager;
@@ -61,32 +65,39 @@ public class NPCRaceService implements Runnable{
 
     public synchronized void startRace() {
         new Thread(() -> {
-            System.out.println("Starting Race");
             int raceDuration = race.getDuration() * 60;
-            //System.out.printf("Racer thread #%s started%n", Thread.currentThread().getName());
+            trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) * (car.getSpeed() / 10));
             int i = 1;
             while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
-                distanceProgress += (double) car.getSpeed() / 10; // route.getDistance(); // controller needs this info for progress bar
+                distanceProgress += (double) trueSpeed / 60; // route.getDistance(); // controller needs this info for progress bar
                 if (distanceProgress > 300 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
                     refuel();
                     fStopNum++;
                 }
-                if (fuelLevel < (double) car.getSpeed() / 10) { //run out of fuel
+                if (fuelLevel < (double) trueSpeed / 60) { //run out of fuel
                     setFinishTime(timePassed);
-                    finishTimes.put(id, timePassed);
+                    finishTimes.put(id, raceDuration);
                     finishLatch.countDown();
                     break;
                 } else {
-                    fuelLevel -= ((double) car.getSpeed() / 10);
-                    timePassed += 6;
+                    fuelLevel -= ((double) trueSpeed / 60);
+                    timePassed += 1;
                 }
 
                 Random random = new Random();
-                if (!hasBrokenDown && (distanceProgress > (route.getDistance() / car.getReliability()) * numOfEvents)) {
-                    numOfEvents++;
-                    if (random.nextInt(11) <= 3) {
-                        hasBrokenDown = true;
-                        car.setBroken(true); //car breaks down
+                if (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances) {
+                    numBreakChances++;
+                    if (random.nextInt(20) == 0) {
+                        System.out.printf("NPC %s broke down\n", this.id);
+                        finishTimes.put(id, raceDuration);
+                        finishLatch.countDown();
+                        break;
+                    }
+                }
+                if (route.getTerrain() < 3 && distanceProgress > (300 + (route.getTerrain() * 300)) * numHitchChances) {
+                    numHitchChances++;
+                    if (random.nextInt(20) <= 1) {
+                        timePassed += 30;
                     }
                 }
                 if (distanceProgress/route.getDistance() > 1){
@@ -94,20 +105,8 @@ public class NPCRaceService implements Runnable{
                     finishTimes.put(id, timePassed);
                     finishLatch.countDown();
                 }
-                //random events go here!
-
-                try {
-                    Thread.sleep(200);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                //   raceExecutor.killExecutor();
                 i++;
             }
-            setFinishTime(timePassed);
-            finishTimes.put(id, timePassed);
-            finishLatch.countDown();
-            System.out.printf("NPC %s finished Race%n", this.id);
         }, "NPCRaceThread").start();
     }
     
@@ -123,7 +122,6 @@ public class NPCRaceService implements Runnable{
         readyLaunch.countDown();
         try {
             startLaunch.await();
-            System.out.println("Car" + this.id);
             startRace();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
