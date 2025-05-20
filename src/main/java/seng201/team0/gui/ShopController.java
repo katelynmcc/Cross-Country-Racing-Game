@@ -125,7 +125,7 @@ public class ShopController extends ScreenController {
         selectedCarIndex = carIndex;
         updateCarStats(selectedCar);
         if(selectedCar.isOwned()) {
-            priceLabel.setText(String.valueOf(selectedCar.getSellPrice()));
+            priceLabel.setText(String.format("$%,d", selectedCar.getSellPrice()));
             sellButton.setDisable(false);
             buyButton.setDisable(true);
             fundsLabel.setText("");
