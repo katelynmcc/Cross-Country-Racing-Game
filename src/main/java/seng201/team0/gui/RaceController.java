@@ -23,7 +23,7 @@ public class RaceController extends ScreenController implements RaceListener{
     private final Route route;
     private final Car car;
     private final RaceService raceService;
-    private final NPCRaceService otherRacersRaceSerivce;
+    private final NPCRaceService otherRacersRaceService;
     private int fuelStopsPassed = 1;
     @FXML
     public GridPane background;
@@ -56,7 +56,7 @@ public class RaceController extends ScreenController implements RaceListener{
 
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.otherRacersRaceSerivce = new NPCRaceService(raceManager, race, route);
+        this.otherRacersRaceService = new NPCRaceService(race, route);
         this.raceService = new RaceService(raceManager, race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
@@ -84,9 +84,6 @@ public class RaceController extends ScreenController implements RaceListener{
 
     public RaceService getRaceService() {
         return raceService;
-    }
-    public NPCRaceService getOtherRaceService() {
-        return otherRacersRaceSerivce;
     }
 
     @Override
@@ -255,4 +252,7 @@ public class RaceController extends ScreenController implements RaceListener{
         noButton.setVisible(true);
     }
 
+    public NPCRaceService getOtherRacersRaceService() {
+        return otherRacersRaceService;
+    }
 }
