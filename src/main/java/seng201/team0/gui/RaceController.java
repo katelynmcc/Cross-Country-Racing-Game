@@ -18,6 +18,7 @@ import seng201.team0.services.RaceService;
 /**
  * The controller class for the RaceScreen, manages the different elements of the screen and links it with necessary behaviours.
  * Is a listener to the RaceService where the player race logic takes place.
+ *
  * @author Hannah
  */
 public class RaceController extends ScreenController implements RaceListener{
@@ -67,6 +68,7 @@ public class RaceController extends ScreenController implements RaceListener{
 
     /**
      * Constructs the controller and links it with the race manager. Also receive information about the route & car
+     *
      * @param raceManager - the games hub of player and game flow information
      * @param race - the race the player is competing in, used for info like duration
      * @param route - the route the player is competing on, used for details e.g. name, terrain,
@@ -96,6 +98,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /**
      * updates progress bar and distance label as user progresses through race
      * a method from the listener interface
+     *
      * @param distanceProgress distance the racer travelled so far
      */
     @Override
@@ -107,6 +110,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /**
      * updates fuel label when it changes
      * a method from the listener interface
+     *
      * @param newFuelLevel the new fuel level
      */
     @Override
@@ -117,6 +121,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /**
      * updates the time trackers on the screen as race time passes
      * a method from the listener interface
+     *
      * @param timePassed the amount of time that has passed in the race
      */
     @Override
@@ -128,6 +133,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /**
      * alerts racer of a fuel stop and asks whether they'd like to fuel up, alongside the associated costs
      * a method from the listener interface
+     *
      * @param distanceProgress distance the racer travelled so far, used to communicate the next fuelStop distance if relevant
      */
     @Override
@@ -196,6 +202,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /**
      * alerts that they do not have enough money to do something, and are unable to complete the race as a result
      * a method from the listener interface
+     *
      * @param cause the reason why a player tried to spend money
      */
     @Override
@@ -261,6 +268,7 @@ public class RaceController extends ScreenController implements RaceListener{
      * alerts the player when they are racing on a route that will affect the speed at which they can drive,
      * either due to the terrain or their cars' handling
      * a method from the listener interface
+     *
      * @param speed the reduced speed that the car will have to drive as
      */
     @Override
@@ -313,6 +321,7 @@ public class RaceController extends ScreenController implements RaceListener{
 
     /**
      * a getter for the currently running raceService
+     *
      * @return the raceService running the current race
      */
     public RaceService getRaceService() {
@@ -321,6 +330,7 @@ public class RaceController extends ScreenController implements RaceListener{
 
     /**
      * a getter for a currently running NPCRaceService
+     *
      * @return the NPCRaceService
      */
     public NPCRaceService getOtherRaceService() {

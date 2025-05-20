@@ -13,8 +13,14 @@ import java.util.List;
 
 import static java.util.Collections.shuffle;
 
+/**
+ * The controller class for the RaceSetupScreen, manages the different elements of the screen and links it with necessary behaviours.
+ *
+ * @author Hannah and Katelyn
+ */
 public class RaceSetupController extends ScreenController {
 
+    /// FXML screen elements
     @FXML
     public GridPane background;
     @FXML
@@ -75,19 +81,36 @@ public class RaceSetupController extends ScreenController {
     private Label sRouteLabel;
     @FXML
     private Button goRaceButton;
+    /// the list of default races that could appear on the screen, used to assign races to buttons
     private final List<Race> races = getRaceManager().getDefaultRaces();
+    /// the index of the most recently clicked race of the list of races
     private int selectedRaceIndex = -1;
+    /// the race that the player has chosen to race, used to put details of race on, and pass to next screen
     private Race selectedRace;
+    /// route the player has chosen to race, used to display details, and pass to next screen
     private Route selectedRoute;
 
+    /**
+     * Constructs the controller and links it with the race manager.
+     *
+     * @param raceManager - the games hub of player and game flow information
+     */
     public RaceSetupController(RaceManager raceManager) {
         super(raceManager);
     }
 
+    /**
+     * Asks race manager to prepare and set up the main screen
+     */
     private void onBackClicked() {
         getRaceManager().onReturnToMainRequested();
     }
 
+    /**
+     * Updates the stat box with the details of a provided race
+     *
+     * @param race the race that details of will be displayed
+     */
     private void updateStats(Race race) {
         background.setStyle(String.format("-fx-background-image: url('%s');", race.getImageURL()));
         durationLabel.setText(String.format("Duration: %s hours", race.getDuration()));
@@ -112,6 +135,12 @@ public class RaceSetupController extends ScreenController {
         }
     }
 
+    /**
+     * updates the selected race stat box with the provided race and route details
+     *
+     * @param race the race that details of will be displayed
+     * @param route the route that details of will be displayed
+     */
     private void updateRaceStats(Race race, Route route) {
         sRaceLabel.setText(race.getName());
         sPrizeLabel.setText(String.format("Prize: $%,d", race.getPrizeMoney()));
@@ -119,14 +148,22 @@ public class RaceSetupController extends ScreenController {
 
     }
 
+    /**
+     * sets selectedRaceIndex to the selected button index in raceButtons, calls for stat updates,
+     * and changes the appearance of the selected button
+     *
+     * @param raceButtons a list of the available buttons
+     * @param raceIndex the index of the button clicked in the raceButtons list
+     * @param routeButtons the route buttons, which need to be reset as unselected
+     */
     private void onRaceButtonClicked(List<Button> raceButtons, int raceIndex, List<Button> routeButtons) {
         selectedRaceIndex = raceIndex;
         updateStats(races.get(raceIndex));
         raceButtons.forEach(button -> {
             if (button == raceButtons.get(raceIndex)) {
-                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: pink;");
+                button.setStyle("-fx-border-color: black; -fx-border-width: 3; -fx-background-color: lightblue; -fx-font-style: black");
             } else {
-                button.setStyle("-fx-background-color: grey;");
+                button.setStyle("-fx-background-color: grey; -fx-font-style: white");
             }
         });
         route1Button.setDisable(false);
@@ -134,6 +171,13 @@ public class RaceSetupController extends ScreenController {
         routeButtons.forEach(button -> { button.setStyle("-fx-background-color: grey;"); });
         }
 
+    /**
+     * updates the selectedRace and Route attributes to newly selected route,
+     * displays stats in mini stat box and does button visual reaction
+     *
+     * @param routeButtons a list of the route buttons
+     * @param routeIndex the index of the selected button within the routeButtons list
+     */
     private void onSelectRouteClicked(List<Button> routeButtons, int routeIndex) {
         selectedRace = races.get(selectedRaceIndex);
         selectedRoute = selectedRace.getRoute(routeIndex);
@@ -141,13 +185,18 @@ public class RaceSetupController extends ScreenController {
         updateRaceStats(selectedRace, selectedRoute);
         routeButtons.forEach(button -> {
             if (button == routeButtons.get(routeIndex)) {
-                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: pink;");
+                button.setStyle("-fx-border-color: black; -fx-border-width: 3; -fx-background-color: lightblue; -fx-font-style: black");
             } else {
                 button.setStyle("-fx-background-color: grey;");
             }
         });
     }
 
+    /**
+     * sets the stats for the selected car stat box
+     *
+     * @param car the route that details of will be displayed
+     */
     private void updateCarStats(Car car){ /*updates race car stats*/
         carNameLabel.setText(car.getName());
         speedLabel.setText(String.format("Top speed: %skm/hr", car.getSpeed()));
@@ -156,6 +205,10 @@ public class RaceSetupController extends ScreenController {
         reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
     }
 
+    /**
+     * groups relevant buttons together, sets the background image, and initial details known before anything is selected
+     * connects buttons to method behaviours
+     */
     public void initialize() {
         shuffle(races);
         List<Button> raceButtons = List.of(race1Button, race2Button, race3Button);
@@ -179,6 +232,9 @@ public class RaceSetupController extends ScreenController {
         onRaceButtonClicked(raceButtons, 0, routeButtons);
     }
 
+    /**
+     * Asks race manager to prepare and set up the race screen
+     */
     public void onGoRaceButtonClicked() {
         getRaceManager().startRace(selectedRace, selectedRoute);
     }

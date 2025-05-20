@@ -8,6 +8,7 @@ import seng201.team0.services.NameService;
 
 /**
  * The controller class for the EndScreen, manages the different elements of the screen and links it with necessary behaviours
+ *
  * @author Hannah
  */
 public class EndController extends ScreenController {
@@ -32,6 +33,7 @@ public class EndController extends ScreenController {
 
     /**
      * Constructs the controller and links it with the race manager
+     *
      * @param raceManager - the games hub of player and game flow information
      */
     public EndController(RaceManager raceManager) {super(raceManager);}
@@ -39,6 +41,7 @@ public class EndController extends ScreenController {
     /**
      * setPlacing() takes the users numerical placing and adds the correct string additions, e.g. 1 would become 1st,
      * then sets the placingLabel with the result
+     *
      * @param placing players numerical placing to be interpreted and set as a number
      */
     public void setPlacing(int placing) {

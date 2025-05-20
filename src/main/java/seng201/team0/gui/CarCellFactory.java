@@ -14,6 +14,7 @@ import seng201.team0.models.Car;
 
 /**
  * Custom cell factory for Cars to use in ListView
+ *
  * @author seng201 teaching team, with edits by Hannah
  */
 public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {

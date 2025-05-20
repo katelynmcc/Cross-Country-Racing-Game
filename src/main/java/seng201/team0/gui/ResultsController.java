@@ -12,20 +12,33 @@ import seng201.team0.services.NameService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-
+/**
+ * The controller class for the ResultsScreen, manages the different elements of the screen and links it with necessary behaviours
+ *
+ * @author Hannah
+ */
 public class ResultsController extends ScreenController {
 
+    /// url of the image associated with the race the player is competing in, will become the screen background
     private final String backgroundImage;
+    /// the race the player is competing in
     private final Race race;
+    /// the route the player is on
     private final Route route;
+    /// list of racers who competed n the race and finished, sorted by time
     private final List<String> leaderboard = new ArrayList<String>();
+    /// the players place in the race based on their time. Unfinished racers have a place of 0
     private int placing;
+    /// the time taken by the player to complete the race
     private String playerTime;
+    /// the money won from completing the race, is a calculation of placing and 1st place prize
     private int prizeMoney;
-    private String reasonFailed;
+    /// if race unfinished, the reason why the player did not complete the race. Displayed to player
+    private final String reasonFailed;
+    /// checker to early exit out of while loop if a placing has been assigned
     private boolean placeAssigned = false;
+    /// FXML for screen elements
     @FXML
     public GridPane background;
     @FXML
@@ -63,7 +76,6 @@ public class ResultsController extends ScreenController {
     @FXML
     public Label place10Label;
 
-
     /**
      * Creates an instance of a ScreenController with the given {@link RaceManager}
      *
@@ -92,11 +104,13 @@ public class ResultsController extends ScreenController {
             });
     }
 
+    /**
+     * sets all the race placings on the leaderboard with correct suffix
+     *
+     * @param leaderboardLabels list of labels that make up the leaderboard placings
+     * @param index the position in the list of labels and leaderboard lists
+     */
     public void displayLeaderboard(List<Label> leaderboardLabels, int index) {
-        //System.out.println(leaderboardLabels.size());
-        //if (leaderboard.get(index).endsWith(NameService.capitalize(getRaceManager().getName()))) {
-          //  leaderboardLabels.get(index).setStyle("-fx-font-weight: bold;");
-        //}
         switch (index) {
             case 0:
                 leaderboardLabels.get(index).setText("1st : " + leaderboard.get(index));
@@ -113,22 +127,34 @@ public class ResultsController extends ScreenController {
         }
     }
 
+    /**
+     * sets the racers personal race stats, such as their place and time,
+     * and if they did not finish the race, the reason why
+     *
+     * @param reasonFailed the reason why the player did not finish the race
+     */
     public void setStats(String reasonFailed) {
-        if (placing == 0) {
+        if (placeAssigned) {
+            placeLabel.setText(String.format("Placing: %d", placing));
+            timeLabel.setText(String.format("Time: %s out of %d:00 hours", playerTime, race.getDuration()));
+        } else {
             placeLabel.setText("Placing: did not place");
             timeLabel.setText(String.format("Time: race unfinished", playerTime, race.getDuration()));
             infoLabel.setText(reasonFailed);
-        } else {
-            placeLabel.setText(String.format("Placing: %d", placing));
-            timeLabel.setText(String.format("Time: %s out of %d:00 hours", playerTime, race.getDuration()));
         }
         prizeLabel.setText(String.format("Prize: $%,d", prizeMoney));
     }
 
+    /**
+     * Asks race manager to prepare and set up the main screen
+     */
     public void onOKClicked() {
         getRaceManager().onResultsRead(prizeMoney, placing);
     }
 
+    /**
+     * Sets the background image, displays information, and connects button to method behaviour
+     */
     public void initialize() {
         background.setStyle(String.format("-fx-background-image: url('%s');", backgroundImage));
         raceNameLabel.setText(String.format("%s, %s", race.getName(), route.getName()));
@@ -139,14 +165,13 @@ public class ResultsController extends ScreenController {
             displayLeaderboard(leaderboardLabels, i);
         }
         int i = 0;
-       // System.out.println(leaderboard);
         while (i < leaderboard.size() && !placeAssigned) {
             System.out.println(leaderboard.get(i));
             if (leaderboard.get(i).endsWith(NameService.capitalize(getRaceManager().getName()))) {
                 placing = i + 1;
                 placeAssigned = true;
                 prizeMoney = race.getPrizeMoney()/placing;
-                if (i < 10) {
+                if (i < leaderboard.size()) {
                     leaderboardLabels.get(i).setStyle("-fx-font-weight: bold;"); }
             }
             i++;

@@ -16,6 +16,7 @@ import java.util.List;
 
 /**
  * The controller class for the CarSetupScreen, manages the different elements of the screen and links it with necessary behaviours
+ *
  * @author Hannah and Katelyn
  */
 public class CarSetupController extends ScreenController {
@@ -51,12 +52,14 @@ public class CarSetupController extends ScreenController {
 
     /**
      * Constructs the controller and links it with the race manager
+     *
      * @param raceManager - the games hub of player and game flow information
      */
     public CarSetupController(RaceManager raceManager) { super(raceManager); }
 
     /**
      * onBuyClicked() sets controller behaviour when a player clicks the buy button
+     *
      * @author Katelyn
      */
     public void onBuyClicked() {
@@ -77,6 +80,7 @@ public class CarSetupController extends ScreenController {
     /**
      * onCarClicked() updates the stats view to correspond to the car clicked, and sets the car as the selectedCar
      * It also enables the buy button only if the car is unowned and the player owns a maximum of 2 cars.
+     *
      * @param cars list of default cars available for purchase
      * @param carIndex index of selected car in list of cars.
      */
@@ -92,7 +96,9 @@ public class CarSetupController extends ScreenController {
 
     /**
      * updateCarStats() sets the car stats to correspond to the car provided
+     *
      * @param car the users currently selected car
+     *
      * @author Hannah
      */
     public void updateCarStats(Car car) {

@@ -8,6 +8,7 @@ import seng201.team0.services.NameService;
 
 /**
  * The controller class for the MainScreen, manages the different elements of the screen and links it with necessary behaviours
+ *
  * @author Hannah
  */
 public class MainController extends ScreenController {
@@ -29,6 +30,7 @@ public class MainController extends ScreenController {
 
     /**
      * Constructs the controller and links it with the race manager
+     *
      * @param raceManager - the games hub of player and game flow information
      */
     public MainController(RaceManager raceManager) { super(raceManager); }

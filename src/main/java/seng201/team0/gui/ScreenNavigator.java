@@ -19,7 +19,7 @@ import java.util.Map;
  * uses a {@link BorderPane} layout for the root pane. A launched screen is placed in the
  * center area of the border pane, replacing the previous screen if any.
  *
- * @author seng201 teaching team
+ * @author seng201 teaching team and Hannah
  */
 
 public class ScreenNavigator {
@@ -33,7 +33,8 @@ public class ScreenNavigator {
      * Creates a ScreenNavigator with the given stage.
      *
      * @param stage The JavaFX stage
-     * @author seng201 teaching team
+     *
+     * @author seng201 teaching team and Hannah
      */
     public ScreenNavigator(Stage stage) {
         this.stage = stage;
@@ -50,58 +51,121 @@ public class ScreenNavigator {
      *
      * @param raceManager The race manager used by the welcome screen controller
      *
-     * @author seng201 teaching team & Hannah
      */
     public void launchWelcomeScreen(RaceManager raceManager) {
         ScreenController controller = new WelcomeController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the User Setup screen.
+     *
+     * @param raceManager The race manager used by the user setup screen controller
+     *
+     */
     public void launchSetupScreen(RaceManager raceManager) {
         ScreenController controller = new UserSetupController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the Car Setup screen.
+     *
+     * @param raceManager The race manager used by the car setup screen controller
+     *
+     */
     public void launchCarSetupScreen(RaceManager raceManager) {
         ScreenController controller = new CarSetupController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the Main screen.
+     *
+     * @param raceManager The race manager used by the main screen controller
+     *
+     */
     public void launchMainScreen(RaceManager raceManager) {
         ScreenController controller = new MainController(raceManager);
         launchScreen(controller);
     }
-    
+
+    /**
+     * Launches the Garage screen.
+     *
+     * @param raceManager The race manager used by the garage screen controller
+     *
+     */
     public void launchGarageScreen(RaceManager raceManager) {
         ScreenController controller = new GarageController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the Shop screen.
+     *
+     * @param raceManager The race manager used by the shop screen controller
+     *
+     */
     public void launchShopScreen(RaceManager raceManager) {
         ScreenController controller = new ShopController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the Race Setup screen.
+     *
+     * @param raceManager The race manager used by the race setup screen controller
+     *
+     */
     public void launchRaceSetupScreen(RaceManager raceManager) {
         ScreenController controller = new RaceSetupController(raceManager);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the Race screen.
+     *
+     * @param raceManager The race manager used by the race screen controller
+     * @param race The race that the player has is competing in
+     * @param route The route that the player will drive
+     * @param car The car the player will use
+     *
+     * @author Hannah
+     */
     public RaceController launchRaceScreen(RaceManager raceManager, Race race, Route route, Car car) {
         RaceController controller = new RaceController(raceManager, race, route, car);
         launchScreen(controller);
         return controller;
     }
 
+    /**
+     * Launches the results screen.
+     *
+     * @param raceManager The race manager used by the results screen controller
+     * @param race The race that the player has ust completed
+     * @param route The route that the player has just completed
+     * @param finishTimes A map of the finish times paired with an integer number, where key 0 is the player
+     * @param reasonFailed If the player did not finish the race, the reason why
+     *
+     * @author Hannah
+     */
     public void launchResultsScreen(RaceManager raceManager, Race race, Route route, Map<Integer, Integer> finishTimes, String reasonFailed) {
         ScreenController controller = new ResultsController(raceManager, race, route, finishTimes, reasonFailed);
         launchScreen(controller);
     }
 
+    /**
+     * Launches the End screen.
+     *
+     * @param raceManager The race manager used by the end screen controller
+     *
+     */
     public void launchEndScreen(RaceManager raceManager) {
         ScreenController controller = new EndController(raceManager);
         launchScreen(controller);
     }
+
     /**
      * Replaces the root border pane's center component with the screen defined by the given
      * {@link ScreenController}.
