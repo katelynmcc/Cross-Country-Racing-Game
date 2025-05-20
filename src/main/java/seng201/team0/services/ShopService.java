@@ -27,31 +27,13 @@ public class ShopService { /*added owned and unowned lists */
            initialized = true;
        }
     }
-    public static ObservableList<Car> getOwnedCars() {
-        return ownedCars;
-    }
-    public static ObservableList<Car> getUnownedCars() {
-        return unownedCars;
-    }
-
-    public static ObservableList<Car> getAllCars() {
-       return allCars;
-    }
-    public static void setAllCars(List<Car> cars) {
-       allCars.addAll(cars);
-    }
-
-    public static ObservableList<Part> getOwnedParts() {
-        return ownedParts;
-    }
-    public static ObservableList<Part> getUnownedParts() {
-        return unownedParts;
-    }
-    public static ObservableList<Part> getAllParts() {
-        return allParts;
-    }
-    public static void setAllParts(List<Part> parts) {
-        allParts.addAll(parts);
-    }
+    public static ObservableList<Car> getOwnedCars() {return ownedCars;}
+    public static ObservableList<Car> getUnownedCars() {return unownedCars;}
+    public static ObservableList<Car> getAllCars() {return allCars;}
+    public static void setAllCars(List<Car> cars) {allCars.addAll(cars);}
+    public static ObservableList<Part> getOwnedParts() {return ownedParts;}
+    public static ObservableList<Part> getUnownedParts() {return unownedParts;}
+    public static ObservableList<Part> getAllParts() {return allParts;}
+    public static void setAllParts(List<Part> parts) {allParts.addAll(parts);}
 
 }
