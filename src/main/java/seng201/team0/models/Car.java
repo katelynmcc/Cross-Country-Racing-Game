@@ -162,6 +162,9 @@ public class Car implements Purchasable {
             return "Unknown";
         }
     }
+    public void setReliabilityForString(int value) {
+        this.reliability = value;
+    }
     public void setReliability(int chosenValue) {
         this.reliability = RELIABILITY[chosenValue];
         setReliabilityIndex(chosenValue);
