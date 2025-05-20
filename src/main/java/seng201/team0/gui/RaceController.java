@@ -12,6 +12,8 @@ import seng201.team0.models.RaceListener;
 import seng201.team0.models.Route;
 import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
+import seng201.team0.services.ShopService;
+//import seng201.team0.services.RacerThread;
 
 /**
  * The controller class for the RaceScreen, manages the different elements of the screen and links it with necessary behaviours.
@@ -87,7 +89,7 @@ public class RaceController extends ScreenController implements RaceListener{
         raceNameLabel.setText(String.format("%s, %s", race.getName(), route.getName()));
         raceDetailLabel.setText(String.format("%s terrain", NameService.capitalize(route.getTerrainName())));
         speedLabel.setText(String.format("Speed: %skm/h", car.getSpeed()));
-        moneyLabel.setText(String.format("Money: $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
     }
 
     /**
@@ -144,7 +146,7 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setText("Fill me up!");
         yesButton.setOnAction(event -> {
             getRaceService().refuel();
-            moneyLabel.setText(String.format("Money: $%,d", getRaceManager().getMoney()));
+            moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
             hideNotifications();
         });
         noButton.setText("No thanks");
@@ -188,7 +190,7 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setText("Fix my car");
         yesButton.setOnAction(event -> {
             getRaceService().fixCar();
-            moneyLabel.setText(String.format("Money: $%,d", getRaceManager().getMoney()));
+            moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
             hideNotifications();
         });
 
@@ -239,7 +241,7 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setText("Take them");
         yesButton.setOnAction(event -> {
             raceService.takeTraveller();
-            moneyLabel.setText(String.format("Money: $%,d", getRaceManager().getMoney()));
+            moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
             hideNotifications();});
     }
 

@@ -93,7 +93,7 @@ public class ShopController extends ScreenController {
         // Add a listener that runs when the selection changes (and just prints it for now)
         carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst()));
         partList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>) r -> onPartClicked(ShopService.getAllParts(), partList.getSelectionModel().getSelectedIndices().getFirst()));
-        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
         buyButton.setDisable(true);
         sellButton.setDisable(true);
         updateCarStats(ShopService.getAllCars().getFirst());
@@ -120,7 +120,7 @@ public class ShopController extends ScreenController {
      * @author Katelyn
      * */
     public void onCarClicked(List<Car> cars, int carIndex) {
-        money = getRaceManager().getMoney();
+        money = ShopService.getMoney();
         selectedCar = cars.get(carIndex);
         selectedCarIndex = carIndex;
         updateCarStats(selectedCar);
@@ -154,7 +154,7 @@ public class ShopController extends ScreenController {
      * @author Katelyn
      * */
     public void onPartClicked(List<Part> parts, int partIndex) {
-        money = getRaceManager().getMoney();
+        money = ShopService.getMoney();
         selectedCar = null;
         selectedPart = parts.get(partIndex);
         selectedPartIndex = partIndex;
@@ -196,10 +196,10 @@ public class ShopController extends ScreenController {
      * @author Katelyn
      * */
     public void onBuyClicked() {
-        int money = getRaceManager().getMoney();
+        int money = ShopService.getMoney();
         if (selectedCar != null) {
             if (!selectedCar.isOwned() && money >= selectedCar.getCost()) {
-                getRaceManager().setMoney(money - selectedCar.getCost());
+                ShopService.setMoney(money - selectedCar.getCost());
                 selectedCar.buy();
                 buyButton.setDisable(true);
             } else {
@@ -208,7 +208,7 @@ public class ShopController extends ScreenController {
             onCarClicked(ShopService.getAllCars(), selectedCarIndex);
         } else if (selectedPart != null) {
             if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
-                getRaceManager().setMoney(money - selectedPart.getCost());
+                ShopService.setMoney(money - selectedPart.getCost());
                 selectedPart.buy();
                 buyButton.setDisable(true);
             } else if (ShopService.getUnownedParts().contains(selectedPart)) {
@@ -219,26 +219,26 @@ public class ShopController extends ScreenController {
             }
             onPartClicked(ShopService.getAllParts(), selectedPartIndex);
         }
-        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
     }
 
     /**
      * @author Katelyn
      * */
     public void onSellClicked() {
-        int money = getRaceManager().getMoney();
+        int money = ShopService.getMoney();
         if (selectedCar != null && selectedCar.isOwned()) {
-            getRaceManager().setMoney(money + selectedCar.getSellPrice());
+            ShopService.setMoney(money + selectedCar.getSellPrice());
             selectedCar.sell();
             sellButton.setDisable(true);
             onCarClicked(ShopService.getAllCars(), selectedCarIndex);
         } else if (selectedPart != null && !ShopService.getUnownedParts().contains(selectedPart)) {
-            getRaceManager().setMoney(money + selectedPart.getSellPrice());
+            ShopService.setMoney(money + selectedPart.getSellPrice());
             selectedPart.sell();
             buyButton.setDisable(true);
             onPartClicked(ShopService.getAllParts(), selectedPartIndex);
         }
-        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
     }
 
     /***/

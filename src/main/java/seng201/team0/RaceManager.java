@@ -29,7 +29,6 @@ import static java.util.Collections.shuffle;
  */
 public class RaceManager {
     private String name;
-    private int money;
     private int totalPrizeMoney;
     private String difficulty;
     private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
@@ -54,7 +53,7 @@ public class RaceManager {
      */
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
-        this.money = 10000;
+        ShopService.setMoney(10000);
         this.NPCnames.addAll(List.of("Mikaela Matthews", "Preston Rojas", "Adaline Marks", "Amos Keith",
                 "Elyse Jarvis", "Marlon Harding", "Aniya Dunn", "Dawson Lawrence", "Lauren Black",
                 "Matteo Schmitt", "Queen Greer", "Riccardo Perez", "Eleanor Anthony", "Shiloh Carrillo",
@@ -192,7 +191,7 @@ public class RaceManager {
     }
 
     public void onResultsRead(int prizeMoney, int placing) {
-        money += prizeMoney;
+        ShopService.setMoney(ShopService.getMoney() + prizeMoney);
         updateTotalPrizeMoney(prizeMoney);
         finishTimes.clear();
         racesEntered += 1;
@@ -232,10 +231,6 @@ public class RaceManager {
         return NPCnames;
     }
 
-    public int getMoney() {
-        return money;
-    }
-
     public void updateTotalPrizeMoney(int prizeMoney) {
         this.totalPrizeMoney += prizeMoney;
     }
@@ -243,9 +238,6 @@ public class RaceManager {
         return totalPrizeMoney;
     }
 
-    public void setMoney(int money) { /* set money*/
-        this.money = money;
-    }
     public Car getRaceCar() {return raceCar;}
     public void setRaceCar(Car raceCar) {this.raceCar = raceCar;}
 

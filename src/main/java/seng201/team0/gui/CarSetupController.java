@@ -63,17 +63,17 @@ public class CarSetupController extends ScreenController {
      * @author Katelyn
      */
     public void onBuyClicked() {
-        int money = getRaceManager().getMoney();
+        int money = ShopService.getMoney();
         /// if player has selected a car they don't own and has enough money, it will be bought
         if (selectedCar != null && !selectedCar.isOwned() && money >= selectedCar.getCost()) {
-            getRaceManager().setMoney(money - selectedCar.getCost());
+            ShopService.setMoney(money - selectedCar.getCost());
             selectedCar.buy();
             buyButton.setDisable(true);
             continueButton.setDisable(false); ///buying at least 1 car is required to continue
         } else {
             fundsLabel.setText("Insufficient funds");
         }
-        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
         //limited to 3 cars at this stage???
     }
 
@@ -115,7 +115,7 @@ public class CarSetupController extends ScreenController {
      */
     public void initialize() {
         greetingLabel.setText( NameService.capitalize(name) + ", choose you car!");
-        moneyLabel.setText(String.format("BANK $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("BANK $%,d", ShopService.getMoney()));
         buyButton.setDisable(true);
         /// the continue button is abled after a car is successfully bought, so the player cannot do this until at least one car is owned
         continueButton.setOnAction(event -> onContinueClicked());

@@ -16,6 +16,8 @@ public class ShopService { /*added owned and unowned lists */
     private static final ObservableList<Part> ownedParts = FXCollections.observableArrayList();
     private static final ObservableList<Part> allParts = FXCollections.observableArrayList();
     private static boolean initialized = false;
+    private static int money;
+
     public static void initialize() {
        if (!initialized) {
            unownedCars.addAll(allCars);
@@ -35,5 +37,6 @@ public class ShopService { /*added owned and unowned lists */
     public static ObservableList<Part> getUnownedParts() {return unownedParts;}
     public static ObservableList<Part> getAllParts() {return allParts;}
     public static void setAllParts(List<Part> parts) {allParts.addAll(parts);}
-
+    public static int getMoney() {return money;}
+    public static void setMoney(int setMoney) {money = setMoney;}
 }

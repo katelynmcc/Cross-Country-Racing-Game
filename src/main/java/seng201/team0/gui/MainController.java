@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.RaceManager;
 import seng201.team0.services.NameService;
+import seng201.team0.services.ShopService;
 
 /**
  * The controller class for the MainScreen, manages the different elements of the screen and links it with necessary behaviours
@@ -39,7 +40,7 @@ public class MainController extends ScreenController {
      * Updates the players money, chosen season length, and races entered
      */
     public void updateStats() {
-        moneyLabel.setText(String.format("Money : $%,d", getRaceManager().getMoney()));
+        moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
         seasonLabel.setText(String.format("Season Length: %s", getRaceManager().getSeasonLength()));
         raceLabel.setText(String.format("Races remaining: %s", getRaceManager().getSeasonLength()-getRaceManager().getRacesEntered()));
     }

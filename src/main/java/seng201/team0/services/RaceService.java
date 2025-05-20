@@ -129,10 +129,10 @@ public class RaceService implements Runnable{
      * refuel() updates the car fuel level, adds some time passed, tells the RaceController to update its visuals for the user, then 'unpauses' the race
      */
     public void refuel() {
-        if (raceManager.getMoney() < 50) {
+        if (ShopService.getMoney() < 50) {
             listener.insufficientFunds("fuel");
         } else {
-            raceManager.setMoney(raceManager.getMoney() - 50);
+            ShopService.setMoney(ShopService.getMoney() - 50);
             fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
             timePassed += 18;
             listener.onFuelChange(fuelLevel);
@@ -146,11 +146,11 @@ public class RaceService implements Runnable{
      * Otherwise, it will take money from the user, update the cars state to not broken, and resume the race.
      */
     public void fixCar() {
-        if (raceManager.getMoney() < 500) {
+        if (ShopService.getMoney() < 500) {
             listener.insufficientFunds("break");
             setFinishTime(race.getDuration() * 60);
         } else {
-            raceManager.setMoney(raceManager.getMoney() - 500);
+            ShopService.setMoney(ShopService.getMoney() - 500);
             car.setBroken(false);
             isPaused.getAndSet(false);
         }
@@ -171,7 +171,7 @@ public class RaceService implements Runnable{
      * Also unpauses the race.
      */
     public void takeTraveller() {
-        raceManager.setMoney(raceManager.getMoney() + 100);
+        ShopService.setMoney(ShopService.getMoney() + 100);
         timePassed += 30;
         isPaused.getAndSet(false);
     }
