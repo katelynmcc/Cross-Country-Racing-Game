@@ -20,22 +20,53 @@ public class CarTest {
         testCar.buy();
         assertTrue(ShopService.getOwnedCars().contains(testCar));
         assertFalse(ShopService.getUnownedCars().contains(testCar));
+        assertTrue(testCar.isOwned());
     }
     @Test
     public void testSell() {
         testCar.sell();
         assertTrue(ShopService.getUnownedCars().contains(testCar));
         assertFalse(ShopService.getOwnedCars().contains(testCar));
+        assertFalse(testCar.isOwned());
     }
 
     @Test
     public void testSetDescription() {
         testCar.setIsBroken(true);
-        String testDescription = String.format("This %s is currently broken and needs repair. It is usually a racing car " +
+        String testDescriptionBroken = String.format("This %s is currently broken and needs repair. It is usually a racing car " +
                         "with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank."
+                , testCar.getName(), testCar.getSpeed(), testCar.getHandling(), testCar.getFuelEconomy());
+        testCar.setDescription();
+        assertEquals(testDescriptionBroken, testCar.getDescription());
+
+        testCar.setIsBroken(false);
+        String testDescription = String.format("%s is a racing car with a top speed of %s, %s handling, " +
+                        "and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , testCar.getName(), testCar.getSpeed(), testCar.getHandling(), testCar.getFuelEconomy());
         testCar.setDescription();
         assertEquals(testDescription, testCar.getDescription());
     }
-    //copy tests for car generation
+
+    @Test
+    public void getReliabilityStringTest() {
+        testCar.setReliabilityForString(5);
+        assertEquals("Poor", testCar.getReliabilityString());
+        System.out.println(testCar.getReliabilityString());
+
+        testCar.setReliabilityForString(4);
+        assertEquals("Okay", testCar.getReliabilityString());
+
+        testCar.setReliabilityForString(3);
+        assertEquals("Good", testCar.getReliabilityString());
+
+        testCar.setReliabilityForString(2);
+        assertEquals("Great", testCar.getReliabilityString());
+
+        testCar.setReliabilityForString(1);
+        assertEquals("Excellent", testCar.getReliabilityString());
+
+        testCar.setReliabilityForString(0);
+        assertEquals("Unknown", testCar.getReliabilityString());
+    }
+
 }

@@ -30,6 +30,9 @@ public class NameServiceTest {
 
         name = "tn";
         assertFalse(NameService.checkName(name));
+
+        name = null;
+        assertFalse(NameService.checkName(name));
     }
 
     @Test
