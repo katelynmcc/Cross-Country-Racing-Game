@@ -15,16 +15,27 @@ import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
 //import seng201.team0.services.RacerThread;
 
-
+/**
+ * The controller class for the RaceScreen, manages the different elements of the screen and links it with necessary behaviours.
+ * Is a listener to the RaceService where the player race logic takes place.
+ * @author Hannah
+ */
 public class RaceController extends ScreenController implements RaceListener{
-
+    /// url of the image associated with the race the player is competing in, will become the screen background
     private final String backgroundImage;
+    /// the race the player is competing in
     private final Race race;
+    /// the route the player is on
     private final Route route;
+    ///  the car the player is racing with
     private final Car car;
+    /// the service that runs the race logic
     private final RaceService raceService;
-    private final NPCRaceService otherRacersRaceSerivce;
+    /// the service that simulates the competitor racers
+    private final NPCRaceService otherRacersRaceService;
+    /// the number of fuel stops passed, is used to determine when the player has reached the final fuel stop
     private int fuelStopsPassed = 1;
+    /// fxml elements of the screen
     @FXML
     public GridPane background;
     @FXML
@@ -54,9 +65,16 @@ public class RaceController extends ScreenController implements RaceListener{
     @FXML
     private Label detailLabel;
 
+    /**
+     * Constructs the controller and links it with the race manager. Also receive information about the route & car
+     * @param raceManager - the games hub of player and game flow information
+     * @param race - the race the player is competing in, used for info like duration
+     * @param route - the route the player is competing on, used for details e.g. name, terrain,
+     * @param car - the car that is racing, used for information such as speed
+     */
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.otherRacersRaceSerivce = new NPCRaceService(raceManager, race, route);
+        this.otherRacersRaceService = new NPCRaceService(raceManager, race, route);
         this.raceService = new RaceService(raceManager, race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
@@ -64,7 +82,10 @@ public class RaceController extends ScreenController implements RaceListener{
         this.car = car;
     }
 
-    public void initialize() throws InterruptedException {
+    /**
+     * sets the background image, and initial details known before the race starts.
+     */
+    public void initialize() {
         background.setStyle(String.format("-fx-background-image: url('%s');", backgroundImage));
         raceNameLabel.setText(String.format("%s, %s", race.getName(), route.getName()));
         raceDetailLabel.setText(String.format("%s terrain", NameService.capitalize(route.getTerrainName())));
@@ -72,52 +93,49 @@ public class RaceController extends ScreenController implements RaceListener{
         moneyLabel.setText(String.format("Money: $%,d", getRaceManager().getMoney()));
     }
 
-    @Override
-    protected String getFXMLFile() {
-        return "/fxml/RaceScreen.fxml";
-    }
-
-    @Override
-    protected String getTitle() {
-        return "Race Screen";
-    }
-
-    public RaceService getRaceService() {
-        return raceService;
-    }
-    public NPCRaceService getOtherRaceService() {
-        return otherRacersRaceSerivce;
-    }
-
+    /**
+     * updates progress bar and distance label as user progresses through race
+     * a method from the listener interface
+     * @param distanceProgress distance the racer travelled so far
+     */
     @Override
     public void onDistanceUpdate(double distanceProgress) {
         raceProgressBar.setProgress(distanceProgress/route.getDistance());
         distanceLabel.setText(String.format("%,dkm travelled out of %,dkm", (int) distanceProgress, route.getDistance()));
     }
 
+    /**
+     * updates fuel label when it changes
+     * a method from the listener interface
+     * @param newFuelLevel the new fuel level
+     */
     @Override
     public void onFuelChange(double newFuelLevel) {
         fuelLabel.setText(String.format("Fuel: %.1fkm remaining", newFuelLevel));
     }
 
+    /**
+     * updates the time trackers on the screen as race time passes
+     * a method from the listener interface
+     * @param timePassed the amount of time that has passed in the race
+     */
     @Override
     public void onTimePassed(int timePassed) {
         timeLabel.setText(String.format("Time Passed: %d:%02d hours%n", timePassed / 60, timePassed % 60));
         timeLeftLabel.setText(String.format("Time Left: %d:%02d hours%n", race.getDuration() - (timePassed / 60), (race.getDuration() * 60 - timePassed) % 60));
     }
 
-    @Override
-    public void noFuel() {
-        notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
-        notificationLabel.setVisible(true);
-        fuelLabel.setText("Fuel: empty!");
-    }
-
+    /**
+     * alerts racer of a fuel stop and asks whether they'd like to fuel up, alongside the associated costs
+     * a method from the listener interface
+     * @param distanceProgress distance the racer travelled so far, used to communicate the next fuelStop distance if relevant
+     */
     @Override
     public void askForRefuel(double distanceProgress) {
         showNotifications();
         if (fuelStopsPassed < route.getFuelStops()) {
             notificationLabel.setText(String.format("A fuel stop!\nThe next fuel stop is %.1fkm away... Would you like to fuel up now?", 350 - (distanceProgress % 350)));
+            fuelStopsPassed++;
         } else {
             notificationLabel.setText("A fuel stop!\nThis is the last fuel stop on this route... Would you like to fuel up now?");
         }
@@ -136,6 +154,10 @@ public class RaceController extends ScreenController implements RaceListener{
         fuelStopsPassed++;
     }
 
+    /**
+     * alerts player that they have run out of fuel and can't complete race.
+     * a method from the listener interface
+     */
     @Override
     public void notifyNoFuel() {
         showNotifications();
@@ -147,6 +169,10 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "You ran out of Fuel, and had to forfeit the race."));
     }
 
+    /**
+     * alerts racer that their car broke down. Gives them options to fix the car at a cost or forfeit the race
+     * a method from the listener interface
+     */
     @Override
     public void carBreaksDown() {
         showNotifications();
@@ -167,6 +193,11 @@ public class RaceController extends ScreenController implements RaceListener{
 
     }
 
+    /**
+     * alerts that they do not have enough money to do something, and are unable to complete the race as a result
+     * a method from the listener interface
+     * @param cause the reason why a player tried to spend money
+     */
     @Override
     public void insufficientFunds(String cause) {
         showNotifications();
@@ -188,7 +219,11 @@ public class RaceController extends ScreenController implements RaceListener{
             }
         }
 
-
+    /**
+     * alerts the player when a stranded traveller has appeared. Gives them option to either take the traveller
+     * and lose time but gain money, or do nothing.
+     * a method from the listener interface
+     */
     @Override
     public void travellerAppears() {
         showNotifications();
@@ -206,6 +241,10 @@ public class RaceController extends ScreenController implements RaceListener{
             hideNotifications();});
     }
 
+    /**
+     * alerts the player when a weather event has occurred
+     * a method from the listener interface
+     */
     @Override
     public void badWeatherEvent() {
         showNotifications();
@@ -218,19 +257,30 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "There was a terrible storm that affected your route, so you had to retire form the race"));
     }
 
+    /**
+     * alerts the player when they are racing on a route that will affect the speed at which they can drive,
+     * either due to the terrain or their cars' handling
+     * a method from the listener interface
+     * @param speed the reduced speed that the car will have to drive as
+     */
     @Override
     public void showStartMessage(int speed) {
         showNotifications();
         noButton.setVisible(false);
         notificationLabel.setText(String.format("Because this route is %s, you cannot drive at full speed.\nYour car's handling can mitigate this."
                 , route.getTerrainName()));
-        detailLabel.setText(String.format("[ Top Speed: %s km/hr ]", speed));
+        detailLabel.setText(String.format("[ New Top Speed: %s km/hr ]", speed));
         yesButton.setText("OK");
         yesButton.setOnAction(event -> {
+            speedLabel.setText(String.format("Speed: %skm/h [-%skm/h]", speed, car.getSpeed() - speed));
             raceService.noAction();
             hideNotifications();});
     }
 
+    /**
+     * sets all status labels to reflect race completion, and present button to continue to results
+     * a method from the listener interface
+     */
     @Override
     public void onRaceEnded() {
         raceProgressBar.setProgress(1);
@@ -241,6 +291,9 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, ""));
     }
 
+    /**
+     * method to hide all notification/event elements such as the alert box, and reaction buttons
+     */
     private void hideNotifications() {
         yesButton.setVisible(false);
         noButton.setVisible(false);
@@ -248,6 +301,9 @@ public class RaceController extends ScreenController implements RaceListener{
         detailLabel.setVisible(false);
     }
 
+    /**
+     * method to show all notification/event elements such as the alert box, and reaction buttons
+     */
     private void showNotifications() {
         notificationLabel.setVisible(true);
         detailLabel.setVisible(true);
@@ -255,4 +311,29 @@ public class RaceController extends ScreenController implements RaceListener{
         noButton.setVisible(true);
     }
 
+    /**
+     * a getter for the currently running raceService
+     * @return the raceService running the current race
+     */
+    public RaceService getRaceService() {
+        return raceService;
+    }
+
+    /**
+     * a getter for a currently running NPCRaceService
+     * @return the NPCRaceService
+     */
+    public NPCRaceService getOtherRaceService() {
+        return otherRacersRaceService;
+    }
+
+    @Override
+    protected String getFXMLFile() {
+        return "/fxml/RaceScreen.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Race Screen";
+    }
 }
