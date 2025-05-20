@@ -61,37 +61,37 @@
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place4Label" text="4th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place4Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place5Label" text="5th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place5Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place6Label" text="6th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place6Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place7Label" text="7th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place7Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place8Label" text="8th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place8Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place9Label" text="9th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place9Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="place10Label" text="10th [ Random Name ]" wrapText="true">
+                        <Label fx:id="place10Label" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="2.0" left="20.0" right="2.0" top="2.0" />
                            </VBox.margin>
