@@ -1,8 +1,5 @@
 package seng201.team0.services;
 
-import javafx.application.Platform;
-import seng201.team0.RaceManager;
-import seng201.team0.gui.RaceController;
 import seng201.team0.models.Car;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
@@ -10,21 +7,16 @@ import seng201.team0.models.Route;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class NPCRaceService implements Runnable{
     private CountDownLatch finishLatch;
-    private RaceManager raceManager;
-    private Race race;
-    private Route route;
+    private final Race race;
+    private final Route route;
     private Car car = new Car();
-    private RaceController raceController;
-    //private Thread userThread;
     private int timePassed;
     private double distanceProgress;
     private double fuelLevel;
     int fStopNum;
-    private boolean hasBrokenDown;
     int numBreakChances = 1;
     int numHitchChances = 1;
     private int id;
@@ -35,16 +27,13 @@ public class NPCRaceService implements Runnable{
     int trueSpeed;
 
 
-    public NPCRaceService(RaceManager raceManager, Race race, Route route) {
-        this.raceManager = raceManager;
+    public NPCRaceService(Race race, Route route) {
         this.race = race;
         this.route = route;
         this.car = new Car();
         this.fuelLevel = car.getFuelEconomy();
         distanceProgress = 0;
-        double timePassed = 0;
         fStopNum = 1;
-        hasBrokenDown = false;
     }
 
     public NPCRaceService(int id, CountDownLatch readyLaunch, CountDownLatch startLaunch, Race race, Route route, Map<Integer, Integer> finishTimes, CountDownLatch finishLatch) {
@@ -127,5 +116,5 @@ public class NPCRaceService implements Runnable{
         }
 
     }
-    
+
 }
