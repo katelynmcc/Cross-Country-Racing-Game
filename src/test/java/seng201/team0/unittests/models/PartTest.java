@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class PartTest {
     private Part testPart;
     private String testDescription;
+    private int money;
 
     @BeforeEach
     public void setupTest() {
@@ -28,6 +29,19 @@ public class PartTest {
         testPart.sell();
         assertTrue(ShopService.getUnownedParts().contains(testPart));
         assertFalse(ShopService.getOwnedParts().contains(testPart));
+    }
+
+    @Test
+    public void testBuyPrice() {
+        testPart.setCost(100);
+        assertEquals(100, testPart.getCost());
+    }
+
+    @Test
+    public void testSellPrice() {
+        testPart.setCost(100);
+        int sellPrice = (int) (100 * 0.7);
+        assertEquals(sellPrice, testPart.getSellPrice());
     }
 
     @Test
@@ -57,5 +71,13 @@ public class PartTest {
         testDescription = String.format("The %s is a part that will improve your cars' travel-able distance " +
                 "by %s kilometres.", testPart.getName(), testPart.getImprovingValue());
         assertEquals(testDescription, testPart.getDescription());
+    }
+
+    @Test
+    public void testGetPartStats() {
+        assertEquals("Turbo Boost", testPart.getName());
+        assertEquals("car", testPart.getImageURL());
+        testPart.setName("TestPart");
+        assertEquals("TestPart", testPart.getName());
     }
 }

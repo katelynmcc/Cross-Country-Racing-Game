@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CarTest {
     private Car testCar;
+    private int money;
 
     @BeforeEach
     public void setupTest() {
@@ -21,10 +22,25 @@ public class CarTest {
         assertTrue(ShopService.getOwnedCars().contains(testCar));
         assertFalse(ShopService.getUnownedCars().contains(testCar));
         assertTrue(testCar.isOwned());
+
+    }
+    @Test
+    public void testBuyPrice() {
+        testCar = new Car("TestCar", 250, "Good", 2, 450, 3500);
+        assertEquals(3500, testCar.getCost());
+    }
+
+    @Test
+    public void testSellPrice() {
+        testCar = new Car("TestCar", 250, "Good", 2, 450, 3500);
+        int sellPrice = (int) (3500 * 0.7);
+        assertEquals(sellPrice, testCar.getSellPrice());
     }
     @Test
     public void testSell() {
+        money = ShopService.getMoney();
         testCar.sell();
+        assertEquals(money + testCar.getSellPrice(), ShopService.getMoney());
         assertTrue(ShopService.getUnownedCars().contains(testCar));
         assertFalse(ShopService.getOwnedCars().contains(testCar));
         assertFalse(testCar.isOwned());
@@ -32,14 +48,14 @@ public class CarTest {
 
     @Test
     public void testSetDescription() {
-        testCar.setIsBroken(true);
+        testCar.setBroken(true);
         String testDescriptionBroken = String.format("This %s is currently broken and needs repair. It is usually a racing car " +
                         "with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank."
                 , testCar.getName(), testCar.getSpeed(), testCar.getHandling(), testCar.getFuelEconomy());
         testCar.setDescription();
         assertEquals(testDescriptionBroken, testCar.getDescription());
 
-        testCar.setIsBroken(false);
+        testCar.setBroken(false);
         String testDescription = String.format("%s is a racing car with a top speed of %s, %s handling, " +
                         "and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , testCar.getName(), testCar.getSpeed(), testCar.getHandling(), testCar.getFuelEconomy());
@@ -68,5 +84,4 @@ public class CarTest {
         testCar.setReliabilityForString(0);
         assertEquals("Unknown", testCar.getReliabilityString());
     }
-
 }

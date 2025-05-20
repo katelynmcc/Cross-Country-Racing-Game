@@ -20,7 +20,6 @@ public class UpgradesServiceTest {
     public void setupTest() {
         testUpgradesService = new UpgradesService();
         testCar = new Car("TestCar1", 250, "Excellent", 1, 585, 3500);
-
         testSuspension = new Part("Suspension", "reliability", .2, "/images/suspension.png");
         testFuelTank = new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png");
         testTurboBoost = new Part("Turbo Boost", "top speed", 60, "/images/turbo.png");

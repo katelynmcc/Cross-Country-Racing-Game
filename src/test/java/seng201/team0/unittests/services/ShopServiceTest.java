@@ -64,4 +64,10 @@ public class ShopServiceTest {
         assertEquals(testUnownedParts, ShopService.getUnownedParts());
     }
 
+    @Test
+    public void testMoney() {
+        ShopService.setMoney(1000);
+        assertEquals(1000, ShopService.getMoney());
+    }
+
 }
