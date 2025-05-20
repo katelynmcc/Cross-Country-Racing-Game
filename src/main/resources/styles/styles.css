@@ -1,0 +1,9 @@
+.tab-header-background {
+    -fx-background-color: palegoldenrod;
+}
+
+.tab:selected {
+    -fx-background-color: yellowgreen;
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {-fx-border-color: white; -fx-border-width: 2, 2, 2, 2}
