@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 import seng201.team0.models.Car;
 
@@ -27,7 +28,6 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
                 } else {
                     HBox hBox = new HBox(5);
                     /// setting car image
-                    // https://creazilla.com/media/clipart/10425/red-toyota-car
                     ImageView imageView = new ImageView(car.getImage());
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(80);
@@ -36,9 +36,8 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
                     VBox vBox = new VBox(5);
                     /// Add car name label (separated from the others, so we can also change the font size)
                     Label nameLabel = new Label(car.getName());
-                    nameLabel.setFont(new Font("DejaVu Serif",20));
+                    nameLabel.setFont(Font.font("DejaVu Serif", FontWeight.BOLD, 16));
                     ///create and set status Label to contain buy price if unowned, otherwise 'owned'
-                    vBox.getChildren().addAll(nameLabel, imageView);
                     Label statusLabel = new Label();
                     if (car.isOwned()) {
                         statusLabel.setText("Owned");

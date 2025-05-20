@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 import seng201.team0.models.Part;
 import seng201.team0.services.ShopService;
@@ -36,7 +37,7 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                     VBox vBox = new VBox(5);
                     /// Add Part name label and detail label
                     Label nameLabel = new Label(part.getName());
-                    nameLabel.setFont(new Font("DejaVu Serif",20));
+                    nameLabel.setFont(Font.font("DejaVu Serif", FontWeight.BOLD, 16));
                     Label detailsLabel = getDetailsLabel(part);
                     vBox.getChildren().addAll(
                             nameLabel,
