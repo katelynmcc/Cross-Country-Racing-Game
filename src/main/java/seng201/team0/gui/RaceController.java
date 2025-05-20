@@ -10,10 +10,8 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Race;
 import seng201.team0.models.RaceListener;
 import seng201.team0.models.Route;
-import seng201.team0.services.NPCRaceService;
 import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
-//import seng201.team0.services.RacerThread;
 
 /**
  * The controller class for the RaceScreen, manages the different elements of the screen and links it with necessary behaviours.
@@ -32,8 +30,6 @@ public class RaceController extends ScreenController implements RaceListener{
     private final Car car;
     /// the service that runs the race logic
     private final RaceService raceService;
-    /// the service that simulates the competitor racers
-    private final NPCRaceService otherRacersRaceService;
     /// the number of fuel stops passed, is used to determine when the player has reached the final fuel stop
     private int fuelStopsPassed = 1;
     /// fxml elements of the screen
@@ -76,7 +72,6 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.otherRacersRaceService = new NPCRaceService(raceManager, race, route);
         this.raceService = new RaceService(raceManager, race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
@@ -286,7 +281,7 @@ public class RaceController extends ScreenController implements RaceListener{
     }
 
     /**
-     * sets all status labels to reflect race completion, and present button to continue to results
+     * sets all status labels to reflect race completion, and present button to continue to the results screen
      * a method from the listener interface
      */
     @Override
@@ -326,15 +321,6 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     public RaceService getRaceService() {
         return raceService;
-    }
-
-    /**
-     * a getter for a currently running NPCRaceService
-     *
-     * @return the NPCRaceService
-     */
-    public NPCRaceService getOtherRaceService() {
-        return otherRacersRaceService;
     }
 
     @Override
