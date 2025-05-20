@@ -77,10 +77,12 @@ public class RaceManager {
     /**
      * image urls:
      * https://creazilla.com/media/clipart/39901/porsche-918-spyder-concept-car
-     *https://creazilla.com/media/clipart/16793/jeep
-     *https://creazilla.com/media/clipart/39899/knight-industries-two-thousand
+     * https://creazilla.com/media/clipart/16793/jeep
+     * https://creazilla.com/media/clipart/39899/knight-industries-two-thousand
      * https://creazilla.com/media/clipart/19341/mclaren-570s
      * https://creazilla.com/media/clipart/19204/dodge-challenger-hellcat
+     * https://creazilla.com/media/clipart/19373/subaru-forester
+     * https://creazilla.com/media/clipart/19194/aston-martin-vulcan
      * @param name
      * @param seasonLength
      * @param difficulty
@@ -93,7 +95,9 @@ public class RaceManager {
         this.defaultCars.addAll(List.of(new Car("Toyota MR2", "/images/toyota.png"),
                 new Car("Mazda Miata", "/images/mazda.png"),
                 new Car("Jeep Cherokee", "/images/jeep.png"),
+                new Car("Aston Martin", "/images/astonMartin.png"),
                 new Car("Ferrari F40", "/images/ferrari.png"),
+                new Car("Subaru Forester", "/images/subaru.png"),
                 new Car("Ford Mustang", "/images/ford.png")));
         this.defaultParts.addAll(List.of(new Part("Suspension", "reliability", .2, "/images/suspension.png"),   /* needs to be able to handle different data types also may need different print statements that include units. */
                 new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
