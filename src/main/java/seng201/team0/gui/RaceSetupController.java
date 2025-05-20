@@ -80,6 +80,8 @@ public class RaceSetupController extends ScreenController {
     @FXML
     private Label sRouteLabel;
     @FXML
+    private Label sDifficultyLabel;
+    @FXML
     private Button goRaceButton;
     /// the list of default races that could appear on the screen, used to assign races to buttons
     private final List<Race> races = getRaceManager().getDefaultRaces();
@@ -145,7 +147,7 @@ public class RaceSetupController extends ScreenController {
         sRaceLabel.setText(race.getName());
         sPrizeLabel.setText(String.format("Prize: $%,d", race.getPrizeMoney()));
         sRouteLabel.setText(route.getName());
-
+        sDifficultyLabel.setText(String.format("Difficulty: %s", route.getDifficulty()));
     }
 
     /**
@@ -161,7 +163,7 @@ public class RaceSetupController extends ScreenController {
         updateStats(races.get(raceIndex));
         raceButtons.forEach(button -> {
             if (button == raceButtons.get(raceIndex)) {
-                button.setStyle("-fx-border-color: black; -fx-border-width: 3; -fx-background-color: lightblue; -fx-font-style: black");
+                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: lightskyblue; -fx-text-fill: black");
             } else {
                 button.setStyle("-fx-background-color: grey; -fx-font-style: white");
             }
@@ -185,7 +187,7 @@ public class RaceSetupController extends ScreenController {
         updateRaceStats(selectedRace, selectedRoute);
         routeButtons.forEach(button -> {
             if (button == routeButtons.get(routeIndex)) {
-                button.setStyle("-fx-border-color: black; -fx-border-width: 3; -fx-background-color: lightblue; -fx-font-style: black");
+                button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: lightskyblue; -fx-text-fill: black");
             } else {
                 button.setStyle("-fx-background-color: grey;");
             }
