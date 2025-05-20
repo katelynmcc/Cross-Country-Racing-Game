@@ -64,7 +64,7 @@ public class EndController extends ScreenController {
         setPlacing(getRaceManager().getAveragePlacing());
         totalMoneyWonLabel.setText(String.format("TotalPrize Money Won: $%,d", getRaceManager().getTotalPrizeMoney()));
         quitButton.setOnAction(event -> getRaceManager().onQuitRequested());
-        playAgainButton.setOnAction(event -> {getRaceManager().onPlayAgainRequested();});
+        playAgainButton.setOnAction(event -> getRaceManager().onPlayAgainRequested());
     }
 
     @Override

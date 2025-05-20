@@ -160,10 +160,31 @@ public class ShopController extends ScreenController {
         selectedPartIndex = partIndex;
         updatePartStats(parts.get(partIndex));
         buyButton.setDisable(false);
-        if(!ShopService.getUnownedParts().contains(selectedPart)) {
+        if(!ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)) {
             buyButton.setDisable(true);
+            sellButton.setDisable(false);
             fundsLabel.setText("");
             infoLabel.setText("You can only buy 5 of each part");
+        } else if(!ShopService.getUnownedParts().contains(selectedPart) && !ShopService.getOwnedParts().contains(selectedPart)) {
+            buyButton.setDisable(true);
+            sellButton.setDisable(true);
+            fundsLabel.setText("");
+            infoLabel.setText("You can only buy 5 of each part");
+        } else if(ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)  && money >= selectedPart.getCost()) {
+            buyButton.setDisable(false);
+            sellButton.setDisable(false);
+            fundsLabel.setText("");
+            infoLabel.setText("");
+        } else if(ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)  && money < selectedPart.getCost()) {
+            buyButton.setDisable(true);
+            sellButton.setDisable(false);
+            fundsLabel.setText("");
+            infoLabel.setText("Insufficient funds!");
+        } else if(ShopService.getUnownedParts().contains(selectedPart) && !ShopService.getOwnedParts().contains(selectedPart)) {
+            buyButton.setDisable(false);
+            sellButton.setDisable(true);
+            fundsLabel.setText("");
+            infoLabel.setText("");
         } else if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()){
             buyButton.setDisable(false);
             fundsLabel.setText("");
@@ -193,8 +214,26 @@ public class ShopController extends ScreenController {
     }
 
     /**
+     * onBuyClicked() buys the selected car if the following conditions are met:
+     * if the selected car is not null
+     * if the selected car is owned and the players money is more than or equal to the selected car's buy price
+     * calls ShopService.setMoney() to deduct the selected car's cost from the players money
+     * calls selectedCar.buy() to buy the car / set it to be owned
+     * disables the buy button
+     * else sets the fundsLabel text to display "Insufficient funds"
+     * refreshes the screen
+     * <p>
+     * if selected part is null
+     * if the player does not own all the selected part and the player's money is more than or equal to the buy price of the selected part
+     * calls ShopService.setMoney() to deduct the cost of the selected part from the players money
+     * calls selectedPart.buy() to buy the part
+     * disables the buy button once the part has been purchased
+     * refreshes the screen
+     * </p><p>
+     * updates the moneyLabel to reflect the player's new bank balance
+     *
      * @author Katelyn
-     * */
+     */
     public void onBuyClicked() {
         int money = ShopService.getMoney();
         if (selectedCar != null) {
@@ -223,8 +262,23 @@ public class ShopController extends ScreenController {
     }
 
     /**
+     * onSellClicked() sells the selected car or part if the following conditions are met:
+     * if selected car is not null and selected car is owned
+     * calls ShopService.setMoney() to add the sell price of the selected car to the players money
+     * calls selectedCar.sell() to sell the car / set it as unowned
+     * disables the sell button once the car has been sold
+     * refreshes the screen
+     * <p>
+     * if the selected part is not null and the selected part is in ownedParts
+     * calls ShopService.setMoney() to add the sell price of the selected part to the players money
+     * calls selectedPart.sell() to sell the part / set the part as unowned
+     * disables the sell button once the part has been sold
+     * refreshes the screen
+     * <p>
+     * updates the money label to the players new money
+     *
      * @author Katelyn
-     * */
+     */
     public void onSellClicked() {
         int money = ShopService.getMoney();
         if (selectedCar != null && selectedCar.isOwned()) {
@@ -232,10 +286,10 @@ public class ShopController extends ScreenController {
             selectedCar.sell();
             sellButton.setDisable(true);
             onCarClicked(ShopService.getAllCars(), selectedCarIndex);
-        } else if (selectedPart != null && !ShopService.getUnownedParts().contains(selectedPart)) {
+        } else if (selectedPart != null && ShopService.getOwnedParts().contains(selectedPart)) {
             ShopService.setMoney(money + selectedPart.getSellPrice());
             selectedPart.sell();
-            buyButton.setDisable(true);
+            sellButton.setDisable(true);
             onPartClicked(ShopService.getAllParts(), selectedPartIndex);
         }
         moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));

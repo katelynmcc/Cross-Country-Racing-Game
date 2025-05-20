@@ -22,7 +22,7 @@ import java.util.List;
 public class CarSetupController extends ScreenController {
     /// fxml attributes represent features of the screen
     @FXML
-    public Label fundsLabel; /* added a label to alert player to insufficient funds when attempting to buy cars*/
+    public Label fundsLabel;
     @FXML
     private Label greetingLabel;
     @FXML
@@ -74,7 +74,7 @@ public class CarSetupController extends ScreenController {
             fundsLabel.setText("Insufficient funds");
         }
         moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
-        //limited to 3 cars at this stage???
+
     }
 
     /**
@@ -89,7 +89,8 @@ public class CarSetupController extends ScreenController {
         updateCarStats(cars.get(carIndex));
         selectedCar = cars.get(carIndex);
         fundsLabel.setText("");
-        if (ShopService.getOwnedCars().size() < 3 && !ShopService.getOwnedCars().contains(selectedCar)) { /* prevents player from buying more than 3 cars*/
+        /// limits to maximum 3 cars
+        if (ShopService.getOwnedCars().size() < 3 && !ShopService.getOwnedCars().contains(selectedCar)) {
             buyButton.setDisable(false);
         }
     }
@@ -117,17 +118,14 @@ public class CarSetupController extends ScreenController {
         greetingLabel.setText( NameService.capitalize(name) + ", choose you car!");
         moneyLabel.setText(String.format("BANK $%,d", ShopService.getMoney()));
         buyButton.setDisable(true);
-        /// the continue button is abled after a car is successfully bought, so the player cannot do this until at least one car is owned
+        /// the continue button is disabled after a car is successfully bought, so the player cannot do this until at least one car is owned
         continueButton.setOnAction(event -> onContinueClicked());
         ///This ListView Initialisation
         ///@author seng201 teaching team & edits by Hannah
         carList.setCellFactory(new CarCellFactory());
         carList.setItems(ShopService.getAllCars());/*changed to go through shopService*/
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst());
-
-        });
+        carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst()));
         buyButton.setOnAction(event -> onBuyClicked());
         continueButton.setDisable(true); ///buying at least 1 car is required to continue
     }
@@ -136,7 +134,7 @@ public class CarSetupController extends ScreenController {
      * onContinueClicked() asks race manager to prepare and set up the next screen
      */
     private void onContinueClicked() {
-        getRaceManager().onCarSetupComplete(ShopService.getOwnedCars()); /*changed to go through shop service*/
+        getRaceManager().onCarSetupComplete(ShopService.getOwnedCars());
     }
 
     @Override

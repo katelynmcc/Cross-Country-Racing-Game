@@ -199,7 +199,7 @@ public class RaceSetupController extends ScreenController {
      *
      * @param car the route that details of will be displayed
      */
-    private void updateCarStats(Car car){ /*updates race car stats*/
+    private void updateCarStats(Car car){
         carNameLabel.setText(car.getName());
         speedLabel.setText(String.format("Top speed: %skm/hr", car.getSpeed()));
         handlingLabel.setText(String.format("Handling: %s", car.getHandling()));

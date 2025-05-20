@@ -7,15 +7,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.TextAlignment;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.ShopService;
 import seng201.team0.services.UpgradesService;
-
 import java.util.List;
-import java.util.Objects;
 
 /**
  * The controller class for the CarSetupScreen, manages the different elements of the screen and links it with necessary behaviours
@@ -27,11 +24,50 @@ public class GarageController extends ScreenController {
     /// FXML features of the garage
     @FXML
     private Button backButton;
-    public Label carNameLabel; public Label speedLabel; public Label handlingLabel; public Label fuelLabel; public Label reliabilityLabel; public Label upgradesLabel;
-    public Button ownedCar1; public Button ownedCar2; public Button ownedCar3; public Button ownedCar4; public Button ownedCar5;
-    public Button upgradeCar; public Button RaceWithCar; public Button raceCarButton;
-    public Button part1; public Button part2; public Button part3; public Button part4;
-    public Label part1OwnedLabel; public Label part2OwnedLabel; public Label part3OwnedLabel; public Label part4OwnedLabel;
+    @FXML
+    private Label carNameLabel;
+    @FXML
+    private Label speedLabel;
+    @FXML
+    private Label handlingLabel;
+    @FXML
+    private Label fuelLabel;
+    @FXML
+    private Label reliabilityLabel;
+    @FXML
+    private Label upgradesLabel;
+    @FXML
+    private Button ownedCar1;
+    @FXML
+    private Button ownedCar2;
+    @FXML
+    private Button ownedCar3;
+    @FXML
+    private Button ownedCar4;
+    @FXML
+    private Button ownedCar5;
+    @FXML
+    public Button upgradeCar;
+    @FXML
+    public Button RaceWithCar;
+    @FXML
+    private Button raceCarButton;
+    @FXML
+    private Button part1;
+    @FXML
+    private Button part2;
+    @FXML
+    private Button part3;
+    @FXML
+    private Button part4;
+    @FXML
+    private Label part1OwnedLabel;
+    @FXML
+    private Label part2OwnedLabel;
+    @FXML
+    private Label part3OwnedLabel;
+    @FXML
+    private Label part4OwnedLabel;
 
     /**
      * selectedCar - the most recently clicked car
@@ -46,8 +82,9 @@ public class GarageController extends ScreenController {
     private List<Button> ownedCarsButtons;
     private List<Button> partButtons;
 
-
-    private UpgradesService upgradesService = new UpgradesService();
+    /**
+     * upgradesService - a new instance of the UpgradesService Class used to determine if an attempted upgrade is valid*/
+    private final UpgradesService upgradesService = new UpgradesService();
 
 
     /**
@@ -58,9 +95,12 @@ public class GarageController extends ScreenController {
     }
 
     /**
-     * onCarButtonClicked()
+     * onCarButtonClicked() sets selectedCar as the car clicked
+     * calls updateStats() with the selected car
+     * sets the background colour of the selected car button to pink for better visibility
+     * sets the non-selected car buttons to have a default background colour
      *
-     * @param carIndex
+     * @param carIndex - the index of the car that is clicked
      */
     public void onCarButtonClicked(int carIndex) { /*tut 2 */
         selectedCar = ShopService.getOwnedCars().get(carIndex);
@@ -74,7 +114,14 @@ public class GarageController extends ScreenController {
         }
     }
 
-    public void onPartButtonClicked(int partIndex) { /*sets selected part to pink*/
+    /**
+     * onPartButtonClicked() sets the selectedPart  as the part clicked
+     * calls updatePartStats() with the selected part
+     * sets the background colour of the selected part button to pink for better visibility
+     * sets the non-selected part buttons to have a default background colour
+     * @param partIndex - the index of the part that is clicked
+     */
+    public void onPartButtonClicked(int partIndex) {
         selectedPart = ShopService.getAllParts().get(partIndex);
         updatePartStats(selectedPart);
         for(int i = 0; i < partButtons.size(); i++) {
@@ -86,7 +133,18 @@ public class GarageController extends ScreenController {
         }
     }
 
-    public void updateCarStats(Car car) { /*updates car stats*/
+    /**
+     * updateCarStats() updates the screen with the selected car's stats
+     * sets the carNameLabel text to display the selected car's name
+     * sets the speedLabel text to display the selected car's top speed
+     * sets the handlingLabel text to display the selected car's handling
+     * sets the fuelLabel text to display the selected car's fuel economy
+     * sets the reliabilityLabel text to display the selected car's reliability
+     * sets the upgradesLabel text to display the selected car's upgrades
+     *
+     * @param car - the currently selected car
+     */
+    public void updateCarStats(Car car) {
         carNameLabel.setText(car.getName());
         speedLabel.setText(String.format("Top Speed: %skm/hr", car.getSpeed()));
         handlingLabel.setText(String.format("Handling: %s", car.getHandling()));
@@ -95,8 +153,18 @@ public class GarageController extends ScreenController {
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
     }//move
 
-
-    public void updatePartStats(Part part) { /*updates part stats*/
+    /**
+     * updatePartStats() updates the screen with the selected part's stats
+     * sets the carNameLabel text to display the selected part's name
+     * sets the speedLabel text to display the selected part's part feature
+     * sets the handlingLabel text to display the selected part's part feature
+     * sets the fuelLabel text to display the selected part's description
+     * sets the reliabilityLabel text to display the amount of the selected part that is owned by the player
+     * sets the upgradesLabel text to nothing
+     *
+     * @param part - the currently selected part
+     */
+    public void updatePartStats(Part part) {
         carNameLabel.setText(part.getName());
         speedLabel.setText(String.format("This part will improve your car's %s",part.getPartFeature()));
         handlingLabel.setText(String.format("improves %s",part.getPartFeature()));
@@ -104,10 +172,22 @@ public class GarageController extends ScreenController {
         reliabilityLabel.setText(String.format("You own %s of these", part.getAmountOwned()));
         upgradesLabel.setText("");
     }
-
+    /**
+     * Constructs the controller and links it with the race manager
+     *
+     * @param raceManager - the games hub of player and game flow information
+     */
     public GarageController(RaceManager raceManager) {super(raceManager);}
 
-    public void initialize() { /* modelled off tutorial 2*/
+    /**
+     * initialize() groups related buttons together and links buttons to their behaviours, sets up listeners
+     * calls updatePartOwnedLabels() to display the amount of each part that is owned
+     * calls updateOwnedCarButtons() to display up the owned car in the garage
+     * calls updatePartButtons() to display the parts in the garage
+     * sets the selected race car to be the first car that was purchased by default
+     * calls onCarButtonClicked() with an index of 0 to update the screen with the selected car as the first owned car
+     */
+    public void initialize() {
         backButton.setOnAction(event -> onBackClicked());
         ownedCarsButtons = List.of(ownedCar1, ownedCar2, ownedCar3, ownedCar4, ownedCar5);
         for (int i = 0; i < ownedCarsButtons.size(); i++) {
@@ -122,11 +202,18 @@ public class GarageController extends ScreenController {
         updatePartOwnedLabels();
         updateOwnedCarButtons();
         updatePartButtons();
-        selectedRaceCar = ShopService.getOwnedCars().getFirst(); /*sets default race car to first owned car so that race can be opened without opening garage first*/
+        selectedRaceCar = ShopService.getOwnedCars().getFirst();
         setSelectedRaceCar(selectedRaceCar);
         onCarButtonClicked(0);
 
     }
+
+    /**
+     * updatePartButtons() sets the part buttons to display the images of each of the parts
+     * the button for a part will be disabled until the player owns at least one of that part
+     *
+     * @author Katelyn
+     */
     public void updatePartButtons(){
         ObservableList<Part> parts = ShopService.getAllParts();
         for(int i = 0; i < partButtons.size(); i++) {
@@ -155,13 +242,29 @@ public class GarageController extends ScreenController {
             }
         }
     }
-    public void updatePartOwnedLabels() { /*sets labels to show how many of a part is owned*/
+
+    /**
+     * updatePartOwnedLabels() sets the ownedPartLabels to display the amount of each part that the player owns
+     * part1OwnedLabel is set to display the amount of Suspension parts that the player owns
+     * part2OwnedLabel is set to display the amount of Fuel Tank parts that the player owns
+     * part3OwnedLabel is set to display the amount of Turbo Boost parts that the player owns
+     * part4OwnedLabel is set to display the amount of Tires parts that the player owns
+     *
+     * @author Katelyn
+     */
+    public void updatePartOwnedLabels() {
         part1OwnedLabel.setText(String.format("Owned: %s", ShopService.getAllParts().getFirst().getAmountOwned()));
         part2OwnedLabel.setText(String.format("Owned: %s", ShopService.getAllParts().get(1).getAmountOwned()));
         part3OwnedLabel.setText(String.format("Owned: %s", ShopService.getAllParts().get(2).getAmountOwned()));
         part4OwnedLabel.setText(String.format("Owned: %s", ShopService.getAllParts().get(3).getAmountOwned()));
     }
 
+    /**
+     * updateOwnedCarButtons() sets the owned car buttons to display the images of the owned cars and enabled
+     * if the number of owned cars is less than the number of buttons, the remaining buttons are set to have no image and disabled
+     *
+     * @author Katelyn
+     */
     public void updateOwnedCarButtons(){
         ObservableList<Car> ownedCars = ShopService.getOwnedCars();
         for(int i = 0; i < ownedCarsButtons.size(); i++) {
@@ -197,7 +300,17 @@ public class GarageController extends ScreenController {
     protected String getTitle() {
         return "Garage";
     }
-    /*upgrades car if part owned and not used*/
+
+    /**
+     * onUpgradeCarClicked() calls upgradesService.upgrade() to upgrade the selected car using the selected part if the following conditions are met:
+     * the selected car is not null
+     * ownedParts contains the selected part
+     * if upgrade returns a true value, the car has been upgraded and the screen is refreshed
+     * else if upgrade returns a false value and a true handling error, the upgradesLabel's text is set to "Car already has max handling"
+     * else the upgradesLabel's text is set to inform the user that the car feature that they are attempting to upgrade is already at it's max value
+     * if the selected car is null or the ownedParts list does not contain any of the selected part, the upgradesLabel's text is set to "You don't own any of this part"
+     *
+     */
     public void onUpgradeCarClicked() {
         if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) { // move to car or upgradesService
             upgradesService.upgrade(selectedCar, selectedPart);
@@ -213,10 +326,21 @@ public class GarageController extends ScreenController {
             upgradesLabel.setText("You don't own any of this part");
         }
     }
+
+    /**
+     * onRaceWithCarClicked() calls setSelectedRaceCar to set the selected car as the selected race car
+     */
     public void onRaceWithCarClicked() {
         selectedRaceCar = selectedCar;
         setSelectedRaceCar(selectedRaceCar);
     }
+
+    /**
+     * setSelectedRaceCar() sets the selected car as the race car
+     * uses an image view  and a vbox to display the race car's image on the raceCarButton
+     *
+     * @param car - selected car
+     */
     public void setSelectedRaceCar(Car car){
         ImageView imageView = new ImageView(car.getImage());
         imageView.setPreserveRatio(true);
@@ -233,8 +357,9 @@ public class GarageController extends ScreenController {
         selectedRaceCar = car;
         getRaceManager().setRaceCar(selectedRaceCar);
     }
-    public void OnRaceCarClicked() {
-        updateCarStats(selectedRaceCar);
-    }
+    /**
+     * OnRaceCarClicked() calls updateCarStats() with the currently selected car / race car
+     */
+    public void OnRaceCarClicked() {updateCarStats(selectedRaceCar);}
 
 }
