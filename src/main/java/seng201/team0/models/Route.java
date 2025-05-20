@@ -9,7 +9,7 @@ public class Route {
     private int distance;
     private int fuelStops;
     private static final String[] TERRAIN = {"flat", "hilly", "off-road", "icy"};
-    private final int terrain;
+    private int terrain;
     private final String difficulty;
 
     public Route(int duration, int idNum) {
@@ -67,7 +67,8 @@ public class Route {
     public String getDifficulty() {
         return difficulty;
     }
-    public int getTerrain() { return terrain; }
+    public int getTerrain() { return terrain;}
+    public void setTerrain(int setTerrain) {this.terrain = setTerrain;}
     public String getTerrainName() {return TERRAIN[terrain];}
 
 

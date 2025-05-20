@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class Part {
     private String name;
-    private final int cost;
+    private int cost;
     private static final int[] COST = {680, 750, 815, 945, 1000, 1250};
     private String description;
     private final double improvingValue;
@@ -73,5 +73,6 @@ public class Part {
     public double getImprovingValue() {return improvingValue;}
     public int getAmountOwned() {return amountOwned;}
     public int getSellPrice() {return (int) (cost * 0.7);}
+    public void setCost(int price) {this.cost = price;}
 
 }

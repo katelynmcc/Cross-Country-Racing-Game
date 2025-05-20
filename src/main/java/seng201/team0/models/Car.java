@@ -113,7 +113,6 @@ public class Car implements Purchasable {
     }
     /** gets description*/
     public String getDescription() {return description;}
-    public void setIsBroken(boolean broken) {this.isBroken = broken;}
     /**
      * gets the car's top speed
      * @return the speed of the car

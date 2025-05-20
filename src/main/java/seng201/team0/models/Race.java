@@ -49,5 +49,8 @@ public class Race { /* change based on UML */
     public Route getRoute(int index) {
         return routes.get(index);
     }
+    public List<Route> getRoutes() {
+        return routes;
+    }
 
 }

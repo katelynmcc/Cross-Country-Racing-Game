@@ -98,12 +98,9 @@ public class NPCRaceService implements Runnable{
         }, "NPCRaceThread").start();
     }
     
-    private void setFinishTime(int timePassed){
-        this.finishTime = timePassed;
-    }
-    private int getFinishTime(){
-        return finishTime;
-    }
+    public void setFinishTime(int timePassed){this.finishTime = timePassed;}
+    public int getFinishTime(){return finishTime;}
+
 
     @Override
     public void run() {
@@ -117,4 +114,18 @@ public class NPCRaceService implements Runnable{
 
     }
 
+    public Race getRace() {return race;}
+    public Route getRoute() {return route;}
+    public void setCar(Car testCar) {this.car = testCar;}
+    public Car getCar() {return car;}
+    public double getFuelLevel() {return fuelLevel;}
+    public double getDistanceProgress() {return distanceProgress;}
+    public int getFStopNum() {return fStopNum;}
+    public void setFuelLevel(int i) {this.fuelLevel = i;}
+    public void setTimePassed(int i) {this.timePassed = i;}
+    public int getTimePassed() {return timePassed;}
+    public void setDistanceProgress(int i) {this.distanceProgress = i;}
+
+    public void setFStopNum(int i) {this.fStopNum = i;}
+    public void setTrueSpeed(int i) {this.trueSpeed = i;}
 }
