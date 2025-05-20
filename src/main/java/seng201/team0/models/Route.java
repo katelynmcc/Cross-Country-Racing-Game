@@ -1,7 +1,5 @@
 package seng201.team0.models;
 
-import seng201.team0.services.NameService;
-
 import java.util.Random;
 
 public class Route {
@@ -11,8 +9,8 @@ public class Route {
     private int distance;
     private int fuelStops;
     private static final String[] TERRAIN = {"flat", "hilly", "off-road", "icy"};
-    private int terrain;
-    private String difficulty;
+    private final int terrain;
+    private final String difficulty;
 
     public Route(int duration, int idNum) {
         Random random = new Random();
