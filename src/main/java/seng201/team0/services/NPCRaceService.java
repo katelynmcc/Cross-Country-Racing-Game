@@ -48,7 +48,7 @@ public class NPCRaceService implements Runnable{
 
 
     public void refuel() {
-        fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
+        fuelLevel = car.getFuelEconomy();
         timePassed += 18;
     }
 
@@ -63,7 +63,7 @@ public class NPCRaceService implements Runnable{
                     refuel();
                     fStopNum++;
                 }
-                if (fuelLevel < (double) trueSpeed / 60) { //run out of fuel
+                if (fuelLevel < (double) trueSpeed / 60) {
                     setFinishTime(timePassed);
                     finishTimes.put(id, raceDuration);
                     finishLatch.countDown();

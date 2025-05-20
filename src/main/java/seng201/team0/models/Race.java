@@ -11,9 +11,9 @@ import java.util.Random;
 
 public class Race { /* change based on UML */
     private final String name;
-    private int duration;
-    private int entries;
-    private int prizeMoney;
+    private final int duration;
+    private final int entries;
+    private final int prizeMoney;
     private final List<Route> routes = new ArrayList<>();
     private final String roadImage;
 

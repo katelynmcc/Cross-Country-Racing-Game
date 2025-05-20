@@ -25,7 +25,7 @@ public class WelcomeController extends ScreenController {
      * connects button th behaviour method
      */
     public void initialize() {
-        startButton.setOnAction(event -> {onStartClicked();});
+        startButton.setOnAction(event -> onStartClicked());
     }
 
     /**

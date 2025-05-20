@@ -170,7 +170,7 @@ public class RaceSetupController extends ScreenController {
         });
         route1Button.setDisable(false);
         route2Button.setDisable(false);
-        routeButtons.forEach(button -> { button.setStyle("-fx-background-color: grey;"); });
+        routeButtons.forEach(button -> button.setStyle("-fx-background-color: grey;"));
         }
 
     /**

@@ -1,7 +1,6 @@
 package seng201.team0.services;
 
 import javafx.application.Platform;
-import seng201.team0.RaceManager;
 import seng201.team0.gui.RaceController;
 import seng201.team0.models.Car;
 import seng201.team0.models.Race;
@@ -18,8 +17,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 
 public class RaceService implements Runnable{
-
-    private RaceManager raceManager;
 
     private Race race;
     private Route route;
@@ -43,14 +40,12 @@ public class RaceService implements Runnable{
 
     /**
      * The RaceService Constructor
-     * @param raceManager RaceManager - hub of players info & managing flow of game
      * @param race Race being driven
      * @param route Route being driven
      * @param car the players car
      * @param raceController the RaceController that is listening for changes in race status
      */
-    public RaceService(RaceManager raceManager, Race race, Route route, Car car, RaceController raceController) {
-        this.raceManager = raceManager;
+    public RaceService(Race race, Route route, Car car, RaceController raceController) {
         this.race = race;
         this.route = route;
         this.car = car;
@@ -133,7 +128,7 @@ public class RaceService implements Runnable{
             listener.insufficientFunds("fuel");
         } else {
             ShopService.setMoney(ShopService.getMoney() - 50);
-            fuelLevel = car.getFuelEconomy(); //re-fuelling car, should add 18 mins to progress time
+            fuelLevel = car.getFuelEconomy();
             timePassed += 18;
             listener.onFuelChange(fuelLevel);
             listener.onTimePassed(timePassed);

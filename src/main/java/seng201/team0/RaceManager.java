@@ -30,19 +30,15 @@ import static java.util.Collections.shuffle;
 public class RaceManager {
     private String name;
     private int totalPrizeMoney;
-    private String difficulty;
-    private final String[] DIFFICULTY = {"Easy", "Normal", "Hard"};
     private int seasonLength;
     private int racesEntered;
-    private List<Car> ownedCars;
     private final List<Car> defaultCars = new ArrayList<>();
-    private List<Part> ownedParts;
     private final List<Part> defaultParts = new ArrayList<>();
-    private final ScreenNavigator navigator;
+    private ScreenNavigator navigator;
     private final List<Race> defaultRaces = new ArrayList<>();
     private Car raceCar;
     private final Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
-    private final List<String> NPCnames = new ArrayList<>();
+    private final List<String> NPCNames = new ArrayList<>();
     private int totalPlace;
     private int totalPlacings;
 
@@ -54,7 +50,7 @@ public class RaceManager {
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         ShopService.setMoney(10000);
-        this.NPCnames.addAll(List.of("Mikaela Matthews", "Preston Rojas", "Adaline Marks", "Amos Keith",
+        this.NPCNames.addAll(List.of("Mikaela Matthews", "Preston Rojas", "Adaline Marks", "Amos Keith",
                 "Elyse Jarvis", "Marlon Harding", "Aniya Dunn", "Dawson Lawrence", "Lauren Black",
                 "Matteo Schmitt", "Queen Greer", "Riccardo Perez", "Eleanor Anthony", "Shiloh Carrillo",
                 "Harry Sutton", "Warren Hensley", "Malaya Pruitt", "Katlin Cantu", "Galileo Kerr",
@@ -69,28 +65,29 @@ public class RaceManager {
         navigator.launchWelcomeScreen(this);
     }
 
+    public RaceManager() {
+    }
+
     public void onGameStart() {
         navigator.launchSetupScreen(this);
     }
 
     /**
      * image urls:
-     * https://creazilla.com/media/clipart/39901/porsche-918-spyder-concept-car
-     * https://creazilla.com/media/clipart/16793/jeep
-     * https://creazilla.com/media/clipart/39899/knight-industries-two-thousand
-     * https://creazilla.com/media/clipart/19341/mclaren-570s
-     * https://creazilla.com/media/clipart/19204/dodge-challenger-hellcat
-     * https://creazilla.com/media/clipart/19373/subaru-forester
-     * https://creazilla.com/media/clipart/19194/aston-martin-vulcan
-     * @param name
-     * @param seasonLength
-     * @param difficulty
+     * <a href="https://creazilla.com/media/clipart/39901/porsche-918-spyder-concept-car">...</a>
+     * <a href="https://creazilla.com/media/clipart/16793/jeep">...</a>
+     * <a href="https://creazilla.com/media/clipart/39899/knight-industries-two-thousand">...</a>
+     * <a href="https://creazilla.com/media/clipart/19341/mclaren-570s">...</a>
+     * <a href="https://creazilla.com/media/clipart/19204/dodge-challenger-hellcat">...</a>
+     * <a href="https://creazilla.com/media/clipart/19373/subaru-forester">...</a>
+     * <a href="https://creazilla.com/media/clipart/19194/aston-martin-vulcan">...</a>
+     * @param name - player's chosen name
+     * @param seasonLength - the chosen length of the season
      */
-    public void onUserSetupComplete(String name, int seasonLength, int difficulty) {
+    public void onUserSetupComplete(String name, int seasonLength) {
         this.name = NameService.capitalize(name);
         this.seasonLength = seasonLength;
         this.racesEntered = 0;
-        this.difficulty = DIFFICULTY[difficulty];
         this.defaultCars.addAll(List.of(new Car("Toyota MR2", "/images/toyota.png"),
                 new Car("Mazda Miata", "/images/mazda.png"),
                 new Car("Jeep Cherokee", "/images/jeep.png"),
@@ -103,13 +100,12 @@ public class RaceManager {
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
         navigator.launchCarSetupScreen(this);
-        ShopService.setAllCars(defaultCars); /* calls ShopService to set allCars and allParts and initialize*/
+        ShopService.setAllCars(defaultCars);
         ShopService.setAllParts(defaultParts);
         ShopService.initialize();
     }
 
     public void onCarSetupComplete(List<Car> cars) {
-        ownedCars = cars;
         raceCar = cars.getFirst();
         navigator.launchMainScreen(this);
     }
@@ -141,47 +137,45 @@ public class RaceManager {
         int entries = race.getEntries();
         CountDownLatch readyLaunch = new CountDownLatch(entries + 1);
         CountDownLatch startLaunch = new CountDownLatch(1);
-        CountDownLatch finishlatch = new CountDownLatch(entries);
+        CountDownLatch finishLatch = new CountDownLatch(entries);
         RaceController controller = navigator.launchRaceScreen(this, race, route, raceCar);
         PauseTransition pause = new PauseTransition(Duration.millis(100));
 
-        pause.setOnFinished(event -> {
-            new Thread(() -> {
-                int playerTime;
-                new Thread(new RaceService(readyLaunch, startLaunch/*, userFinished)*/)).start();
-                for(int i = 1; i <= entries; i++) {
-                    new Thread(new NPCRaceService(i, readyLaunch, startLaunch, race, route, finishTimes, finishlatch)).start();
-                }
+        pause.setOnFinished(event -> new Thread(() -> {
+            int playerTime;
+            new Thread(new RaceService(readyLaunch, startLaunch/*, userFinished)*/)).start();
+            for(int i = 1; i <= entries; i++) {
+                new Thread(new NPCRaceService(i, readyLaunch, startLaunch, race, route, finishTimes, finishLatch)).start();
+            }
+            try {
+                readyLaunch.await();
+                System.out.println("All cars ready. start race");
+                startLaunch.countDown();
+                Platform.runLater(() -> controller.getRaceService().startRace());
                 try {
-                    readyLaunch.await();
-                    System.out.println("All cars ready. start race");
-                    startLaunch.countDown();
-                    Platform.runLater(() -> controller.getRaceService().startRace());
-                    try {
-                        finishlatch.await();
-                       // userFinished.await();
-                        System.out.println("All cars have finished, finishlatch.await() fulfilled");
-                        playerTime = controller.getRaceService().getFinishTime();
-                        int i = 1;
-                        while (i > playerTime) {
-                            try {
-                                Thread.sleep(100);
-                            } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
-                            }
-                            playerTime = controller.getRaceService().getFinishTime();
+                    finishLatch.await();
+                   // userFinished.await();
+                    System.out.println("All cars have finished, finishLatch.await() fulfilled");
+                    playerTime = controller.getRaceService().getFinishTime();
+                    int i = 1;
+                    while (i > playerTime) {
+                        try {
+                            Thread.sleep(100);
+                        } catch (InterruptedException e) {
+                            throw new RuntimeException(e);
                         }
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
+                        playerTime = controller.getRaceService().getFinishTime();
                     }
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-                System.out.println("Player time: " + formatTime(playerTime));
-                shuffle(NPCnames);
-                finishTimes.put(0, playerTime);
-            }).start();
-        });
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.println("Player time: " + formatTime(playerTime));
+            shuffle(NPCNames);
+            finishTimes.put(0, playerTime);
+        }).start());
         pause.play();
       //start race from here
     }
@@ -228,7 +222,7 @@ public class RaceManager {
     public String getName() {return name;}
 
     public List<String> getNPCNames() {
-        return NPCnames;
+        return NPCNames;
     }
 
     public void updateTotalPrizeMoney(int prizeMoney) {
@@ -252,21 +246,10 @@ public class RaceManager {
     public int getAveragePlacing() {
         return totalPlace / totalPlacings;
     }
-    public List<Car> getOwnedCars() {
-        return ownedCars;
-    }
-    public List<Part> getOwnedParts() {
-        return ownedParts;
-    }
-    public List<Car> getDefaultCars() {
-        return defaultCars;
-    }
     public List<Part> getDefaultParts() {
         return defaultParts;
     }
 
     public List<Race> getDefaultRaces() { return defaultRaces; }
-
-
-
+    public List<Car> getDefaultCars() { return defaultCars;}
 }

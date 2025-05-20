@@ -6,18 +6,37 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 
 import java.util.List;
-
-public class ShopService { /*added owned and unowned lists */
-
+/**
+ * keeps track of the lists of cars and parts and also tracks the money
+ *
+ * @author Katelyn
+ */
+public class ShopService {
+    /** Observable Lists that contain:
+     * unownedCars - all the cars that are not yet owned
+     * ownedCars - all the owned cars
+     * allCars - all the cars, both owned and unowned
+     * unownedParts - all the unowned parts
+     * ownedParts - all the owned parts that are not yet used
+     * allParts - all the parts
+     * */
     private static final ObservableList<Car> unownedCars = FXCollections.observableArrayList();
     private static final ObservableList<Car> ownedCars = FXCollections.observableArrayList();
     private static final ObservableList<Car> allCars = FXCollections.observableArrayList();
     private static final ObservableList<Part> unownedParts = FXCollections.observableArrayList();
     private static final ObservableList<Part> ownedParts = FXCollections.observableArrayList();
     private static final ObservableList<Part> allParts = FXCollections.observableArrayList();
+    /** boolean initialized checks that the Lists have been initialized
+     * int money keeps track of the player's bank balance*/
     private static boolean initialized = false;
     private static int money;
 
+    /**
+     * initialize() sets up lists
+     * sets up the unownedCars list to contain all the cars
+     * sets up the unownedParts lists to contain 4 of each part
+     * sets the initialized boolean to true
+     */
     public static void initialize() {
        if (!initialized) {
            unownedCars.addAll(allCars);
@@ -29,6 +48,7 @@ public class ShopService { /*added owned and unowned lists */
            initialized = true;
        }
     }
+    /** getters and setters for the lists and money*/
     public static ObservableList<Car> getOwnedCars() {return ownedCars;}
     public static ObservableList<Car> getUnownedCars() {return unownedCars;}
     public static ObservableList<Car> getAllCars() {return allCars;}

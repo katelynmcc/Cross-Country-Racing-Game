@@ -27,7 +27,7 @@ public class ResultsController extends ScreenController {
     /// the route the player is on
     private final Route route;
     /// list of racers who competed n the race and finished, sorted by time
-    private final List<String> leaderboard = new ArrayList<String>();
+    private final List<String> leaderboard = new ArrayList<>();
     /// the players place in the race based on their time. Unfinished racers have a place of 0
     private int placing;
     /// the time taken by the player to complete the race

@@ -119,7 +119,7 @@ public class UserSetupController extends ScreenController {
         String name = nameField.getText();
         if ((NameService.checkName(name)) & (selectedSeasonLength >= 5) & (selectedDifficultyIndex != -1)) {
             //-> if yes calls method in raceManager for moving to the next window, and pass along the name, season length and difficulty.
-            getRaceManager().onUserSetupComplete(nameField.getText(), selectedSeasonLength, selectedDifficultyIndex);
+            getRaceManager().onUserSetupComplete(nameField.getText(), selectedSeasonLength);
         } else { //needs to check that name is valid, season is chosen, and difficulty is selected -> if no have a pop-up?
             onTextEntered();
             if (selectedDifficultyIndex == -1) {

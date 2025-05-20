@@ -74,7 +74,7 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.raceService = new RaceService(raceManager, race, route, car, this);
+        this.raceService = new RaceService(race, route, car, this);
         backgroundImage = race.getImageURL();
         this.race = race;
         this.route = route;

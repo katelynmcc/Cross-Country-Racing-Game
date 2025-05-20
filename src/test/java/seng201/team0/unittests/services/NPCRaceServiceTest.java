@@ -9,6 +9,7 @@ import seng201.team0.services.NPCRaceService;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NPCRaceServiceTest {
     private Race testRace;
@@ -33,13 +34,6 @@ public class NPCRaceServiceTest {
      //   assertEquals(fuel, testNPCRaceService.getFuelLevel());
         assertEquals(0, testNPCRaceService.getDistanceProgress());
         assertEquals(1, testNPCRaceService.getFStopNum());
-
-        //assertEquals("Sahara Desert", testRace.getName());
-        //assertEquals(14, testRace.getDuration());
-        //assertEquals("/images/desert_road.png", testRace.getImageURL());
-        //assertTrue(testRace.getPrizeMoney() >= 1500 && testRace.getPrizeMoney() < 2500);
-        //assertTrue(testRace.getEntries() >= 10 && testRace.getEntries() < 50);
-        //assertEquals(testRace.getRoutes().getFirst(), testRace.getRoute(0));
     }
     @Test
     public void testNPCRaceServiceTimeConstructor() {
@@ -77,6 +71,16 @@ public class NPCRaceServiceTest {
         testNPCRaceService.setTrueSpeed(500);
       //  assertEquals(501, testNPCRaceService.getTimePassed());
 
+    }
+
+    @Test
+    public void testGetters() {
+        assertEquals("Sahara Desert", testRace.getName());
+        assertEquals(14, testRace.getDuration());
+        assertEquals("/images/desert_road.png", testRace.getImageURL());
+        assertTrue(testRace.getPrizeMoney() >= 1500 && testRace.getPrizeMoney() < 2500);
+        assertTrue(testRace.getEntries() >= 10 && testRace.getEntries() < 50);
+        assertEquals(testRace.getRoutes().getFirst(), testRace.getRoute(0));
     }
 
 }
