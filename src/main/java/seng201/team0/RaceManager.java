@@ -42,7 +42,7 @@ public class RaceManager {
     private final ScreenNavigator navigator;
     private final List<Race> defaultRaces = new ArrayList<>();
     private Car raceCar;
-    private Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
+    private final Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
     private final List<String> NPCnames = new ArrayList<>();
     private int totalPlace;
     private int totalPlacings;
@@ -50,7 +50,7 @@ public class RaceManager {
 
     /**
      * Creates a new RaceManager, with default cars, parts, and races always present.
-     * @param navigator
+     * @param navigator the navigator class that will assist the race manager with launching screens through game
      */
     public RaceManager(ScreenNavigator navigator) {
         this.navigator = navigator;
