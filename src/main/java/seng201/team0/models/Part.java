@@ -6,18 +6,14 @@ import java.util.Random;
 
 public class Part {
     private String name;
-    private int cost;
+    private final int cost;
     private static final int[] COST = {680, 750, 815, 945, 1000, 1250};
     private String description;
-    private double improvingValue;
-    private String carFeature;
+    private final double improvingValue;
+    private final String carFeature;
     /*for upgrading cars*/
     private int amountOwned;
-    private boolean removed = false;
-    private int amountLeft =  5;
-    private int counter = 0;
-    private  boolean blocked = false;
-    private String partImage;
+    private final String partImage;
 
     // https://www.vecteezy.com/vector-art/55931848-shockbreaker-for-bike-with-orange-color - suspension image attribution required
     // https://www.vecteezy.com/vector-art/7978606-vector-car-turbocharger-with-rotor-fan-isolated-on-white-background-realistic-metal-engine-turbine-icon-turbo-superchardger-for-service-or-engineering - attribution required
