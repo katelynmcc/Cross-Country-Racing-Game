@@ -40,6 +40,7 @@ public class RaceService implements Runnable{
     private CountDownLatch startLaunch;
     private int finishTime;
     private String reasonComplete = "";
+    private int loopControlNum = 0;
 
     /**
      * The RaceService Constructor
@@ -166,6 +167,8 @@ public class RaceService implements Runnable{
 
     public void dontFixCar() {
         setFinishTime(race.getDuration() * 60);
+        loopControlNum = race.getDuration() * 60;
+        isPaused.getAndSet(false);
     }
 
     /**
@@ -192,13 +195,17 @@ public class RaceService implements Runnable{
     public synchronized void startRace() {
         new Thread(() -> {
             addListener(this.raceController);
-            System.out.println("Starting Race");
             int raceDuration = race.getDuration() * 60; ///converting the duration from hours to minutes
-            trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) * (car.getSpeed() / 10));
-            int i = 1;
+            trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) + route.getTerrain()) * (car.getSpeed() / 20);
+            //int i = 0;
             /// alter car speed to be impacted by terrain & car handling --> notification on screen that they have to click OK to unpause
-            while (i <= raceDuration && distanceProgress/route.getDistance() <= 1) {
+            while (loopControlNum <= raceDuration && distanceProgress/route.getDistance() <= 1) {
                 /// checking if waiting on user choice to continue race progression e.g. fuel up
+                if (loopControlNum < 1  && trueSpeed != car.getSpeed()) {
+                    Platform.runLater(() -> {showStartMessage.run();});
+                    loopControlNum += 1;
+                    continue;
+                }
                 if (isPaused.get()) {
                     continue;
                 }
@@ -265,7 +272,7 @@ public class RaceService implements Runnable{
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-                i++;
+                loopControlNum++;
             }
         }, "RacerThread").start();
     }
