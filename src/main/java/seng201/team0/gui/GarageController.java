@@ -20,6 +20,7 @@ import java.util.Objects;
 /**
  * The controller class for the CarSetupScreen, manages the different elements of the screen and links it with necessary behaviours
  * Also links actions to shop and car service features such as installing parts
+ *
  * @author Hannah and Katelyn
  */
 public class GarageController extends ScreenController {
@@ -38,7 +39,7 @@ public class GarageController extends ScreenController {
      * selectedRaceCar - the car chosen by player or default as the car they will race with
      */
     public Car selectedCar; public Part selectedPart; private static Car selectedRaceCar;
-    /***
+    /**
      * ownedCarsButtons, partsButtons:
      * lists of related buttons for easier access when implementing button actions
      */
@@ -58,6 +59,7 @@ public class GarageController extends ScreenController {
 
     /**
      * onCarButtonClicked()
+     *
      * @param carIndex
      */
     public void onCarButtonClicked(int carIndex) { /*tut 2 */
@@ -92,6 +94,8 @@ public class GarageController extends ScreenController {
         reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
     }//move
+
+
     public void updatePartStats(Part part) { /*updates part stats*/
         carNameLabel.setText(part.getName());
         speedLabel.setText(String.format("This part will improve your car's %s",part.getPartFeature()));

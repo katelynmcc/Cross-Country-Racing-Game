@@ -16,6 +16,7 @@ public abstract class ScreenController {
 
     /**
      * Creates an instance of a ScreenController with the given {@link RaceManager}
+     *
      * @param raceManager The race manager used by this ScreenController
      */
     protected ScreenController(final RaceManager raceManager) { this.raceManager = raceManager; }
@@ -36,6 +37,7 @@ public abstract class ScreenController {
 
     /**
      * Gets the race manager associated with this screen controller.
+     *
      * @return The race manager for this controller
      */
     protected RaceManager getRaceManager() {return raceManager;}
