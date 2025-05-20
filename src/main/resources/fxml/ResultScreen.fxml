@@ -38,7 +38,7 @@
                <children>
                   <VBox prefHeight="200.0" prefWidth="250.0" style="-fx-background-color: white; -fx-background-radius: 3;">
                      <children>
-                        <Label fx:id="speedLabel1" text="--------LEADERBOARD--------" textAlignment="CENTER" wrapText="true">
+                        <Label text="--------LEADERBOARD--------" textAlignment="CENTER" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="5.0" left="20.0" right="20.0" top="5.0" />
                            </VBox.margin>
