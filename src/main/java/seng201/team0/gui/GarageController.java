@@ -49,9 +49,9 @@ public class GarageController extends ScreenController {
     @FXML
     private Button ownedCar5;
     @FXML
-    public Button upgradeCar;
+    private Button upgradeCar;
     @FXML
-    public Button RaceWithCar;
+    private Button RaceWithCar;
     @FXML
     private Button raceCarButton;
     @FXML
@@ -71,12 +71,12 @@ public class GarageController extends ScreenController {
     @FXML
     private Label part4OwnedLabel;
 
-    /**
-     * selectedCar - the most recently clicked car
-     * selectedPart - the most recently clicked part
-     * selectedRaceCar - the car chosen by player or default as the car they will race with
-     */
-    public Car selectedCar; public Part selectedPart; private static Car selectedRaceCar;
+    ///selectedCar - the most recently clicked car
+    public Car selectedCar;
+    /// selectedPart - the most recently clicked part
+    public Part selectedPart;
+    /// selectedRaceCar - the car chosen by player or default as the car they will race with
+    private static Car selectedRaceCar;
     /**
      * ownedCarsButtons, partsButtons:
      * lists of related buttons for easier access when implementing button actions
@@ -219,6 +219,7 @@ public class GarageController extends ScreenController {
         selectedRaceCar = ShopService.getOwnedCars().getFirst();
         setSelectedRaceCar(selectedRaceCar);
         onCarButtonClicked(0);
+        upgradeCar.setOnAction(event -> onUpgradeCarClicked());
     }
 
     /**

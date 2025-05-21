@@ -30,6 +30,9 @@ public class CarService {
      * @param array - the stat array that each stat value will be chosen from
      * @param difficulty - chosen difficulty, used to determine the chosen values
      * @param feature - the feature of the car that the stat is being generated for
+     * @param random an instance of a random to generate random numbers
+     *
+     * @return semi-random integer representing the level of a car attribute
      */
     public static int carRandomizerInt(Car car, int[] array, int difficulty, Random random, String feature) {
         int len = array.length;
@@ -75,6 +78,9 @@ public class CarService {
      * @param car - a new car that carRandomizer is generating handling for
      * @param array - the stat HANDLING that the handling will be chosen from
      * @param difficulty - chosen difficulty, used to determine the chosen values
+     * @param random an instance of a random to generate random numbers
+     *
+     * @return semi-random string representing the level of a car attribute
      */
     public static String carRandomizerString(Car car, String[] array, int difficulty, Random random) {
         int len = array.length;
@@ -145,7 +151,9 @@ public class CarService {
 
     }
 
-    /** setter for statCounter*/
+    /** setter for statCounter - used for testing
+     * @param testStatCounter an integer value
+     * */
     public void setStatCounter(int testStatCounter){statCounter = testStatCounter;}
 
 }

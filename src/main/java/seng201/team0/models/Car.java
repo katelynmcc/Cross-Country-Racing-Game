@@ -355,6 +355,7 @@ public class Car implements Purchasable {
 
     /**
      * sets the sell cost of the car to be 70% of the buy price + $50 per upgraded installed
+     * @return integer the calculated sell price of the car
      * */
     public int getSellPrice() {return (int) (buyPrice * 0.7) + 50 * upgrades.toArray().length;}
 

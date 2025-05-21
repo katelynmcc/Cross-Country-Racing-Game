@@ -55,6 +55,9 @@ public class EndController extends ScreenController {
         placingLabel.setText("Average Placing: " + placingString);
     }
 
+    /**
+     * displays the reason why the game has ended for the player.
+     */
     public void setExplanation() {
         if (getRaceManager().getNumWorkingCars() < 1) {
             infoLabel.setText("You had no working cars and not enough money to replace or repair them...");
