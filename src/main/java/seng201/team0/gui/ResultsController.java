@@ -91,7 +91,7 @@ public class ResultsController extends ScreenController {
             .sorted(Map.Entry.comparingByValue())
             .forEach(entry -> {
                 if (entry.getKey() == 0) {
-                    if (entry.getValue() < race.getDuration() * 60) {
+                    if (entry.getValue() < race.getDuration() * 60 && entry.getValue() > 1) {
                         playerTime = String.format("%d:%02d", entry.getValue() / 60, entry.getValue() % 60);
                         leaderboard.add(String.format("[%s] %s",
                                 playerTime, NameService.capitalize(raceManager.getName())));
@@ -171,7 +171,7 @@ public class ResultsController extends ScreenController {
                 placing = i + 1;
                 placeAssigned = true;
                 prizeMoney = race.getPrizeMoney()/placing;
-                if (i < leaderboard.size()) {
+                if (i < leaderboardLabels.size()) {
                     leaderboardLabels.get(i).setStyle("-fx-font-weight: bold;"); }
             }
             i++;
