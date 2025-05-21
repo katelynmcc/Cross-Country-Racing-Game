@@ -214,15 +214,12 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     @Override
     public void insufficientFunds(String cause) {
-        System.out.println("insufficient funds because : " + cause);
         if (Objects.equals(cause, "break")) {
-            System.out.println("made it inside if statement");
             noButton.setVisible(false);
             detailLabel.setVisible(false);
             notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
             yesButton.setText("OK");
             yesButton.setOnAction(event -> {
-                //raceService.dontFixCar();
                 getRaceManager().onRaceComplete(race, route,
                         "You forfeited this race because you couldn't afford to fix your car after it broke down.");
             });

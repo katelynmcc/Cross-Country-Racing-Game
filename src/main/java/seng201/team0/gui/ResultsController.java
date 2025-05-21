@@ -170,7 +170,6 @@ public class ResultsController extends ScreenController {
         }
         int i = 0;
         while (i < leaderboard.size() && !placeAssigned) {
-            System.out.println(leaderboard.get(i));
             if (leaderboard.get(i).endsWith(NameService.capitalize(getRaceManager().getName()))) {
                 placing = i + 1;
                 placeAssigned = true;
