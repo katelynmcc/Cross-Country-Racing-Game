@@ -69,36 +69,94 @@ public class Route {
                 name, distance, TERRAIN[terrain], TERRAIN_FUN[terrain]);
     }
 
+    /**
+     * getter for the route name
+     * @return string of the route name
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * setter for the route name - used for testing
+     * @param name string of the route name
+     */
     public void setName(String name) {
         this.name = name;
     }
+
+    /**
+     * getter for the route description
+     * @return string of the route description
+     */
     public String getDescription() {
         return description;
     }
+
+    /**
+     * setter for the route description
+     * @param description the description to be assigned to the route
+     */
     public void setDescription(String description) {
         this.description = description;
     }
+
+    /**
+     * getter for the route distance
+     * @return integer of the route distance (in kms)
+     */
     public int getDistance() {
         return distance;
     }
+
+    /**
+     * setter for the route distance
+     * @param distance the distance to be set to this route
+     */
     public void setDistance(int distance) {
         this.distance = distance;
     }
+
+    /**
+     * getter for number fo fuels stops
+     * @return integer of the number of fuels stops in this route
+     */
     public int getFuelStops() {
         return fuelStops;
     }
+
+    /**
+     * setter for the number of fuels stops ton this route
+     * @param fuelStops desired number of fuel stops
+     */
     public void setFuelStops(int fuelStops) {
         this.fuelStops = fuelStops;
     }
+
+    /**
+     * getter for the difficulty of this route
+     * @return string representation of the difficulty
+     */
     public String getDifficulty() {
         return difficulty;
     }
-    public int getTerrain() { return terrain;}
-    public void setTerrain(int setTerrain) {this.terrain = setTerrain;}
-    public String getTerrainName() {return TERRAIN[terrain];}
 
+    /**
+     * getter for the terrain of the route
+     * @return integer representation of the route terrain
+     */
+    public int getTerrain() { return terrain;}
+
+    /**
+     * setter for the terrain of the route
+     * @param setTerrain the desired integer representation of the terrain
+     */
+    public void setTerrain(int setTerrain) {this.terrain = setTerrain;}
+
+    /**
+     * getter for the name of the terrain of the route
+     * @return string name of route terrain
+     */
+    public String getTerrainName() {return TERRAIN[terrain];}
 
 }

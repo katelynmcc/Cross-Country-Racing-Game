@@ -72,9 +72,9 @@ public class GarageController extends ScreenController {
     private Label part4OwnedLabel;
 
     ///selectedCar - the most recently clicked car
-    public Car selectedCar;
+    private Car selectedCar;
     /// selectedPart - the most recently clicked part
-    public Part selectedPart;
+    private Part selectedPart;
     /// selectedRaceCar - the car chosen by player or default as the car they will race with
     private static Car selectedRaceCar;
     /**

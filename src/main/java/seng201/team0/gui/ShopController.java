@@ -72,7 +72,9 @@ public class ShopController extends ScreenController {
     private int money;
     private List<Car> checkACarIsOwned = new ArrayList<Car>();
 
-    /***/
+    /**
+     * Constructs the controller and links it with the race manager.
+     */
     public ShopController(RaceManager raceManager) { super(raceManager); }
 
     /**
