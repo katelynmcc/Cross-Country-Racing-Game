@@ -101,7 +101,12 @@ public class UpgradesServiceTest {
         assertTrue(testUpgradesService.getUpgraded());
         assertTrue(testCar.getUpgrades().contains("Suspension"));
     }
-}
+
+    @Test
+    public void HandlingErrorTest() {
+
+    }
+    }
 
 
 

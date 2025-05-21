@@ -1,5 +1,6 @@
 package seng201.team0.unittests.services;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.Car;
@@ -30,12 +31,6 @@ public class ShopServiceTest {
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
 
-        ShopService.getAllCars().clear();
-        ShopService.getOwnedCars().clear();
-        ShopService.getUnownedCars().clear();
-        ShopService.getAllParts().clear();
-        ShopService.getOwnedParts().clear();
-        ShopService.getUnownedParts().clear();
     }
     @Test
     public void setAllCars() {
@@ -57,6 +52,7 @@ public class ShopServiceTest {
         testUnownedParts.addAll(testDefaultParts);
         testUnownedParts.addAll(testDefaultParts);
         testUnownedParts.addAll(testDefaultParts);
+        ShopService.setInitialized(false);
         ShopService.setAllCars(testDefaultCars);
         ShopService.setAllParts(testDefaultParts);
         ShopService.initialize();
@@ -68,6 +64,16 @@ public class ShopServiceTest {
     public void testMoney() {
         ShopService.setMoney(1000);
         assertEquals(1000, ShopService.getMoney());
+    }
+
+    @AfterEach
+    public void resetTest() {
+        ShopService.getAllCars().clear();
+        ShopService.getOwnedCars().clear();
+        ShopService.getUnownedCars().clear();
+        ShopService.getAllParts().clear();
+        ShopService.getOwnedParts().clear();
+        ShopService.getUnownedParts().clear();
     }
 
 }

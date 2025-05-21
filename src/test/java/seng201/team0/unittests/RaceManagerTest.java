@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import seng201.team0.RaceManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
+import seng201.team0.models.Race;
+import seng201.team0.services.ShopService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,22 +18,24 @@ public class RaceManagerTest {
     private Car testcar;
     private final List<Car> testDefaultCars = new ArrayList<>();
     private final List<Part> testDefaultParts = new ArrayList<>();
+    private final List<Race> testDefaultRaces = new ArrayList<>();
 
     @BeforeEach
     public void setupTest() {
         testRaceManager = new RaceManager();
         testcar =  new Car("Mazda Miata", "/images/mazda.png");
+        testRaceManager.setTest(true);
     }
 
     @Test
     public void testGettersSetters() {
         testRaceManager.setRaceCar(testcar);
         assertEquals(testcar, testRaceManager.getRaceCar());
-
 //        testRaceManager.getDefaultRaces();
-//        testRaceManager.getAveragePlacing();
-//        testRaceManager.getSeasonLength();
-//        testRaceManager.getTotalPrizeMoney();
+        testRaceManager.setTotalPlace();
+        testRaceManager.getAveragePlacing();
+        testRaceManager.getSeasonLength();
+        testRaceManager.getTotalPrizeMoney();
 //        testRaceManager.updateTotalPrizeMoney();
 //        testRaceManager.getNPCNames();
 //        testRaceManager.formatTime();
@@ -40,8 +44,8 @@ public class RaceManagerTest {
 
     @Test
     public void testOnUserSetupComplete() {
-        testRaceManager.onUserSetupComplete("TestName", 5);
-        assertEquals("TestName", testRaceManager.getName());
+        testRaceManager.onUserSetupComplete("testName", 5);
+        assertEquals("Testname", testRaceManager.getName());
         assertEquals(0, testRaceManager.getRacesEntered());
         testDefaultCars.addAll(List.of(new Car("Toyota MR2", "/images/toyota.png"),
                 new Car("Mazda Miata", "/images/mazda.png"),
@@ -50,17 +54,51 @@ public class RaceManagerTest {
                 new Car("Ferrari F40", "/images/ferrari.png"),
                 new Car("Subaru Forester", "/images/subaru.png"),
                 new Car("Ford Mustang", "/images/ford.png")));
-        assertEquals(testDefaultCars, testRaceManager.getDefaultCars());
+        assertEquals(testDefaultCars.getFirst().getName(), testRaceManager.getDefaultCars().getFirst().getName());
+        assertEquals(testDefaultCars.get(1).getName(), testRaceManager.getDefaultCars().get(1).getName());
+        assertEquals(testDefaultCars.get(2).getName(), testRaceManager.getDefaultCars().get(2).getName());
+        assertEquals(testDefaultCars.get(3).getName(), testRaceManager.getDefaultCars().get(3).getName());
+        assertEquals(testDefaultCars.get(4).getName(), testRaceManager.getDefaultCars().get(4).getName());
+        assertEquals(testDefaultCars.get(5).getName(), testRaceManager.getDefaultCars().get(5).getName());
+        assertEquals(testDefaultCars.getLast().getName(), testRaceManager.getDefaultCars().getLast().getName());
         testDefaultParts.addAll(List.of(new Part("Suspension", "reliability", .2, "/images/suspension.png"),   /* needs to be able to handle different data types also may need different print statements that include units. */
                 new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
-        assertEquals(testDefaultParts, testRaceManager.getDefaultParts());
+        assertEquals(testDefaultParts.getFirst().getName(), testRaceManager.getDefaultParts().getFirst().getName());
+        assertEquals(testDefaultParts.get(1).getName(), testRaceManager.getDefaultParts().get(1).getName());
+        assertEquals(testDefaultParts.get(2).getName(), testRaceManager.getDefaultParts().get(2).getName());
+        assertEquals(testDefaultParts.getLast().getName(), testRaceManager.getDefaultParts().getLast().getName());
     }
 
     @Test
-    public void testOnCarSetupComplete() {
-        testRaceManager.onCarSetupComplete(testDefaultCars);
-        assertEquals(testDefaultCars, testRaceManager.getRaceCar());
+    public void testSetupRace() {
+        testRaceManager.setupRace();
+        testDefaultRaces.addAll(List.of(new Race("Sahara Desert", 14, "/images/desert_road.png"),
+                new Race("Italian Alps", 7, "/images/hilly_road.png"),
+                new Race("Serengeti Plains", 11, "/images/plain_road.png"),
+                new Race("Chocolate Hills", 4, "/images/hilly_road.png"),
+                new Race("Copper Canyon",9, "/images/desert_road.png")));
+        assertEquals(testDefaultRaces.getFirst().getName(), testRaceManager.getDefaultRaces().getFirst().getName());
+        assertEquals(testDefaultRaces.get(1).getName(), testRaceManager.getDefaultRaces().get(1).getName());
+        assertEquals(testDefaultRaces.get(2).getName(), testRaceManager.getDefaultRaces().get(2).getName());
+        assertEquals(testDefaultRaces.get(3).getName(), testRaceManager.getDefaultRaces().get(3).getName());
+        assertEquals(testDefaultRaces.getLast().getName(), testRaceManager.getDefaultRaces().getLast().getName());
+    }
+
+    @Test
+    public void testOnResultsRead() {
+         int testMoney = ShopService.getMoney();
+         int prevPrizeMoney = 500;
+         testRaceManager.onResultsRead(1000, 1);
+         assertEquals(testMoney + 1000, ShopService.getMoney());
+         assertEquals(1500, testRaceManager.getTotalPrizeMoney());
+    }
+
+    @Test
+    public void formatTimeTest() {
+        int testTime = 438;
+        String time = String.format("Time Passed: %d:%02d hours%n", testTime / 60, testTime% 60);
+        assertEquals(time, testRaceManager.formatTime(438));
     }
 }

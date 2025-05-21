@@ -273,5 +273,4 @@ public class CarServiceTest {
         String handling = testCar.getHandling();
         assertTrue(Objects.equals(handling, "Excellent") || Objects.equals(handling, "Great"));
     }
-
 }

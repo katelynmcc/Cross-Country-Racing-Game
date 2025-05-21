@@ -59,4 +59,5 @@ public class ShopService {
     public static void setAllParts(List<Part> parts) {allParts.addAll(parts);}
     public static int getMoney() {return money;}
     public static void setMoney(int setMoney) {money = setMoney;}
+    public static void setInitialized(boolean init) {initialized = init;}
 }

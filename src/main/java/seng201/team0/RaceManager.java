@@ -41,6 +41,7 @@ public class RaceManager {
     private final List<String> NPCNames = new ArrayList<>();
     private int totalPlace;
     private int totalPlacings;
+    private boolean test = false;
 
 
     /**
@@ -99,10 +100,13 @@ public class RaceManager {
                 new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
-        navigator.launchCarSetupScreen(this);
         ShopService.setAllCars(defaultCars);
         ShopService.setAllParts(defaultParts);
         ShopService.initialize();
+        if (!test) {
+            navigator.launchCarSetupScreen(this);
+        }
+        setTest(false);
     }
 
     public void onCarSetupComplete(List<Car> cars) {
@@ -125,12 +129,14 @@ public class RaceManager {
                 new Race("Serengeti Plains", 11, "/images/plain_road.png"),
                 new Race("Chocolate Hills", 4, "/images/hilly_road.png"),
                 new Race("Copper Canyon",9, "/images/desert_road.png")));
-        navigator.launchRaceSetupScreen(this);
+        if(!test) {
+            navigator.launchRaceSetupScreen(this);
+        }
+        setTest(false);
     }
 
     public void onReturnToMainRequested() {
         navigator.launchMainScreen(this);
-        //
     }
 
     public void startRace(Race race, Route route) {
@@ -195,8 +201,10 @@ public class RaceManager {
         }
         if (racesEntered == seasonLength) {
             onGameComplete();
-        } else {
+        } else if(!test) {
             navigator.launchMainScreen(this);
+        } else {
+            setTest(false);
         }
     }
 
@@ -252,4 +260,6 @@ public class RaceManager {
 
     public List<Race> getDefaultRaces() { return defaultRaces; }
     public List<Car> getDefaultCars() { return defaultCars;}
+    public void setTest(boolean t) {test = t;}
+    public void setTotalPlace(int place) {this.totalPlace += place;}
 }
