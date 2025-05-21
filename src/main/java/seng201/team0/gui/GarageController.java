@@ -35,6 +35,8 @@ public class GarageController extends ScreenController {
     @FXML
     private Label reliabilityLabel;
     @FXML
+    private Label statusLabel;
+    @FXML
     private Label upgradesLabel;
     @FXML
     private Button ownedCar1;
@@ -107,7 +109,7 @@ public class GarageController extends ScreenController {
         updateCarStats(selectedCar);
         for(int i = 0; i < ownedCarsButtons.size(); i++) {
             if(i == carIndex) {
-                ownedCarsButtons.get(i).setStyle("-fx-background-color: pink;");
+                ownedCarsButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
                 ownedCarsButtons.get(i).setStyle("");
             }
@@ -126,7 +128,7 @@ public class GarageController extends ScreenController {
         updatePartStats(selectedPart);
         for(int i = 0; i < partButtons.size(); i++) {
             if(i == partIndex) {
-                partButtons.get(i).setStyle("-fx-background-color: pink;");
+                partButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
                 partButtons.get(i).setStyle("");
             }
@@ -151,7 +153,15 @@ public class GarageController extends ScreenController {
         fuelLabel.setText(String.format("Fuel Economy: %skm/tank", car.getFuelEconomy()));
         reliabilityLabel.setText(String.format("Reliability: %s", car.getReliabilityString()));
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
-    }//move
+        statusLabel.setText(String.format("Status: %s", car.getBroken() ? "Broken" : "Functional"));
+        if (selectedCar.getBroken()) {
+            RaceWithCar.setText("Repair? [$500]");
+            RaceWithCar.setOnAction(event -> onRepairRequested(car));
+        } else {
+            RaceWithCar.setText("Race with this car");
+            RaceWithCar.setOnAction(event -> {onRaceWithCarClicked();});
+        }
+    }
 
     /**
      * updatePartStats() updates the screen with the selected part's stats
@@ -205,8 +215,22 @@ public class GarageController extends ScreenController {
         selectedRaceCar = ShopService.getOwnedCars().getFirst();
         setSelectedRaceCar(selectedRaceCar);
         onCarButtonClicked(0);
-
     }
+
+    /**
+     *
+     */
+    private void onRepairRequested(Car car) {
+        if (ShopService.getMoney() < 500) {
+            RaceWithCar.setStyle("-fx-background-color: indianred;");
+            upgradesLabel.setText("insufficient funds!");
+        } else {
+            ShopService.setMoney(ShopService.getMoney() - 500);
+            updateCarStats(car);
+            car.setBroken(false);
+        }
+    }
+
 
     /**
      * updatePartButtons() sets the part buttons to display the images of each of the parts
@@ -361,6 +385,8 @@ public class GarageController extends ScreenController {
     /**
      * OnRaceCarClicked() calls updateCarStats() with the currently selected car / race car
      */
-    public void OnRaceCarClicked() {updateCarStats(selectedRaceCar);}
+    public void OnRaceCarClicked() {
+        raceCarButton.setStyle("-fx-background-color: yellowgreen;");
+        updateCarStats(selectedRaceCar);}
 
 }
