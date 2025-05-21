@@ -315,7 +315,8 @@ public class GarageController extends ScreenController {
         if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) { // move to car or upgradesService
             upgradesService.upgrade(selectedCar, selectedPart);
             if (upgradesService.getUpgraded()) {
-                onCarButtonClicked(ShopService.getOwnedCars().indexOf(selectedCar));
+                updatePartOwnedLabels();
+                updateCarStats(selectedCar);
             } else if (upgradesService.getHandlingError()){
                 upgradesLabel.setText("Car already has max handling");
             } else {

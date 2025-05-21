@@ -42,7 +42,9 @@ public class Part {
         ShopService.getOwnedParts().remove(this);
         ShopService.getUnownedParts().add(this);
     }
-    public void use() {ShopService.getOwnedParts().remove(this);}
+    public void use() {
+        amountOwned -= 1;
+        ShopService.getOwnedParts().remove(this);}
     public String getImageURL() {return partImage;}
     public int getCost() {return cost;}
     public String getName() {return name;}
