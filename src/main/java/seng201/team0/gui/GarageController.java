@@ -112,8 +112,9 @@ public class GarageController extends ScreenController {
             if(i == carIndex) {
                 ownedCarsButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
-                ownedCarsButtons.get(i).setStyle("");
+                ownedCarsButtons.get(i).setStyle("-fx-background-color: lightgrey;");
             }
+            raceCarButton.setStyle("-fx-background-color: lightgrey;");
         }
     }
 
@@ -132,7 +133,7 @@ public class GarageController extends ScreenController {
             if(i == partIndex) {
                 partButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
-                partButtons.get(i).setStyle("");
+                partButtons.get(i).setStyle("-fx-background-color: lightgrey;");
             }
         }
     }
@@ -266,6 +267,7 @@ public class GarageController extends ScreenController {
             }
             if(!ShopService.getOwnedParts().contains(parts.get(i))) {
                 partButton.setDisable(true);
+                partButton.setStyle("-fx-background-color: lightgrey;");
             }
         }
     }
@@ -350,6 +352,7 @@ public class GarageController extends ScreenController {
                 upgradesLabel.setText(String.format("This car already has max %s", selectedPart.getPartFeature()));
             }
             updatePartOwnedLabels();
+            updatePartButtons();
         } else {
             upgradesLabel.setText("You don't own any of this part");
         }
@@ -391,6 +394,9 @@ public class GarageController extends ScreenController {
      */
     public void OnRaceCarClicked() {
         raceCarButton.setStyle("-fx-background-color: yellowgreen;");
+        for (Button button : ownedCarsButtons) {
+            button.setStyle("-fx-background-color: lightgrey;");
+        }
         updateCarStats(selectedRaceCar);}
 
 }
