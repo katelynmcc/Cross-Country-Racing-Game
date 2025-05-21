@@ -73,6 +73,21 @@ public class RaceService implements Runnable{
         fStopNum = 1;
         hasBrokenDown = false;
     }
+    /**
+     * The RaceService Constructor for testing
+     * @param race Race being driven
+     * @param route Route being driven
+     * @param car the players car
+     */
+    public RaceService(Race race, Route route, Car car) {
+        this.race = race;
+        this.route = route;
+        this.car = car;
+        this.fuelLevel = car.getFuelEconomy();
+        distanceProgress = 0;
+        fStopNum = 1;
+        hasBrokenDown = false;
+    }
 
     /**
      * A RaceService Constructor that is introducing the CountDownLatches from the RaceManager

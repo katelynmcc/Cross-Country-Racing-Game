@@ -158,5 +158,10 @@ public class Route {
      * @return string name of route terrain
      */
     public String getTerrainName() {return TERRAIN[terrain];}
+    /**
+     * getter for the fun name of the terrain of the route
+     * @return string fun name of route terrain
+     */
+    public String getTerrainFunName(){return TERRAIN_FUN[terrain];}
 
 }

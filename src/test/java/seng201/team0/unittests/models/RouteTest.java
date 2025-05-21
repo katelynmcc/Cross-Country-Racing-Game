@@ -17,12 +17,11 @@ public class RouteTest {
 
     @Test
     public void routeConstructorTest() {
-        assertEquals("Smooth Sailing", testRoute.getName());
+        assertEquals("Test Route", testRoute.getName());
         assertTrue(testRoute.getDistance() >= 1000 && testRoute.getDistance() < 1400);
-//        assertTrue(testRoute.getFuelStops() >= 4 && testRoute.getFuelStops() < 7);
         assertEquals(0, testRoute.getTerrain());
-        String testDescription = String.format("%s is a %,dkm long route that traverses %s terrain.",
-                testRoute.getName(), testRoute.getDistance(), testRoute.getTerrainName());
+        String testDescription = String.format("%s is a %,dkm long route that traverses %s terrain. Some may call it '%s'",
+                testRoute.getName(), testRoute.getDistance(), testRoute.getTerrainName(), testRoute.getTerrainFunName());
         assertEquals(testDescription, testRoute.getDescription());
     }
 

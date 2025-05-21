@@ -64,12 +64,17 @@ public class ShopController extends ScreenController {
     @FXML
     private Tab partTab;
 
-    /** keeps track of selected Car and selected Part*/
-    private  Car selectedCar; private int selectedCarIndex;
-    private Part selectedPart; private int selectedPartIndex;
+    /** keeps track of selected Car*/
+    private  Car selectedCar;
+    /** keeps track of selected Car*/
+    private int selectedCarIndex;
+    /** keeps track of selected part*/
+    private Part selectedPart;
+    /** keeps track of selected Part*/private int selectedPartIndex;
 
     /** keeps track of the player's money */
     private int money;
+    /** to check that selling a car will not result in the player having no owned cars*/
     private final List<Car> checkACarIsOwned = new ArrayList<>();
 
     /**
@@ -282,7 +287,7 @@ public class ShopController extends ScreenController {
      * @author Katelyn
      */
     public void onSellClicked() {
-        checkACarIsOwned.addAll(ShopService.getOwnedCars()); // checks that selling a car will not result in no cars being owned
+        checkACarIsOwned.addAll(ShopService.getOwnedCars());
         checkACarIsOwned.remove(selectedCar);
         if (selectedCar != null && selectedCar.isOwned()) {
             if (!checkACarIsOwned.isEmpty()) {
@@ -302,12 +307,13 @@ public class ShopController extends ScreenController {
         checkACarIsOwned.clear();
     }
 
-    /***/
+    /** calls the race manager to launch the main screen*/
     private void onBackClicked() {getRaceManager().onReturnToMainRequested();}
 
-    /***/
+    /** gets the fxml file for the shop screen*/
     @Override
     protected String getFXMLFile() {return "/fxml/ShopScreen.fxml";}
+    /** gets the title of the shop screen*/
     @Override
     protected String getTitle() {return "Shop";}
 }
