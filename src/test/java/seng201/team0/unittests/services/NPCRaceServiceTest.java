@@ -19,6 +19,7 @@ public class NPCRaceServiceTest {
     private NPCRaceService testNPCRaceService;
     private CountDownLatch testReadyLaunch;
     private CountDownLatch testStartLaunch;
+
     @BeforeEach
     public void setupTest() {
         testRace = new Race("Sahara Desert", 14, "/images/desert_road.png");
@@ -33,8 +34,6 @@ public class NPCRaceServiceTest {
         assertEquals(testRace.getRoute(0), testNPCRaceService.getRoute());
         testNPCRaceService.setCar(testCar);
         assertEquals(testCar, testNPCRaceService.getCar());
-      //  double fuel = testNPCRaceService.getCar().getFuelEconomy();
-     //   assertEquals(fuel, testNPCRaceService.getFuelLevel());
         assertEquals(0, testNPCRaceService.getDistanceProgress());
         assertEquals(1, testNPCRaceService.getFStopNum());
     }
@@ -58,28 +57,6 @@ public class NPCRaceServiceTest {
         assertEquals(318, testNPCRaceService.getTimePassed());
     }
 
-//    @Test
-//    public void testStartRace() {
-//
-//        testNPCRaceService.setFStopNum(3);
-//        testNPCRaceService.setDistanceProgress(1000);
-//        testNPCRaceService.getRoute().setDistance(2000);
-//        testNPCRaceService.startRace();
-//      //  assertEquals(4, testNPCRaceService.getFStopNum());
-//
-//        testNPCRaceService.setCar(testCar);
-//        testNPCRaceService.setFuelLevel(0);
-//        testNPCRaceService.setTrueSpeed(testNPCRaceService.getCar().getSpeed() - (4 - testNPCRaceService.getCar().getHandlingIndex()) * (testNPCRaceService.getCar().getSpeed() / 10));
-//        testNPCRaceService.startRace();
-//        assertEquals(testNPCRaceService.getFinishTime(), testNPCRaceService.getTimePassed());
-//
-//        testNPCRaceService.setFuelLevel(6);
-//        testNPCRaceService.startRace();
-//        testNPCRaceService.setTrueSpeed(500);
-//      //  assertEquals(501, testNPCRaceService.getTimePassed());
-//
-//    }
-
     @Test
     public void testGetters() {
         assertEquals("Sahara Desert", testRace.getName());
@@ -100,6 +77,8 @@ public class NPCRaceServiceTest {
         assertEquals(1, testNPCRaceService.getFStopNum());
         testNPCRaceService.setTrueSpeed(300);
         assertEquals(300, testNPCRaceService.getTrueSpeed());
+        testNPCRaceService.setFinishTime(400);
+        assertEquals(400, testNPCRaceService.getFinishTime());
     }
 
 }
