@@ -278,6 +278,7 @@ public class RaceManager {
             return 0;
         }
     }
+
     /**gets default lists of NPC names
      * @return NPCNames - a list of NPC names*/
     public List<String> getNPCNames() {return NPCNames;}
