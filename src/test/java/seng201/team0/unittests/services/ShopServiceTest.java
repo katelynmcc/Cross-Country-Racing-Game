@@ -15,9 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ShopServiceTest {
     private final List<Car> testDefaultCars = new ArrayList<>();
     private final List<Part> testDefaultParts = new ArrayList<>();
-    private final List<Car> testOwnedCars = new ArrayList<>();
     private final List<Car> testUnownedCars = new ArrayList<>();
-    private final List<Part> testOwnedParts = new ArrayList<>();
     private final List<Part> testUnownedParts = new ArrayList<>();
     @BeforeEach
     public void setupTest() {
