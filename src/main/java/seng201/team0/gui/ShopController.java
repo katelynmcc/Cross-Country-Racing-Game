@@ -9,6 +9,8 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.NameService;
 import seng201.team0.services.ShopService;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /** Controls the shop screen
@@ -66,7 +68,7 @@ public class ShopController extends ScreenController {
 
     /** keeps track of the player's money */
     private int money;
-
+    private List<Car> checkACarIsOwned = new ArrayList<Car>();
 
     /***/
     public ShopController(RaceManager raceManager) { super(raceManager); }
@@ -136,7 +138,6 @@ public class ShopController extends ScreenController {
         } else {
             fundsLabel.setText("Insufficient funds!");
         }
-        infoLabel.setText("");
     }
 
     /** updates the labels with the selected car's stats*/
@@ -160,31 +161,10 @@ public class ShopController extends ScreenController {
         selectedPartIndex = partIndex;
         updatePartStats(parts.get(partIndex));
         buyButton.setDisable(false);
-        if(!ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)) {
+        if(!ShopService.getUnownedParts().contains(selectedPart)) {
             buyButton.setDisable(true);
-            sellButton.setDisable(false);
             fundsLabel.setText("");
             infoLabel.setText("You can only buy 5 of each part");
-        } else if(!ShopService.getUnownedParts().contains(selectedPart) && !ShopService.getOwnedParts().contains(selectedPart)) {
-            buyButton.setDisable(true);
-            sellButton.setDisable(true);
-            fundsLabel.setText("");
-            infoLabel.setText("You can only buy 5 of each part");
-        } else if(ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)  && money >= selectedPart.getCost()) {
-            buyButton.setDisable(false);
-            sellButton.setDisable(false);
-            fundsLabel.setText("");
-            infoLabel.setText("");
-        } else if(ShopService.getUnownedParts().contains(selectedPart) && ShopService.getOwnedParts().contains(selectedPart)  && money < selectedPart.getCost()) {
-            buyButton.setDisable(true);
-            sellButton.setDisable(false);
-            fundsLabel.setText("");
-            infoLabel.setText("Insufficient funds!");
-        } else if(ShopService.getUnownedParts().contains(selectedPart) && !ShopService.getOwnedParts().contains(selectedPart)) {
-            buyButton.setDisable(false);
-            sellButton.setDisable(true);
-            fundsLabel.setText("");
-            infoLabel.setText("");
         } else if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()){
             buyButton.setDisable(false);
             fundsLabel.setText("");
@@ -200,6 +180,7 @@ public class ShopController extends ScreenController {
             fundsLabel.setText("");
             infoLabel.setText("");
         }
+
     }
 
     /** updates the labels with the selected part's stats*/
@@ -281,11 +262,19 @@ public class ShopController extends ScreenController {
      */
     public void onSellClicked() {
         int money = ShopService.getMoney();
+        checkACarIsOwned.addAll(ShopService.getOwnedCars()); // checks that selling a car will not result in no cars being owned
+        checkACarIsOwned.remove(selectedCar);
         if (selectedCar != null && selectedCar.isOwned()) {
-            ShopService.setMoney(money + selectedCar.getSellPrice());
-            selectedCar.sell();
-            sellButton.setDisable(true);
-            onCarClicked(ShopService.getAllCars(), selectedCarIndex);
+            if (!checkACarIsOwned.isEmpty()) {
+                ShopService.setMoney(money + selectedCar.getSellPrice());
+                selectedCar.sell();
+                sellButton.setDisable(true);
+                onCarClicked(ShopService.getAllCars(), selectedCarIndex);
+            } else {
+                fundsLabel.setText("Must own at least 1 car");
+                sellButton.setDisable(true);
+            }
+
         } else if (selectedPart != null && ShopService.getOwnedParts().contains(selectedPart)) {
             ShopService.setMoney(money + selectedPart.getSellPrice());
             selectedPart.sell();
@@ -293,6 +282,7 @@ public class ShopController extends ScreenController {
             onPartClicked(ShopService.getAllParts(), selectedPartIndex);
         }
         moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
+        checkACarIsOwned.clear();
     }
 
     /***/
