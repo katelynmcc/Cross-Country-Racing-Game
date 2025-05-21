@@ -12,7 +12,7 @@ public class RouteTest {
 
     @BeforeEach
     public void setupTest() {
-        testRoute = new Route(10, 0);
+        testRoute = new Route(10, 0, "Test Route");
     }
 
     @Test
