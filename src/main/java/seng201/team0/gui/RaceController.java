@@ -37,6 +37,7 @@ public class RaceController extends ScreenController implements RaceListener{
     private int fuelStopsPassed = 1;
     /// fxml elements of the screen
     @FXML
+    /// the grid pane of the screen that the race image is planted on
     public GridPane background;
     @FXML
     public ProgressBar raceProgressBar;
@@ -66,7 +67,7 @@ public class RaceController extends ScreenController implements RaceListener{
     private Label detailLabel;
 
     /**
-     * Constructs the controller and links it with the race manager. Also receive information about the route & car
+     * Constructs the controller and links it with the race manager. Also receive information about the route and car
      *
      * @param raceManager - the games hub of player and game flow information
      * @param race - the race the player is competing in, used for info like duration
