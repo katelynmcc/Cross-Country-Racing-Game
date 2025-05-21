@@ -129,6 +129,8 @@ public class ScreenNavigator {
      * @param route The route that the player will drive
      * @param car The car the player will use
      *
+     * @return the raceController that is used to manage this screen
+     *
      * @author Hannah
      */
     public RaceController launchRaceScreen(RaceManager raceManager, Race race, Route route, Car car) {

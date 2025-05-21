@@ -222,7 +222,6 @@ public class ShopController extends ScreenController {
         int money = ShopService.getMoney();
         if (selectedCar != null) {
             if (!selectedCar.isOwned() && money >= selectedCar.getCost()) {
-                ShopService.setMoney(money - selectedCar.getCost());
                 selectedCar.buy();
                 buyButton.setDisable(true);
             } else {
@@ -231,7 +230,6 @@ public class ShopController extends ScreenController {
             onCarClicked(ShopService.getAllCars(), selectedCarIndex);
         } else if (selectedPart != null) {
             if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()) {
-                ShopService.setMoney(money - selectedPart.getCost());
                 selectedPart.buy();
                 buyButton.setDisable(true);
             } else if (ShopService.getUnownedParts().contains(selectedPart)) {
@@ -269,7 +267,6 @@ public class ShopController extends ScreenController {
         checkACarIsOwned.remove(selectedCar);
         if (selectedCar != null && selectedCar.isOwned()) {
             if (!checkACarIsOwned.isEmpty()) {
-                ShopService.setMoney(money + selectedCar.getSellPrice());
                 selectedCar.sell();
                 sellButton.setDisable(true);
                 onCarClicked(ShopService.getAllCars(), selectedCarIndex);
@@ -277,9 +274,7 @@ public class ShopController extends ScreenController {
                 fundsLabel.setText("Must own at least 1 car");
                 sellButton.setDisable(true);
             }
-
         } else if (selectedPart != null && ShopService.getOwnedParts().contains(selectedPart)) {
-            ShopService.setMoney(money + selectedPart.getSellPrice());
             selectedPart.sell();
             sellButton.setDisable(true);
             onPartClicked(ShopService.getAllParts(), selectedPartIndex);

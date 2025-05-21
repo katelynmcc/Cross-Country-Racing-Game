@@ -116,6 +116,10 @@ public class RaceService implements Runnable{
         listener.showStartMessage(trueSpeed);
     };
 
+    Runnable notifyNoTime = () -> {
+        listener.noTimeLeft();
+    };
+
     Runnable completeRace = () -> listener.onRaceEnded();
 
     /**
@@ -218,9 +222,14 @@ public class RaceService implements Runnable{
                     fuelLevel -= ((double) trueSpeed / 60);
                     timePassed += 1;
                 }
-                //if (timePassed == raceDuration) {} tell player if they haven't finished the race in time
+                if (timePassed >= raceDuration) {
+                    Platform.runLater(() -> notifyNoTime.run());
+                    setFinishTime(1);
+                    break;
+                }
                 /// checks whether car is broken
-                if (car.getBroken()) { // car is broken
+                if (car.getBroken()) {
+                    // car is broken
                     setFinishTime(1);
                     break; ///ends the race if no fuel
                 }
@@ -230,7 +239,7 @@ public class RaceService implements Runnable{
                 if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)
                         && (route.getDistance() - distanceProgress) > 50) {
                     numBreakChances++;
-                    if (random.nextInt(11) <= 4) {
+                    if (random.nextInt(11) <= 10) {
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> carBreaksDown.run());
                     }

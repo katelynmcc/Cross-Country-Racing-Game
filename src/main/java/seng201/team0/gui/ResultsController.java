@@ -40,46 +40,50 @@ public class ResultsController extends ScreenController {
     private boolean placeAssigned = false;
     /// FXML for screen elements
     @FXML
-    public GridPane background;
+    private GridPane background;
     @FXML
-    public Label raceNameLabel;
+    private Label raceNameLabel;
     @FXML
-    public Label raceDetailLabel;
+    private Label raceDetailLabel;
     @FXML
-    public Button okButton;
+    private Button okButton;
     @FXML
-    public Label timeLabel;
+    private Label timeLabel;
     @FXML
-    public Label infoLabel;
+    private Label infoLabel;
     @FXML
-    public Label prizeLabel;
+    private Label prizeLabel;
     @FXML
-    public Label placeLabel;
+    private Label placeLabel;
     @FXML
-    public Label place1Label;
+    private Label place1Label;
     @FXML
-    public Label place2Label;
+    private Label place2Label;
     @FXML
-    public Label place3Label;
+    private Label place3Label;
     @FXML
-    public Label place4Label;
+    private Label place4Label;
     @FXML
-    public Label place5Label;
+    private Label place5Label;
     @FXML
-    public Label place6Label;
+    private Label place6Label;
     @FXML
-    public Label place7Label;
+    private Label place7Label;
     @FXML
-    public Label place8Label;
+    private Label place8Label;
     @FXML
-    public Label place9Label;
+    private Label place9Label;
     @FXML
-    public Label place10Label;
+    private Label place10Label;
 
     /**
      * Creates an instance of a ScreenController with the given {@link RaceManager}
      *
      * @param raceManager The race manager used by this ScreenController
+     * @param route the route the player just attempted
+     * @param race the race the player just attempted
+     * @param reasonFailed the reason why, if they failed to complete the race
+     * @param finishTimes a Map of racer id's paired with their finish times
      */
     protected ResultsController(RaceManager raceManager, Race race, Route route, Map<Integer, Integer> finishTimes, String reasonFailed) {
         super(raceManager);

@@ -18,6 +18,11 @@ import seng201.team0.models.Car;
  * @author seng201 teaching team, with edits by Hannah
  */
 public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>> {
+    /**
+     * constructor of a ListCell put into a ListView
+     * @param param a listView to put the cell into
+     * @return a complete ListCell with an image and a title/description
+     */
     @Override
     public ListCell<Car> call(ListView<Car> param) {
         return new ListCell<>() {

@@ -22,17 +22,17 @@ public class RaceSetupController extends ScreenController {
 
     /// FXML screen elements
     @FXML
-    public GridPane background;
+    private GridPane background;
     @FXML
-    public Label speedLabel;
+    private Label speedLabel;
     @FXML
-    public Label carNameLabel;
+    private Label carNameLabel;
     @FXML
-    public Label handlingLabel;
+    private Label handlingLabel;
     @FXML
-    public Label reliabilityLabel;
+    private Label reliabilityLabel;
     @FXML
-    public Label fuelLabel;
+    private Label fuelLabel;
     @FXML
     private Button backButton;
     @FXML
@@ -81,6 +81,8 @@ public class RaceSetupController extends ScreenController {
     private Label sRouteLabel;
     @FXML
     private Label sDifficultyLabel;
+    @FXML
+    private Label brokenCarLabel;
     @FXML
     private Button goRaceButton;
     /// the list of default races that could appear on the screen, used to assign races to buttons
@@ -181,9 +183,14 @@ public class RaceSetupController extends ScreenController {
      * @param routeIndex the index of the selected button within the routeButtons list
      */
     private void onSelectRouteClicked(List<Button> routeButtons, int routeIndex) {
+        if (getRaceManager().getRaceCar().getBroken()) {
+            brokenCarLabel.setVisible(true);
+            brokenCarLabel.setText("Your car is broken!");
+        } else {
+            goRaceButton.setDisable(false);
+        }
         selectedRace = races.get(selectedRaceIndex);
         selectedRoute = selectedRace.getRoute(routeIndex);
-        goRaceButton.setDisable(false);
         updateRaceStats(selectedRace, selectedRoute);
         routeButtons.forEach(button -> {
             if (button == routeButtons.get(routeIndex)) {

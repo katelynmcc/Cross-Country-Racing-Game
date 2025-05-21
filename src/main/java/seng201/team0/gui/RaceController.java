@@ -37,10 +37,9 @@ public class RaceController extends ScreenController implements RaceListener{
     private int fuelStopsPassed = 1;
     /// fxml elements of the screen
     @FXML
-    /// the grid pane of the screen that the race image is planted on
-    public GridPane background;
+    private GridPane background;
     @FXML
-    public ProgressBar raceProgressBar;
+    private ProgressBar raceProgressBar;
     @FXML
     private Label raceNameLabel;
     @FXML
@@ -156,7 +155,7 @@ public class RaceController extends ScreenController implements RaceListener{
     }
 
     /**
-     *
+     * removes fuel stop notifications
      */
     @Override
     public void refueledCar() {
@@ -176,7 +175,7 @@ public class RaceController extends ScreenController implements RaceListener{
         notificationLabel.setText("You have run out of Fuel!\nUnfortunately, you cannot complete this race...");
         fuelLabel.setText("Fuel: empty!");
         yesButton.setText("See results");
-        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "You ran out of Fuel, and had to forfeit the race."));
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "You ran out of fuel, and had to forfeit the race."));
     }
 
     /**
@@ -271,7 +270,8 @@ public class RaceController extends ScreenController implements RaceListener{
                 Terrible weather has affected your route.
                 You and all other cars on this route must retire""");
         yesButton.setText("OK");
-        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, "There was a terrible storm that affected your route, so you had to retire form the race"));
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route,
+                "There was a terrible storm that affected your route, so you had to retire from the race"));
     }
 
     /**
@@ -308,6 +308,18 @@ public class RaceController extends ScreenController implements RaceListener{
         yesButton.setText("See results");
         //in future will automatically open race end stat screen
         yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route, ""));
+    }
+
+    @Override
+    public void noTimeLeft() {
+        notificationLabel.setVisible(true);
+        yesButton.setVisible(true);
+        notificationLabel.setText("""
+                You did not finish the race in the time provided.
+                Maybe you picked up too many stranded travellers?""");
+        yesButton.setText("OK");
+        yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route,
+                "You ran out of time..."));
     }
 
     /**

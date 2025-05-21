@@ -22,7 +22,7 @@ import java.util.List;
 public class CarSetupController extends ScreenController {
     /// fxml attributes represent features of the screen
     @FXML
-    public Label fundsLabel;
+    private Label fundsLabel;
     @FXML
     private Label greetingLabel;
     @FXML

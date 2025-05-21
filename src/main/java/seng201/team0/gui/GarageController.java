@@ -49,9 +49,9 @@ public class GarageController extends ScreenController {
     @FXML
     private Button ownedCar5;
     @FXML
-    public Button upgradeCar;
+    private Button upgradeCar;
     @FXML
-    public Button RaceWithCar;
+    private Button RaceWithCar;
     @FXML
     private Button raceCarButton;
     @FXML
@@ -71,12 +71,12 @@ public class GarageController extends ScreenController {
     @FXML
     private Label part4OwnedLabel;
 
-    /**
-     * selectedCar - the most recently clicked car
-     * selectedPart - the most recently clicked part
-     * selectedRaceCar - the car chosen by player or default as the car they will race with
-     */
-    public Car selectedCar; public Part selectedPart; private static Car selectedRaceCar;
+    ///selectedCar - the most recently clicked car
+    public Car selectedCar;
+    /// selectedPart - the most recently clicked part
+    public Part selectedPart;
+    /// selectedRaceCar - the car chosen by player or default as the car they will race with
+    private static Car selectedRaceCar;
     /**
      * ownedCarsButtons, partsButtons:
      * lists of related buttons for easier access when implementing button actions
@@ -112,8 +112,9 @@ public class GarageController extends ScreenController {
             if(i == carIndex) {
                 ownedCarsButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
-                ownedCarsButtons.get(i).setStyle("");
+                ownedCarsButtons.get(i).setStyle("-fx-background-color: lightgrey;");
             }
+            raceCarButton.setStyle("-fx-background-color: lightgrey;");
         }
     }
 
@@ -132,7 +133,7 @@ public class GarageController extends ScreenController {
             if(i == partIndex) {
                 partButtons.get(i).setStyle("-fx-background-color: yellowgreen;");
             } else {
-                partButtons.get(i).setStyle("");
+                partButtons.get(i).setStyle("-fx-background-color: lightgrey;");
             }
         }
     }
@@ -218,6 +219,7 @@ public class GarageController extends ScreenController {
         selectedRaceCar = ShopService.getOwnedCars().getFirst();
         setSelectedRaceCar(selectedRaceCar);
         onCarButtonClicked(0);
+        upgradeCar.setOnAction(event -> onUpgradeCarClicked());
     }
 
     /**
@@ -266,6 +268,7 @@ public class GarageController extends ScreenController {
             }
             if(!ShopService.getOwnedParts().contains(parts.get(i))) {
                 partButton.setDisable(true);
+                partButton.setStyle("-fx-background-color: lightgrey;");
             }
         }
     }
@@ -350,6 +353,7 @@ public class GarageController extends ScreenController {
                 upgradesLabel.setText(String.format("This car already has max %s", selectedPart.getPartFeature()));
             }
             updatePartOwnedLabels();
+            updatePartButtons();
         } else {
             upgradesLabel.setText("You don't own any of this part");
         }
@@ -391,6 +395,9 @@ public class GarageController extends ScreenController {
      */
     public void OnRaceCarClicked() {
         raceCarButton.setStyle("-fx-background-color: yellowgreen;");
+        for (Button button : ownedCarsButtons) {
+            button.setStyle("-fx-background-color: lightgrey;");
+        }
         updateCarStats(selectedRaceCar);}
 
 }

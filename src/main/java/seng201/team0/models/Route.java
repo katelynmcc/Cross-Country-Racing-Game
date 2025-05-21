@@ -2,27 +2,52 @@ package seng201.team0.models;
 
 import java.util.Random;
 
+/**
+ * Route class
+ *
+ * @author Hnaah and Katelyn
+ */
 public class Route {
+    /// the name of the route, for visual purposes
     private String name;
-    private static final String[] NAME = {"Smooth Sailing", "High's and Low's", "Tough Tracks", "Slip'n'Slide"};
+    /// fun descriptions of the possible terrain
+    private static final String[] TERRAIN_FUN = {"Smooth Sailing", "High's and Low's", "Tough Tracks", "Slip'n'Slide"};
+    ///a description of the route
     private String description;
+    /// how long the route is (kms)
     private int distance;
+    /// the number of fuel stops along the way
     private int fuelStops;
+    /// the possible route terrains, dictates things like likeliness of weather events, stranded travellers, and car speed via handling
     private static final String[] TERRAIN = {"flat", "hilly", "off-road", "icy"};
+    ///  the index value of the terrain, for calculative purposes
     private int terrain;
+    /// the difficulty of the route
     private final String difficulty;
 
-    public Route(int duration, int idNum) {
+    /**
+     * constructor of a route
+     *
+     * @param duration the time available to complete the route
+     * @param terrainNum the index of the terrain of this route
+     * @param name the name of the route
+     */
+    public Route(int duration, int terrainNum, String name) {
         Random random = new Random();
-        this.name = NAME[idNum];
+        //this.name = NAME[idNum];
+        this.name = name;
         int distanceBase = 200 * (duration/2);
         this.distance = random.nextInt((distanceBase), distanceBase + (distanceBase/5) * 2);
         this.fuelStops = (distance - 50) / 350;
-        this.terrain = idNum;
+        this.terrain = terrainNum;
         this.difficulty = generateDifficulty();
         this.description = generateDescription();
     }
 
+    /**
+     * calculates the difficulty of the race taking into consideration the distance and terrain
+     * @return string representation of the difficulty
+     */
     public String generateDifficulty() {
         int diffStat = 0;
         diffStat += terrain;
@@ -35,9 +60,13 @@ public class Route {
         };
     }
 
+    /**
+     * creates a description for the route based on the name, distance, and terrain
+     * @return string of the route description
+     */
     public String generateDescription() {
-        return String.format("%s is a %,dkm long route that traverses %s terrain.",
-                name, distance, TERRAIN[terrain]);
+        return String.format("%s is a %,dkm long route that traverses %s terrain. Some may call it '%s'",
+                name, distance, TERRAIN[terrain], TERRAIN_FUN[terrain]);
     }
 
     public String getName() {
