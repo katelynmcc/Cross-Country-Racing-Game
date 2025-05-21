@@ -261,35 +261,14 @@ public class RaceManager {
     public void onQuitRequested() {
         System.exit(0);
     }
-
+    /** formats the time correctly
+     * @return String of the formatted time*/
     public String formatTime(int time) {
         return String.format("Time Passed: %d:%02d hours%n", time / 60, time% 60);
     }
 
-    public String getName() {return name;}
 
-    public List<String> getNPCNames() {
-        return NPCNames;
-    }
-
-    public void updateTotalPrizeMoney(int prizeMoney) {
-        this.totalPrizeMoney += prizeMoney;
-    }
-    public int getTotalPrizeMoney() {
-        return totalPrizeMoney;
-    }
-
-    public Car getRaceCar() {return raceCar;}
-    public void setRaceCar(Car raceCar) {this.raceCar = raceCar;}
-
-    public int getSeasonLength() {
-        return seasonLength;
-    }
-
-    public int getRacesEntered() {
-        return racesEntered;
-    }
-
+    /** calculates the average placing*/
     public int getAveragePlacing() {
         if (totalPlacings > 0) {
             return totalPlace / totalPlacings;
@@ -297,12 +276,19 @@ public class RaceManager {
             return 0;
         }
     }
-    public List<Part> getDefaultParts() {
-        return defaultParts;
-    }
-
+    /**gets default lists*/
+    public List<String> getNPCNames() {return NPCNames;}
+    public List<Part> getDefaultParts() {return defaultParts;}
     public List<Race> getDefaultRaces() { return defaultRaces; }
     public List<Car> getDefaultCars() { return defaultCars;}
+    /** gets and sets various variables such as the players name, the prize money etc.*/
+    public String getName() {return name;}
+    public void updateTotalPrizeMoney(int prizeMoney) {this.totalPrizeMoney += prizeMoney;}
+    public int getTotalPrizeMoney() {return totalPrizeMoney;}
+    public Car getRaceCar() {return raceCar;}
+    public void setRaceCar(Car raceCar) {this.raceCar = raceCar;}
+    public int getSeasonLength() {return seasonLength;}
+    public int getRacesEntered() {return racesEntered;}
     public void setTest(boolean t) {test = t;}
     public void setTotalPlace(int place) {this.totalPlace += place;}
     public int getNumWorkingCars() {return numWorkingCars;}
