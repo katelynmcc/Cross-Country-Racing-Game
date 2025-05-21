@@ -19,6 +19,8 @@ public class EndController extends ScreenController {
     @FXML
     private Label nameLabel;
     @FXML
+    private Label infoLabel;
+    @FXML
     private Label seasonLabel;
     @FXML
     private Label raceParticpatedLabel;
@@ -28,8 +30,6 @@ public class EndController extends ScreenController {
     private Label totalMoneyWonLabel;
     @FXML
     private Button quitButton;
-    @FXML
-    private Button playAgainButton;
 
     /**
      * Constructs the controller and links it with the race manager
@@ -55,6 +55,14 @@ public class EndController extends ScreenController {
         placingLabel.setText("Average Placing: " + placingString);
     }
 
+    public void setExplanation() {
+        if (getRaceManager().getNumWorkingCars() < 1) {
+            infoLabel.setText("You had no working cars and not enough money to replace or repair them...");
+        } else {
+            infoLabel.setText(String.format("You competed in all %s races of the season!", getRaceManager().getSeasonLength()));
+        }
+    }
+
     /**
      * initialize() sets the basic information that needs to be displayed on opening the screen and links buttons to their related behaviours
      */
@@ -63,9 +71,9 @@ public class EndController extends ScreenController {
         seasonLabel.setText("Season Length: " + getRaceManager().getSeasonLength());
         raceParticpatedLabel.setText("Races Entered: " + getRaceManager().getRacesEntered());
         setPlacing(getRaceManager().getAveragePlacing());
-        totalMoneyWonLabel.setText(String.format("TotalPrize Money Won: $%,d", getRaceManager().getTotalPrizeMoney()));
+        totalMoneyWonLabel.setText(String.format("Total Prize Money Won: $%,d", getRaceManager().getTotalPrizeMoney()));
         quitButton.setOnAction(event -> getRaceManager().onQuitRequested());
-        playAgainButton.setOnAction(event -> getRaceManager().onPlayAgainRequested());
+        setExplanation();
     }
 
     @Override
