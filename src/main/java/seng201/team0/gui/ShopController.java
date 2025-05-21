@@ -74,10 +74,14 @@ public class ShopController extends ScreenController {
 
     /**
      * Constructs the controller and links it with the race manager.
+     *
+     * @param raceManager The race manager used by this ScreenController
      */
     public ShopController(RaceManager raceManager) { super(raceManager); }
 
     /**
+     * Displays information, and connects buttons to method behaviour
+     *
      * @author Hannah
      * */
     public void initialize() {
@@ -97,8 +101,10 @@ public class ShopController extends ScreenController {
         partList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         carList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         // Add a listener that runs when the selection changes (and just prints it for now)
-        carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst()));
-        partList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>) r -> onPartClicked(ShopService.getAllParts(), partList.getSelectionModel().getSelectedIndices().getFirst()));
+        carList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>)
+                r -> onCarClicked(ShopService.getAllCars(), carList.getSelectionModel().getSelectedIndices().getFirst()));
+        partList.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>)
+                r -> onPartClicked(ShopService.getAllParts(), partList.getSelectionModel().getSelectedIndices().getFirst()));
         moneyLabel.setText(String.format("Money : $%,d", ShopService.getMoney()));
         buyButton.setDisable(true);
         sellButton.setDisable(true);
@@ -144,7 +150,11 @@ public class ShopController extends ScreenController {
         }
     }
 
-    /** updates the labels with the selected car's stats*/
+    /**
+     * updates the labels with the selected car's stats
+     *
+     * @param car the car of interest
+     */
     public void updateCarStats(Car car) {
         itemNameLabel.setText(car.getName());
         priceLabel.setText(String.format("$%,d", car.getCost()));
@@ -157,6 +167,11 @@ public class ShopController extends ScreenController {
     }
 
     /**
+     * displays part stats and sets up the buttons to behave according the users money and currently owned parts
+     *
+     * @param parts list of different parts
+     * @param partIndex index of the selected part in the list parts
+     *
      * @author Katelyn
      * */
     public void onPartClicked(List<Part> parts, int partIndex) {
@@ -172,6 +187,7 @@ public class ShopController extends ScreenController {
             infoLabel.setText("You can only buy 5 of each part");
         } else if (ShopService.getUnownedParts().contains(selectedPart) && money >= selectedPart.getCost()){
             buyButton.setDisable(false);
+            sellButton.setDisable(false);
             fundsLabel.setText("");
             infoLabel.setText("");
         } else if(ShopService.getUnownedParts().contains(selectedPart) && money < selectedPart.getCost()){
@@ -198,6 +214,7 @@ public class ShopController extends ScreenController {
         trait2Label.setText("");
         trait3Label.setText(String.format("Scale of Enhancement: %d", (int) part.getImprovingValue()));
         trait4Label.setText("");
+        trait5Label.setVisible(false);
     }
 
     /**

@@ -57,6 +57,8 @@ public class RaceService implements Runnable{
 
     /**
      * The RaceService Constructor
+     *
+     * @param raceController the ScreenController that reacts and displays changes in information initiated in this class
      * @param race Race being driven
      * @param route Route being driven
      * @param car the players car
