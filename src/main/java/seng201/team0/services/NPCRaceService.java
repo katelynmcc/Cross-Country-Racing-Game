@@ -129,4 +129,5 @@ public class NPCRaceService implements Runnable{
 
     public void setFStopNum(int i) {this.fStopNum = i;}
     public void setTrueSpeed(int i) {this.trueSpeed = i;}
+    public int getTrueSpeed() {return trueSpeed;}
 }

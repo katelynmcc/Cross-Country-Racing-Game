@@ -33,7 +33,7 @@ public class NPCRaceServiceTest {
         assertEquals(testRace.getRoute(0), testNPCRaceService.getRoute());
         testNPCRaceService.setCar(testCar);
         assertEquals(testCar, testNPCRaceService.getCar());
-     //   double fuel = testNPCRaceService.getCar().getFuelEconomy();
+      //  double fuel = testNPCRaceService.getCar().getFuelEconomy();
      //   assertEquals(fuel, testNPCRaceService.getFuelLevel());
         assertEquals(0, testNPCRaceService.getDistanceProgress());
         assertEquals(1, testNPCRaceService.getFStopNum());
@@ -88,6 +88,18 @@ public class NPCRaceServiceTest {
         assertTrue(testRace.getPrizeMoney() >= 1500 && testRace.getPrizeMoney() < 2500);
         assertTrue(testRace.getEntries() >= 10 && testRace.getEntries() < 50);
         assertEquals(testRace.getRoutes().getFirst(), testRace.getRoute(0));
+        testNPCRaceService.setFuelLevel(100);
+        assertEquals(100, testNPCRaceService.getFuelLevel());
+        testNPCRaceService.setTimePassed(300);
+        assertEquals(300, testNPCRaceService.getTimePassed());
+        testNPCRaceService.setCar(testCar);
+        assertEquals(testCar, testNPCRaceService.getCar());
+        testNPCRaceService.setDistanceProgress(100);
+        assertEquals(100, testNPCRaceService.getDistanceProgress());
+        testNPCRaceService.setFStopNum(1);
+        assertEquals(1, testNPCRaceService.getFStopNum());
+        testNPCRaceService.setTrueSpeed(300);
+        assertEquals(300, testNPCRaceService.getTrueSpeed());
     }
 
 }
