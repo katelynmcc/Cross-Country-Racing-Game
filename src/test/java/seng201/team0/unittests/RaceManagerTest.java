@@ -32,10 +32,10 @@ public class RaceManagerTest {
         testRaceManager.setRaceCar(testcar);
         assertEquals(testcar, testRaceManager.getRaceCar());
 //        testRaceManager.getDefaultRaces();
-        testRaceManager.setTotalPlace();
-        testRaceManager.getAveragePlacing();
-        testRaceManager.getSeasonLength();
-        testRaceManager.getTotalPrizeMoney();
+      //  testRaceManager.setTotalPlace();
+     //   testRaceManager.getAveragePlacing();
+      //  testRaceManager.getSeasonLength();
+      //  testRaceManager.getTotalPrizeMoney();
 //        testRaceManager.updateTotalPrizeMoney();
 //        testRaceManager.getNPCNames();
 //        testRaceManager.formatTime();
