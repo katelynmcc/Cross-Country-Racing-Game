@@ -57,6 +57,8 @@ public class RaceService implements Runnable{
 
     /**
      * The RaceService Constructor
+     *
+     * @param raceController the ScreenController that reacts and displays changes in information initiated in this class
      * @param race Race being driven
      * @param route Route being driven
      * @param car the players car
@@ -270,7 +272,7 @@ public class RaceService implements Runnable{
                 if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)
                         && (route.getDistance() - distanceProgress) > 50) {
                     numBreakChances++;
-                    if (random.nextInt(11) <= 10) {
+                    if (random.nextInt(11) <= 4) {
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> carBreaksDown.run());
                     }
