@@ -95,12 +95,14 @@ public class Car implements Purchasable {
     /** buy function sets the car's owned value to true and moves the car from the unowned list to the owned list*/
     public void buy() {
         this.owned = true;
+        ShopService.setMoney(ShopService.getMoney() - this.getCost());
         ShopService.getOwnedCars().add(this);
         ShopService.getUnownedCars().remove(this);
     }
     /** sell function sets the car's owned value to false and moves the car from the owned list to the unowned list*/
     public void sell() {
         this.owned = false;
+        ShopService.setMoney(ShopService.getMoney() + this.getSellPrice());
         ShopService.getUnownedCars().add(this);
         ShopService.getOwnedCars().remove(this);
     }
@@ -136,21 +138,81 @@ public class Car implements Purchasable {
         setSpeedIndex(chosenValue);
         setSpeedIsMax(chosenValue);
         }
+
+    /**
+     * getter for the index of the cars current speed value
+     * @return index of current speed value
+     */
     public int getSpeedIndex(){return speedIndex;}
+
+    /**
+     * setter for the index of the cars speed value
+     * @param chosenValue index of the speed value
+     */
     public void setSpeedIndex(int chosenValue) {this.speedIndex = chosenValue;}
+
+    /**
+     * checks whether the speed is at the highest value achievable
+     * @return boolean is the speed maxed out
+     */
     public boolean getSpeedIsMax(){return speedIsMax;}
+
+    /**
+     * sets the cars speed index to the highest possible level
+     * @param speedIndex the speed index expected to be highest - if error in this number, will not set to true
+     */
     public void setSpeedIsMax(int speedIndex){this.speedIsMax = speedIndex == 8;}
+
+    /**
+     * getter for cars current handling
+     * @return the handling in string form
+     */
     public String getHandling() {return handling;}
+
+    /**
+     * setter for car handling
+     * @param chosenValue the value which will be set the cars new handling
+     */
     public void setHandling(int chosenValue) {
         this.handling = HANDLING[chosenValue];
         setHandlingIndex(chosenValue);
         setHandlingIsMax(chosenValue);
         }
+
+    /**
+     * getter for the index of the cars current handling value
+     * @return index of current handling value
+     */
     public int getHandlingIndex() {return handlingIndex;}
+
+    /**
+     * setter for the index of the cars handling value
+     * @param chosenValue index of the handling value
+     */
     public void setHandlingIndex(int chosenValue) {this.handlingIndex = chosenValue;}
+
+    /**
+     * checks whether the handling is at the highest value achievable
+     * @return boolean is the handling maxed out
+     */
     public boolean getHandlingIsMax(){return handlingIsMax;}
+
+    /**
+     * sets the cars handling index to the highest possible level
+     * @param handlingIndex the handling index expected to be highest - if error in this number, will not set to true
+     */
     public void setHandlingIsMax(int handlingIndex) {this.handlingIsMax = handlingIndex == 4;}
+
+    /**
+     * getter for cars current reliability
+     * @return the reliability in string form
+     */
     public int getReliability() {return reliability;}
+
+    /**
+     * getter for reliability in its conceptual string form
+     * @return string form of the cars conceptual reliability
+     */
     public String getReliabilityString() {
         if (reliability == 5) {
             return "Poor";
@@ -166,38 +228,145 @@ public class Car implements Purchasable {
             return "Unknown";
         }
     }
+
+    /**
+     * a method used in testing to set the reliability
+     * @param value the integer value of reliability desired
+     */
     public void setReliabilityForString(int value) {
         this.reliability = value;
     }
+
+    /**
+     * setter for car reliability
+     * @param chosenValue the value which will be set the cars new reliability
+     */
     public void setReliability(int chosenValue) {
         this.reliability = RELIABILITY[chosenValue];
         setReliabilityIndex(chosenValue);
         setReliabilityIsMax(chosenValue);
         }
+
+    /**
+     * getter for the index of the cars current reliability value
+     * @return index of current reliability value
+     */
     public int getReliabilityIndex() {return reliabilityIndex;}
+
+    /**
+     * setter for the index of the cars reliability value
+     * @param chosenValue index of the reliability value
+     */
     public void setReliabilityIndex(int chosenValue) {this.reliabilityIndex = chosenValue;}
+
+    /**
+     * checks whether the reliability is at the highest value achievable
+     * @return boolean is the reliability maxed out
+     */
     public boolean getReliabilityIsMax(){return reliabilityIsMax;}
+
+    /**
+     * sets the cars reliability index to the highest possible level
+     * @param reliabilityIndex the reliability index expected to be highest - if error in this number, will not set to true
+     */
     public void setReliabilityIsMax(int reliabilityIndex){this.reliabilityIsMax = reliabilityIndex == 8;}
 
+    /**
+     * getter for cars current reliability
+     * @return the reliability in string form
+     */
     public int getFuelEconomy() {return fuelEconomy;}
+
+    /**
+     * setter for car handling
+     * @param chosenValue the value which will be set the cars new handling
+     */
     public void setFuelEconomy(int chosenValue) {
         this.fuelEconomy = FUEL_ECONOMY[chosenValue];
         setFuelIndex(chosenValue);
         setFuelIsMax(chosenValue);
         }
+
+    /**
+     * getter for the index of the cars current fuel value
+     * @return index of current fuel value
+     */
     public int getFuelIndex() {return fuelIndex;}
+
+    /**
+     * setter for the index of the cars fuel value
+     * @param chosenValue index of the fuel value
+     */
     public void setFuelIndex(int chosenValue) {this.fuelIndex = chosenValue;}
+
+    /**
+     * checks whether the fuel is at the highest value achievable
+     * @return boolean is the fuel maxed out
+     */
     public boolean getFuelIsMax(){return fuelIsMax;}
+
+    /**
+     * sets the cars fuel index to the highest possible level
+     * @param fuelIndex the fuel index expected to be highest - if error in this number, will not set to true
+     */
     public void setFuelIsMax(int fuelIndex){this.fuelIsMax = fuelIndex == 8;}
-    public void setBroken(boolean broken) {this.isBroken = broken;}
+
+    /**
+     * setter for car broken status
+     * @param bool true or false of whether the car is broken
+     */
+    public void setBroken(boolean bool) {this.isBroken = bool;}
+
+    /**
+     * getter for functional status of car
+     * @return boolean true or false
+     */
     public boolean getBroken() {return this.isBroken;}
+
+    /**
+     * getter for the cost of the car
+     * @return price as an integer
+     */
     public int getCost() {return buyPrice;}
+
+    /**
+     * getter for the name of the car
+     * @return the name of the car as a string
+     */
     public String getName() {return name;}
+
+    /**
+     * setter for the name of the car - used for testing
+     * @param name string name of the car
+     */
     public void setName(String name) {this.name = name;}
+
+    /**
+     * getter for the image url of the car
+     * @return string of filepath to image
+     */
     public String getImage() {return carImage;}
+
+    /**
+     * adds a string name of an upgrade to a list of the cars installed upgrades
+     * @param upgrade string name of upgrade
+     */
     public void addUpgrade(String upgrade) {this.upgrades.add(upgrade);}
-    /** sets the sell cost of the car to be 70% of the buy price + $50 per upgraded installed*/
+
+    /**
+     * sets the sell cost of the car to be 70% of the buy price + $50 per upgraded installed
+     * */
     public int getSellPrice() {return (int) (buyPrice * 0.7) + 50 * upgrades.toArray().length;}
+
+    /**
+     * checker for whether the car is owned by the player
+     * @return boolean true or false
+     */
     public boolean isOwned() {return owned;}
+
+    /**
+     * getter for the cars' list of current upgrades
+     * @return ArrayList of current upgrades
+     */
     public ArrayList<String> getUpgrades() {return upgrades;}
 }

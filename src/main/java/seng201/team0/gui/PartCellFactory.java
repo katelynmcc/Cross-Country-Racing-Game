@@ -19,6 +19,11 @@ import seng201.team0.services.ShopService;
  * @author seng201 teaching team, with edits by Hannah
  */
 public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>> {
+    /**
+     * constructor of a ListCell put into a ListView
+     * @param param a listView to put the cell into
+     * @return a complete ListCell with an image and a title/description
+     */
     @Override
     public ListCell<Part> call(ListView<Part> param) {
         return new ListCell<>() {

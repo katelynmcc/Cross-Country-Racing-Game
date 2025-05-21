@@ -2,6 +2,9 @@ package seng201.team0.models;
 
 import java.util.Random;
 
+/**
+ * Route class
+ */
 public class Route {
     private String name;
     private static final String[] NAME = {"Smooth Sailing", "High's and Low's", "Tough Tracks", "Slip'n'Slide"};
