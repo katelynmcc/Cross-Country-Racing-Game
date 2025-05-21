@@ -280,4 +280,5 @@ public class RaceManager {
     public void setTotalPlacings(int i) {this.totalPlacings = i;}
     public int getTotalPlacing() {return totalPlace;}
     public int getTotalPlacings() {return totalPlacings;}
+    public void setSeasonLength(int i) {this.seasonLength = i;}
 }
