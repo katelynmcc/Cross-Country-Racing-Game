@@ -143,7 +143,7 @@ public class ResultsController extends ScreenController {
             timeLabel.setText(String.format("Time: %s out of %d:00 hours", playerTime, race.getDuration()));
         } else {
             placeLabel.setText("Placing: did not place");
-            timeLabel.setText(String.format("Time: race unfinished", playerTime, race.getDuration()));
+            timeLabel.setText(("Time: race unfinished"));
             infoLabel.setText(reasonFailed);
         }
         prizeLabel.setText(String.format("Prize: $%,d", prizeMoney));

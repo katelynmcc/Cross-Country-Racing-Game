@@ -30,7 +30,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /// the route the player is on
     private final Route route;
     ///  the car the player is racing with
-    private Car car;
+    private final Car car;
     /// the service that runs the race logic
     private final RaceService raceService;
     /// the number of fuel stops passed, is used to determine when the player has reached the final fuel stop
@@ -219,10 +219,8 @@ public class RaceController extends ScreenController implements RaceListener{
             detailLabel.setVisible(false);
             notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
             yesButton.setText("OK");
-            yesButton.setOnAction(event -> {
-                getRaceManager().onRaceComplete(race, route,
-                        "You forfeited this race because you couldn't afford to fix your car after it broke down.");
-            });
+            yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route,
+                    "You forfeited this race because you couldn't afford to fix your car after it broke down."));
         } else if (Objects.equals(cause, "fuel")) {
             notificationLabel.setText("You don't have enough money to refuel your car...");
             noButton.setVisible(false);
