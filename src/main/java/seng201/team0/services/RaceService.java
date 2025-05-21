@@ -18,25 +18,41 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class RaceService implements Runnable{
 
+    /// the race being raced
     private Race race;
+    /// the route being traversed - attributes affect random events
     private Route route;
+    /// the car being used in the race
     private Car car;
+    /// the ScreenController that will display changes reported in this class to the user
     private RaceController raceController;
+    /// the interface that defines the methods required of the listener
     private RaceListener listener;
-    //private Thread userThread;
+    /// the amount of time passed (in minutes) during the race, updates regularly
     private int timePassed;
+    ///  the distance progress achieve throughout the race, updates regularly
     private double distanceProgress;
+    ///  the fuel level throughout the race, gets updated regularly
     private double fuelLevel;
+    /// number of fuel stops passed throughout race
     int fStopNum;
+    /// whether car has broken down during the race or nt, is used to limit breakdowns to a maximum of once per race
     private boolean hasBrokenDown;
+    /// the number of breakdown chances granted throughout race, starts base 1, is used to spread chance across duration
     int numBreakChances = 1;
+    /// the number of stranded travellers chances granted throughout race, starts base 1, is used to spread chance across duration
     int numHitchChances = 1;
+    /// the number of weather event chances granted throughout race, starts base 1, is used to spread chance across duration
     int numWeatherChances = 1;
+    /// the users car speed after adjusting for the terrain and handling of their car
     int trueSpeed;
+    /// countdown latch to time the race with NPC RaceService
     private CountDownLatch readyLaunch;
+    /// countdown latch to time the race with NPC RaceService
     private CountDownLatch startLaunch;
+    /// the time the player took to complete the race, or 1 if the player did not complete the race
     private int finishTime;
-    private int loopControlNum = 0;
+    /// boolean value to allow avoidance of hard/impossible to test blocks of code
     private boolean test = false;
 
     /**
@@ -45,7 +61,8 @@ public class RaceService implements Runnable{
      * @param route Route being driven
      * @param car the players car
      */
-    public RaceService(Race race, Route route, Car car) {
+    public RaceService(RaceController raceController, Race race, Route route, Car car) {
+        this.raceController = raceController;
         this.race = race;
         this.route = route;
         this.car = car;
@@ -81,6 +98,7 @@ public class RaceService implements Runnable{
 
     /**
      * Runnable tasks, needed to communicate changes in a way that they can be passed to the JavaFX Thread
+     * Also used to pause and unpause the while loops to allow players time to make decisions
      */
     Runnable updateScreenState = () -> {
         listener.onDistanceUpdate(distanceProgress);
@@ -186,13 +204,13 @@ public class RaceService implements Runnable{
             addListener(this.raceController);
             int raceDuration = race.getDuration() * 60; ///converting the duration from hours to minutes
             trueSpeed = car.getSpeed() - ((4 - car.getHandlingIndex()) + route.getTerrain()) * (car.getSpeed() / 20);
-            //int i = 0;
+            int i = 0;
             /// alter car speed to be impacted by terrain & car handling --> notification on screen that they have to click OK to unpause
-            while (loopControlNum <= raceDuration && distanceProgress/route.getDistance() <= 1) {
+            while (i <= raceDuration && distanceProgress/route.getDistance() <= 1) {
                 /// checking if waiting on user choice to continue race progression e.g. fuel up
-                if (loopControlNum < 1  && trueSpeed != car.getSpeed()) {
+                if (i < 1  && trueSpeed != car.getSpeed()) {
                     Platform.runLater(() -> showStartMessage.run());
-                    loopControlNum += 1;
+                    i += 1;
                     continue;
                 }
                 if (isPaused.get()) {
@@ -269,7 +287,7 @@ public class RaceService implements Runnable{
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-                loopControlNum++;
+                i++;
             }
         }, "PlayerThread").start();
     }
@@ -303,24 +321,114 @@ public class RaceService implements Runnable{
         }
     }
 
-
+    /**
+     * getter for race being raced
+     * @return current race
+     */
     public Race getRace() {return race;}
+
+    /**
+     * getter for route being raced
+     * @return current route
+     */
     public Route getRoute() {return route;}
+
+    /**
+     * setter for car - used for testing
+     * @param testCar car being used to test raceService
+     */
     public void setCar(Car testCar) {this.car = testCar;}
+
+    /**
+     * getter for car being raced
+     * @return current race car
+     */
     public Car getCar() {return car;}
+
+    /**
+     * getter for current car fuel
+     * @return current fuel level
+     */
     public double getFuelLevel() {return fuelLevel;}
+
+    /**
+     * getter for distance progress in race
+     * @return current player distance progress
+     */
     public double getDistanceProgress() {return distanceProgress;}
+
+    /**
+     * getter for number of fuels stops passed (base 1)
+     * @return integer of stops passed
+     */
     public int getFStopNum() {return fStopNum;}
+
+    /**
+     * getter for CountDownLatch readyLaunch
+     * @return getReadyLaunch CountDownLatch
+     */
     public CountDownLatch getReadyLaunch() {return readyLaunch;}
+
+    /**
+     * getter for CountDownLatch getStartLaunch
+     * @return getStartLaunch CountDownLatch
+     */
     public CountDownLatch getStartLaunch() {return startLaunch;}
+
+    /**
+     * setter for test boolean to skips blocks of code that won't test
+     * @param test boolean trigger for test blocks
+     */
     public void setTest(boolean test) {this.test = test;}
+
+    /**
+     * checker for test boolean
+     * @return true or false
+     */
     public boolean isTest() {return test;}
+
+    /**
+     * setter for fuel level - used for testing
+     * @param i fuel level to test
+     */
     public void setFuelLevel(int i) {this.fuelLevel = i;}
+
+    /**
+     * setter for time passed - used for testing
+     * @param i time to test
+     */
     public void setTimePassed(int i) {this.timePassed = i;}
+
+    /**
+     * getter for time passed - used for testing
+     * @return time passed
+     */
     public int getTimePassed() {return timePassed;}
+    /**
+     * setter for distance progress - used for testing
+     * @param i distance to test
+     */
     public void setDistanceProgress(int i) {this.distanceProgress = i;}
+    /**
+     * setter for fuel stop number - used for testing
+     * @param i fuel stop number to test
+     */
     public void setFStopNum(int i) {this.fStopNum = i;}
+    /**
+     * setter for true speed - used for testing
+     * @param i speed to test
+     */
     public void setTrueSpeed(int i) {this.trueSpeed = i;}
+
+    /**
+     * getter for true speed - used for testing
+     * @return speed adjusted to route and car handling
+     */
     public int getTrueSpeed() {return trueSpeed;}
+
+    /**
+     * getter for whether a car has broken down during race - used for testing
+     * @return boolean true or false
+     */
     public boolean getHasBrokenDown() {return hasBrokenDown;}
 }

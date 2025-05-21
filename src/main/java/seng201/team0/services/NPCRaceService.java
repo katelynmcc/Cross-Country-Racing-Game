@@ -8,8 +8,16 @@ import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.CountDownLatch;
 
+
+/**
+ * NPCRaceService runs a version of the RaceService with the same logic, but decisions already made.
+ * Keeps track of NPC finish times
+ *
+ * @author Hannah and Katelyn
+ */
 public class NPCRaceService implements Runnable{
     private CountDownLatch finishLatch;
+    /// the race chosen to
     private final Race race;
     private final Route route;
     private Car car = new Car();
