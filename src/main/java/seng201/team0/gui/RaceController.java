@@ -30,7 +30,7 @@ public class RaceController extends ScreenController implements RaceListener{
     /// the route the player is on
     private final Route route;
     ///  the car the player is racing with
-    private final Car car;
+    private Car car;
     /// the service that runs the race logic
     private final RaceService raceService;
     /// the number of fuel stops passed, is used to determine when the player has reached the final fuel stop
@@ -76,7 +76,7 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     public RaceController(RaceManager raceManager, Race race, Route route, Car car) {
         super(raceManager);
-        this.raceService = new RaceService(race, route, car, this);
+        this.raceService = new RaceService(race, route, car);
         backgroundImage = race.getImageURL();
         this.race = race;
         this.route = route;
@@ -348,4 +348,6 @@ public class RaceController extends ScreenController implements RaceListener{
     protected String getTitle() {
         return "Race Screen";
     }
+
+
 }

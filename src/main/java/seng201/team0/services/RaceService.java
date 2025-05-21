@@ -37,20 +37,19 @@ public class RaceService implements Runnable{
     private CountDownLatch startLaunch;
     private int finishTime;
     private int loopControlNum = 0;
+    private boolean test = false;
 
     /**
      * The RaceService Constructor
      * @param race Race being driven
      * @param route Route being driven
      * @param car the players car
-     * @param raceController the RaceController that is listening for changes in race status
      */
-    public RaceService(Race race, Route route, Car car, RaceController raceController) {
+    public RaceService(Race race, Route route, Car car) {
         this.race = race;
         this.route = route;
         this.car = car;
         this.fuelLevel = car.getFuelEconomy();
-        this.raceController = raceController;
         distanceProgress = 0;
         fStopNum = 1;
         hasBrokenDown = false;
@@ -90,7 +89,6 @@ public class RaceService implements Runnable{
     };
 
     Runnable askForRefuel = () -> {
-        //pause thing
         isPaused.getAndSet(true);
         listener.askForRefuel(distanceProgress);
     };
@@ -130,11 +128,14 @@ public class RaceService implements Runnable{
             ShopService.setMoney(ShopService.getMoney() - 50);
             fuelLevel = car.getFuelEconomy();
             timePassed += 18;
+            if (!test) {
             listener.refueledCar();
             listener.onFuelChange(fuelLevel);
             listener.onTimePassed(timePassed);
+            }
         }
         isPaused.getAndSet(false);
+        setTest(false);
     }
 
     /**
@@ -143,14 +144,16 @@ public class RaceService implements Runnable{
      */
     public void fixCar() {
         if (ShopService.getMoney() < 500) {
-            System.out.println("not enough money to fix car");
             listener.insufficientFunds("break");
         } else {
             ShopService.setMoney(ShopService.getMoney() - 500);
-            listener.fixedCar();
+            if (!test) {
+                listener.fixedCar();
+            }
             car.setBroken(false);
         }
         isPaused.getAndSet(false);
+        setTest(false);
     }
 
     /**
@@ -290,4 +293,25 @@ public class RaceService implements Runnable{
             Thread.currentThread().interrupt();
         }
     }
+
+
+    public Race getRace() {return race;}
+    public Route getRoute() {return route;}
+    public void setCar(Car testCar) {this.car = testCar;}
+    public Car getCar() {return car;}
+    public double getFuelLevel() {return fuelLevel;}
+    public double getDistanceProgress() {return distanceProgress;}
+    public int getFStopNum() {return fStopNum;}
+    public CountDownLatch getReadyLaunch() {return readyLaunch;}
+    public CountDownLatch getStartLaunch() {return startLaunch;}
+    public void setTest(boolean test) {this.test = test;}
+    public boolean isTest() {return test;}
+    public void setFuelLevel(int i) {this.fuelLevel = i;}
+    public void setTimePassed(int i) {this.timePassed = i;}
+    public int getTimePassed() {return timePassed;}
+    public void setDistanceProgress(int i) {this.distanceProgress = i;}
+    public void setFStopNum(int i) {this.fStopNum = i;}
+    public void setTrueSpeed(int i) {this.trueSpeed = i;}
+    public int getTrueSpeed() {return trueSpeed;}
+    public boolean getHasBrokenDown() {return hasBrokenDown;}
 }
