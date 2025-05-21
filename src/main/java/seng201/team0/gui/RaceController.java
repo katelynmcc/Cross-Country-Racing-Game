@@ -146,9 +146,7 @@ public class RaceController extends ScreenController implements RaceListener{
         }
         detailLabel.setText("Fuel up [ Cost: $50\tTime: 18 minutes ]");
         yesButton.setText("Fill me up!");
-        yesButton.setOnAction(event -> {
-            getRaceService().refuel();
-        });
+        yesButton.setOnAction(event -> getRaceService().refuel());
         noButton.setText("No thanks");
         noButton.setOnAction(event -> {
             getRaceService().noAction();
@@ -197,9 +195,7 @@ public class RaceController extends ScreenController implements RaceListener{
             getRaceService().noAction();
             getRaceManager().onRaceComplete(race, route, "You forfeited this race because you chose not to fix your car after it broke down.");});
         yesButton.setText("Fix my car");
-        yesButton.setOnAction(event -> {
-            getRaceService().fixCar();
-        });
+        yesButton.setOnAction(event -> getRaceService().fixCar());
     }
 
     /**
