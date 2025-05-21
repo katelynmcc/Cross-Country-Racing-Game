@@ -99,10 +99,10 @@ public class RaceManager {
                 new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
-        navigator.launchCarSetupScreen(this);
         ShopService.setAllCars(defaultCars);
         ShopService.setAllParts(defaultParts);
         ShopService.initialize();
+        navigator.launchCarSetupScreen(this);
     }
 
     public void onCarSetupComplete(List<Car> cars) {
@@ -130,7 +130,6 @@ public class RaceManager {
 
     public void onReturnToMainRequested() {
         navigator.launchMainScreen(this);
-        //
     }
 
     public void startRace(Race race, Route route) {
@@ -193,7 +192,15 @@ public class RaceManager {
             totalPlace += placing;
             totalPlacings += 1;
         }
-        if (racesEntered == seasonLength) {
+        int numWorkingCars = 0;
+
+        for (Car car : ShopService.getOwnedCars()) {
+            if (!car.getBroken()) {
+                numWorkingCars++;
+            }
+            System.out.println(numWorkingCars);
+        }
+        if (racesEntered == seasonLength || (numWorkingCars < 1 && ShopService.getMoney() < 500)) {
             onGameComplete();
         } else {
             navigator.launchMainScreen(this);
@@ -244,7 +251,11 @@ public class RaceManager {
     }
 
     public int getAveragePlacing() {
-        return totalPlace / totalPlacings;
+        if (totalPlacings > 0) {
+            return totalPlace / totalPlacings;
+        } else {
+            return 0;
+        }
     }
     public List<Part> getDefaultParts() {
         return defaultParts;
