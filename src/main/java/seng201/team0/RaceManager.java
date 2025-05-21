@@ -28,25 +28,35 @@ import static java.util.Collections.shuffle;
  * @author Hannah
  */
 public class RaceManager {
+    /** variables that store the name of the user, the season length, the races entered and the chosen race car*/
     private String name;
-    private int totalPrizeMoney;
     private int seasonLength;
     private int racesEntered;
-    private final List<Car> defaultCars = new ArrayList<>();
-    private final List<Part> defaultParts = new ArrayList<>();
-    private ScreenNavigator navigator;
-    private final List<Race> defaultRaces = new ArrayList<>();
     private Car raceCar;
+    /** finishTimes stores the finish times of each of the Cars. NPCNames is a list of the default NPC names.
+     * default cars, parts, and races are used to set the default cars, parts, and races*/
     private final Map<Integer, Integer> finishTimes = new ConcurrentHashMap<>();
     private final List<String> NPCNames = new ArrayList<>();
+    private final List<Car> defaultCars = new ArrayList<>();
+    private final List<Part> defaultParts = new ArrayList<>();
+    private final List<Race> defaultRaces = new ArrayList<>();
+    /** creates a new instance of ScreenNavigator*/
+    private ScreenNavigator navigator;
+    /** keeps track of the total prize money, place, placings and number of working cars*/
+    private int totalPrizeMoney;
     private int totalPlace;
     private int totalPlacings;
-    private boolean test = false;
     private int numWorkingCars;
+    /** boolean used for testing to avoid listeners*/
+    private boolean test = false;
+
 
 
     /**
-     * Creates a new RaceManager, with default cars, parts, and races always present.
+     * Creates a new RaceManager
+     * sets the default NPC names
+     * sets the money to 10000
+     * calls screen navigator to launch the welcome screen
      * @param navigator the navigator class that will assist the race manager with launching screens through game
      */
     public RaceManager(ScreenNavigator navigator) {
@@ -63,18 +73,23 @@ public class RaceManager {
                 "Hank May", "Adriana Tucker", "Ivan Hugh", "Zachary Hampton", "Hank Hopkins",
                 "Gabriela Gross", "Quinn Reese", "Rosemary Lynch", "Zane Barron", "Anya Waters",
                 "Maximilian Giles"));
-        //need to create a default list of parts, cars, and races.
         navigator.launchWelcomeScreen(this);
     }
-
-    public RaceManager() {
-    }
-
+    /** creates an instance of raceManager without screenNavigator to use for testing*/
+    public RaceManager() {}
+    /**calls screenNavigator to launch the setup screen*/
     public void onGameStart() {
         navigator.launchSetupScreen(this);
     }
 
     /**
+     * onUserSetupComplete() takes the user's input and sets values
+     * sets name to the user's chosen name
+     * sets the season length
+     * sets the races entered to 0 by default
+     * creates lists of default cars and parts
+     * calls ShopService to set up the all parts and cars lists, and the unowned cars and parts lists.
+     * if not being used for testing it calls screenNavigator to launch the car setup screen
      * image urls:
      * <a href="https://creazilla.com/media/clipart/39901/porsche-918-spyder-concept-car">...</a>
      * <a href="https://creazilla.com/media/clipart/16793/jeep">...</a>
@@ -109,20 +124,24 @@ public class RaceManager {
         }
         setTest(false);
     }
-
+    /** sets the race car to the first car in the owned cars list.
+     * calls ScreenNavigator to launch the main screen
+     * @param cars - a list of cars*/
     public void onCarSetupComplete(List<Car> cars) {
         raceCar = cars.getFirst();
         navigator.launchMainScreen(this);
     }
-
+    /** calls screenNavigator to launch the garage screen*/
     public void openGarage() {
         navigator.launchGarageScreen(this);
     }
-
+    /** calls screenNavigator to launch the shop screen*/
     public void openShop() {
         navigator.launchShopScreen(this);
     }
-
+    /** clears the default races list and adds new default races
+     * if not being used for testing, calls ScreenNavigator to launch the setup screen
+     * sets test to false*/
     public void setupRace() {
         this.defaultRaces.clear();
         this.defaultRaces.addAll(List.of(new Race("Sahara Desert", 14, "/images/desert_road.png"),
@@ -135,11 +154,21 @@ public class RaceManager {
         }
         setTest(false);
     }
-
+    /**calls ScreenNavigator to launch the main screen*/
     public void onReturnToMainRequested() {
         navigator.launchMainScreen(this);
     }
-
+    /** starts the race
+     * sets entries to the number of entries for the chosen race
+     * creates threads for each of the NPC entries and a thread for the player
+     * waits for all the cars to signal that they are ready
+     * starts the race
+     * waits for all cars to signal that they have finished
+     * takes the finish times of each car and puts them into finish times
+     * each NPC is assigned a random name
+     * @param race - selected race
+     * @param route - selected route
+     * */
     public void startRace(Race race, Route route) {
         int entries = race.getEntries();
         CountDownLatch readyLaunch = new CountDownLatch(entries + 1);
@@ -150,19 +179,16 @@ public class RaceManager {
 
         pause.setOnFinished(event -> new Thread(() -> {
             int playerTime;
-            new Thread(new RaceService(readyLaunch, startLaunch/*, userFinished)*/)).start();
+            new Thread(new RaceService(readyLaunch, startLaunch)).start();
             for(int i = 1; i <= entries; i++) {
                 new Thread(new NPCRaceService(i, readyLaunch, startLaunch, race, route, finishTimes, finishLatch)).start();
             }
             try {
                 readyLaunch.await();
-                System.out.println("All cars ready. start race");
                 startLaunch.countDown();
                 Platform.runLater(() -> controller.getRaceService().startRace());
                 try {
                     finishLatch.await();
-                   // userFinished.await();
-                    System.out.println("All cars have finished, finishLatch.await() fulfilled");
                     playerTime = controller.getRaceService().getFinishTime();
                     int i = 1;
                     while (i > playerTime) {
@@ -179,18 +205,30 @@ public class RaceManager {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            System.out.println("Player time: " + formatTime(playerTime));
             shuffle(NPCNames);
             finishTimes.put(0, playerTime);
         }).start());
         pause.play();
-      //start race from here
     }
-
+    /**
+     * calls the ScreenNavigator to launch the results screen
+     * @param route - selected route
+     * @param race - selected race
+     * @param reasonFailed - the reason why the player failed the race or "" if the player did not fail the race*/
     public void onRaceComplete(Race race, Route route, String reasonFailed) {
         navigator.launchResultsScreen(this, race, route, finishTimes, reasonFailed);
     }
-
+    /**
+     * adds the prizeMoney to the players money
+     * updates the total prize money
+     * resets the finish times
+     * adds 1 to the races entered counter
+     * if the player places higher than 0 (the player places), the place is added to the total place and total placings goes up 1
+     * the number of working cars is set to be reflective of the amount of cars that the player owns that are not broken
+     * if the player has completed the season, or they have no working cars and less than $500, calls the ScreenNavigator to launch the end screen
+     * else calls the screenNavigator to launch the main screen. given that test is false
+     * @param placing - the place that the player came
+     * @param prizeMoney - the prize money that the race is worth*/
     public void onResultsRead(int prizeMoney, int placing) {
         ShopService.setMoney(ShopService.getMoney() + prizeMoney);
         updateTotalPrizeMoney(prizeMoney);
@@ -206,7 +244,6 @@ public class RaceManager {
             if (!car.getBroken()) {
                 numWorkingCars++;
             }
-            System.out.println(numWorkingCars);
         }
         if (racesEntered == seasonLength || (numWorkingCars < 1 && ShopService.getMoney() < 500)) {
             onGameComplete();
@@ -216,11 +253,11 @@ public class RaceManager {
             setTest(false);
         }
     }
-
+    /**calls the screenNavigator to launch the end screen*/
     public void onGameComplete() {
         navigator.launchEndScreen(this);
     }
-
+    /** exits the game*/
     public void onQuitRequested() {
         System.exit(0);
     }
@@ -279,7 +316,6 @@ public class RaceManager {
     public void setTotalPlacing(int i) {this.totalPlace = i;}
     public void setTotalPlacings(int i) {this.totalPlacings = i;}
     public int getTotalPlacing() {return totalPlace;}
-    public int getTotalPlacings() {return totalPlacings;}
     public void setSeasonLength(int i) {this.seasonLength = i;}
     public void setRacesEntered(int i) {this.racesEntered = i;}
 }
