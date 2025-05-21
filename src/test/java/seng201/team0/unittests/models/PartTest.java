@@ -9,8 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PartTest {
     private Part testPart;
-    private String testDescription;
-    private int money;
 
     @BeforeEach
     public void setupTest() {
@@ -53,24 +51,24 @@ public class PartTest {
     @Test
     public void testSetDescription() {
         testPart.setDescription("Turbo Boost");
-        testDescription =  String.format("The %s is a part that will improve your cars' top speed " +
+        String testDescription1 = String.format("The %s is a part that will improve your cars' top speed " +
                 "by %s kilometres an hour.", testPart.getName(), testPart.getImprovingValue());
-        assertEquals(testDescription, testPart.getDescription());
+        assertEquals(testDescription1, testPart.getDescription());
 
         testPart.setDescription("Suspension");
-        testDescription = String.format("The %s is a part that will improve your cars' reliability by a " +
+        String testDescription2 = String.format("The %s is a part that will improve your cars' reliability by a " +
                 "small amount, resulting in a reduced risk of breaking down", testPart.getName());
-        assertEquals(testDescription, testPart.getDescription());
+        assertEquals(testDescription2, testPart.getDescription());
 
         testPart.setDescription("Tires");
-        testDescription = String.format("The %s are parts that will improve your cars' handling by a noticeable " +
+        String testDescription3 = String.format("The %s are parts that will improve your cars' handling by a noticeable " +
                 "amount, making it easier to steer with accuracy", testPart.getName());
-        assertEquals(testDescription, testPart.getDescription());
+        assertEquals(testDescription3, testPart.getDescription());
 
         testPart.setDescription("Fuel Tank");
-        testDescription = String.format("The %s is a part that will improve your cars' travel-able distance " +
+        String testDescription4 = String.format("The %s is a part that will improve your cars' travel-able distance " +
                 "by %s kilometres.", testPart.getName(), testPart.getImprovingValue());
-        assertEquals(testDescription, testPart.getDescription());
+        assertEquals(testDescription4, testPart.getDescription());
     }
 
     @Test

@@ -17,7 +17,6 @@ public class CarServiceTest {
     private UpgradesService testUpgradesService;
     private Car testCar;
     private int price;
-    private Part testTires;
 
     @BeforeEach
     public void setupTest() {
@@ -101,7 +100,7 @@ public class CarServiceTest {
     public void testHandlingAssignmentEasy() {
         Difficulty.setDifficulty(0);
         testCar = new Car("TestCar", "/images/toyota.png");
-        testTires = new Part("Tires", "handling", 1, "/images/tire.png");
+        Part testTires = new Part("Tires", "handling", 1, "/images/tire.png");
         String handling = testCar.getHandling();
         assertTrue(Objects.equals(handling, "Excellent") || Objects.equals(handling, "Great"));
         if (handling.equals("Excellent")) {

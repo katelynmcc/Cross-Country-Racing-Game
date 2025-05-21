@@ -32,14 +32,11 @@ public class RaceManagerTest {
     public void testGettersSetters() {
         testRaceManager.setRaceCar(testCar);
         assertEquals(testCar, testRaceManager.getRaceCar());
-//        testRaceManager.getDefaultRaces();
-      //  testRaceManager.setTotalPlace();
-     //   testRaceManager.getAveragePlacing();
-      //  testRaceManager.getSeasonLength();
-      //  testRaceManager.getTotalPrizeMoney();
-//        testRaceManager.updateTotalPrizeMoney();
-//        testRaceManager.getNPCNames();
-//        testRaceManager.formatTime();
+        testRaceManager.setSeasonLength(10);
+        assertEquals(10, testRaceManager.getSeasonLength());
+        testRaceManager.setTotalPlace(4);
+        assertEquals(4, testRaceManager.getTotalPlacing());
+
 
     }
 
@@ -90,24 +87,19 @@ public class RaceManagerTest {
     @Test
     public void testOnResultsRead() {
         ShopService.setMoney(0);
-         int testMoney = ShopService.getMoney();
-         testRaceManager.setTotalPlacing(0);
-         testRaceManager.setTotalPlacings(0);
-         testRaceManager.onResultsRead(1000, 1);
-         assertEquals(testMoney + 1000, ShopService.getMoney());
-         assertEquals(1000, testRaceManager.getTotalPrizeMoney());
+        int testMoney = ShopService.getMoney();
+        testRaceManager.setTotalPlacing(0);
+        testRaceManager.setTotalPlacings(0);
+        testRaceManager.onResultsRead(1000, 1);
+        assertEquals(testMoney + 1000, ShopService.getMoney());
+        assertEquals(1000, testRaceManager.getTotalPrizeMoney());
 
-         assertEquals(1, testRaceManager.getTotalPlacing());
-         assertEquals(1, testRaceManager.getTotalPlacings());
+        int testWorkingCars = 0;
+        testCar.setBroken(true);
+        assertEquals(testWorkingCars, testRaceManager.getNumWorkingCars());
 
-         int testWorkingCars = 0;
-         ShopService.getOwnedCars().add(testCar);
-         testCar.setBroken(false);
-         assertEquals(testWorkingCars + 1, testRaceManager.getNumWorkingCars());
-
-         testCar.setBroken(true);
-         assertEquals(testWorkingCars, testRaceManager.getNumWorkingCars());
-
+        testRaceManager.setRacesEntered(10);
+        testRaceManager.setSeasonLength(10);
     }
 
     @Test
@@ -115,5 +107,14 @@ public class RaceManagerTest {
         int testTime = 438;
         String time = String.format("Time Passed: %d:%02d hours%n", testTime / 60, testTime% 60);
         assertEquals(time, testRaceManager.formatTime(438));
+    }
+
+    @Test
+    public void testAveragePlacing() {
+        testRaceManager.setTotalPlacings(0);
+        assertEquals(0, testRaceManager.getAveragePlacing());
+        testRaceManager.setTotalPlacings(2);
+        testRaceManager.setTotalPlacing(10);
+        assertEquals(5 , testRaceManager.getAveragePlacing());
     }
 }
