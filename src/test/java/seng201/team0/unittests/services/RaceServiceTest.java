@@ -4,13 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.Car;
 import seng201.team0.models.Race;
-import seng201.team0.models.RaceListener;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
-import javafx.application.Platform;
-
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,7 +14,6 @@ public class RaceServiceTest {
     private RaceService testRaceService;
     private Race testRace;
     private Car testCar;
-    private Map<Integer, Integer> testFinishTimes;
     private CountDownLatch testReadyLaunch;
     private CountDownLatch testStartLaunch;
 
