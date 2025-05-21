@@ -70,7 +70,7 @@ public class ShopController extends ScreenController {
 
     /** keeps track of the player's money */
     private int money;
-    private final List<Car> checkACarIsOwned = new ArrayList<Car>();
+    private final List<Car> checkACarIsOwned = new ArrayList<>();
 
     /**
      * Constructs the controller and links it with the race manager.
@@ -265,7 +265,6 @@ public class ShopController extends ScreenController {
      * @author Katelyn
      */
     public void onSellClicked() {
-        int money = ShopService.getMoney();
         checkACarIsOwned.addAll(ShopService.getOwnedCars()); // checks that selling a car will not result in no cars being owned
         checkACarIsOwned.remove(selectedCar);
         if (selectedCar != null && selectedCar.isOwned()) {
