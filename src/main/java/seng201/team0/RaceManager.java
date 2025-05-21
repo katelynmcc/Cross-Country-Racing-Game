@@ -262,13 +262,15 @@ public class RaceManager {
         System.exit(0);
     }
     /** formats the time correctly
-     * @return String of the formatted time*/
+     * @return String of the formatted time
+     * @param time - the time that will be formatted*/
     public String formatTime(int time) {
         return String.format("Time Passed: %d:%02d hours%n", time / 60, time% 60);
     }
 
 
-    /** calculates the average placing*/
+    /** calculates the average placing
+     * @return the average placing*/
     public int getAveragePlacing() {
         if (totalPlacings > 0) {
             return totalPlace / totalPlacings;
@@ -276,25 +278,61 @@ public class RaceManager {
             return 0;
         }
     }
-    /**gets default lists*/
+    /**gets default lists of NPC names
+     * @return NPCNames - a list of NPC names*/
     public List<String> getNPCNames() {return NPCNames;}
+    /**gets default lists of parts
+     * @return defaultParts - a list of default parts*/
     public List<Part> getDefaultParts() {return defaultParts;}
+    /**gets default lists of races
+     * @return defaultRaces - a list of default races*/
     public List<Race> getDefaultRaces() { return defaultRaces; }
+    /**gets default lists of cars
+     * @return defaultCars- a list of default cars*/
     public List<Car> getDefaultCars() { return defaultCars;}
-    /** gets and sets various variables such as the players name, the prize money etc.*/
+    /** getter for name
+     * @return name - the name of the player*/
     public String getName() {return name;}
+    /** updates the prize money
+     * @param prizeMoney - the prize money for the race*/
     public void updateTotalPrizeMoney(int prizeMoney) {this.totalPrizeMoney += prizeMoney;}
+    /** getter for total prize money
+     * @return totalPrizeMoney - the total prize money*/
     public int getTotalPrizeMoney() {return totalPrizeMoney;}
+    /** getter for race car
+     * @return raceCar - the race car*/
     public Car getRaceCar() {return raceCar;}
+    /** setter for race car
+     * @param raceCar - the race car*/
     public void setRaceCar(Car raceCar) {this.raceCar = raceCar;}
+    /** getter for season length
+     * @return seasonLength - the season length*/
     public int getSeasonLength() {return seasonLength;}
+    /** getter for races entered
+     * @return racedEntered - the races entered*/
     public int getRacesEntered() {return racesEntered;}
+    /** setter test
+     * @param t - the boolean value of test*/
     public void setTest(boolean t) {test = t;}
+    /** setter for total place
+     * @param place - the place of the car*/
     public void setTotalPlace(int place) {this.totalPlace += place;}
+    /** getter for number of working cars
+     * @return numWorkingCars - the number of working cars*/
     public int getNumWorkingCars() {return numWorkingCars;}
-    public void setTotalPlacing(int i) {this.totalPlace = i;}
-    public void setTotalPlacings(int i) {this.totalPlacings = i;}
+    /** setter for total placing
+     * @param totalPlacing - the place of the car*/
+    public void setTotalPlacing(int totalPlacing) {this.totalPlace = totalPlacing;}
+    /** setter for total placings
+     * @param totalPlacings - the total placings of the car*/
+    public void setTotalPlacings(int totalPlacings) {this.totalPlacings = totalPlacings;}
+    /** getter for total placing
+     * @return totalPlacing - the total placing*/
     public int getTotalPlacing() {return totalPlace;}
-    public void setSeasonLength(int i) {this.seasonLength = i;}
-    public void setRacesEntered(int i) {this.racesEntered = i;}
+    /** setter for seasonLength
+     * @param seasonLength - the length of the season*/
+    public void setSeasonLength(int seasonLength) {this.seasonLength = seasonLength;}
+    /** setter for number of races entered
+     * @param racesEntered - the number of races entered*/
+    public void setRacesEntered(int racesEntered) {this.racesEntered = racesEntered;}
 }
