@@ -51,7 +51,7 @@ public class GarageController extends ScreenController {
     @FXML
     private Button upgradeCar;
     @FXML
-    private Button RaceWithCar;
+    private Button raceWithCar;
     @FXML
     private Button raceCarButton;
     @FXML
@@ -158,11 +158,11 @@ public class GarageController extends ScreenController {
         upgradesLabel.setText(String.format("Upgrades installed: %s", car.getUpgrades()));
         statusLabel.setText(String.format("Status: %s", car.getBroken() ? "Broken" : "Functional"));
         if (selectedCar.getBroken()) {
-            RaceWithCar.setText("Repair? [$500]");
-            RaceWithCar.setOnAction(event -> onRepairRequested(car));
+            raceWithCar.setText("Repair? [$500]");
+            raceWithCar.setOnAction(event -> onRepairRequested(car));
         } else {
-            RaceWithCar.setText("Race with this car");
-            RaceWithCar.setOnAction(event -> {onRaceWithCarClicked();});
+            raceWithCar.setText("Race with this car");
+            raceWithCar.setOnAction(event -> {onRaceWithCarClicked();});
         }
     }
 
@@ -227,7 +227,7 @@ public class GarageController extends ScreenController {
      */
     private void onRepairRequested(Car car) {
         if (ShopService.getMoney() < 500) {
-            RaceWithCar.setStyle("-fx-background-color: indianred;");
+            raceWithCar.setStyle("-fx-background-color: indianred;");
             upgradesLabel.setText("insufficient funds!");
         } else {
             ShopService.setMoney(ShopService.getMoney() - 500);
@@ -342,7 +342,7 @@ public class GarageController extends ScreenController {
      * @author Katelyn
      */
     public void onUpgradeCarClicked() {
-        if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) { // move to car or upgradesService
+        if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) {
             upgradesService.upgrade(selectedCar, selectedPart);
             if (upgradesService.getUpgraded()) {
                 updatePartOwnedLabels();
