@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class RaceManagerTest {
     private RaceManager testRaceManager;
-    private Car testcar;
+    private Car testCar;
     private final List<Car> testDefaultCars = new ArrayList<>();
     private final List<Part> testDefaultParts = new ArrayList<>();
     private final List<Race> testDefaultRaces = new ArrayList<>();
@@ -23,14 +23,15 @@ public class RaceManagerTest {
     @BeforeEach
     public void setupTest() {
         testRaceManager = new RaceManager();
-        testcar =  new Car("Mazda Miata", "/images/mazda.png");
+        testCar =  new Car("Mazda Miata", "/images/mazda.png");
         testRaceManager.setTest(true);
+        testRaceManager.setRaceCar(testCar);
     }
 
     @Test
     public void testGettersSetters() {
-        testRaceManager.setRaceCar(testcar);
-        assertEquals(testcar, testRaceManager.getRaceCar());
+        testRaceManager.setRaceCar(testCar);
+        assertEquals(testCar, testRaceManager.getRaceCar());
 //        testRaceManager.getDefaultRaces();
       //  testRaceManager.setTotalPlace();
      //   testRaceManager.getAveragePlacing();
@@ -88,11 +89,25 @@ public class RaceManagerTest {
 
     @Test
     public void testOnResultsRead() {
+        ShopService.setMoney(0);
          int testMoney = ShopService.getMoney();
-         int prevPrizeMoney = 500;
+         testRaceManager.setTotalPlacing(0);
+         testRaceManager.setTotalPlacings(0);
          testRaceManager.onResultsRead(1000, 1);
          assertEquals(testMoney + 1000, ShopService.getMoney());
-         assertEquals(1500, testRaceManager.getTotalPrizeMoney());
+         assertEquals(1000, testRaceManager.getTotalPrizeMoney());
+
+         assertEquals(1, testRaceManager.getTotalPlacing());
+         assertEquals(1, testRaceManager.getTotalPlacings());
+
+         int testWorkingCars = 0;
+         ShopService.getOwnedCars().add(testCar);
+         testCar.setBroken(false);
+         assertEquals(testWorkingCars + 1, testRaceManager.getNumWorkingCars());
+
+         testCar.setBroken(true);
+         assertEquals(testWorkingCars, testRaceManager.getNumWorkingCars());
+
     }
 
     @Test

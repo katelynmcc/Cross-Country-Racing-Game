@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CarTest {
     private Car testCar;
-    private int money;
 
     @BeforeEach
     public void setupTest() {
@@ -38,7 +37,7 @@ public class CarTest {
     }
     @Test
     public void testSell() {
-        money = ShopService.getMoney();
+        int money = ShopService.getMoney();
         testCar.sell();
         assertEquals(money + testCar.getSellPrice(), ShopService.getMoney());
         assertTrue(ShopService.getUnownedCars().contains(testCar));
@@ -67,7 +66,6 @@ public class CarTest {
     public void getReliabilityStringTest() {
         testCar.setReliabilityForString(5);
         assertEquals("Poor", testCar.getReliabilityString());
-        System.out.println(testCar.getReliabilityString());
 
         testCar.setReliabilityForString(4);
         assertEquals("Okay", testCar.getReliabilityString());
@@ -83,5 +81,13 @@ public class CarTest {
 
         testCar.setReliabilityForString(0);
         assertEquals("Unknown", testCar.getReliabilityString());
+    }
+
+    @Test
+    public void testGetBroken() {
+        testCar.setBroken(true);
+        assertTrue(testCar.getBroken());
+        testCar.setBroken(false);
+        assertFalse(testCar.getBroken());
     }
 }

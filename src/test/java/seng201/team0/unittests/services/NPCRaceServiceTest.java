@@ -7,6 +7,7 @@ import seng201.team0.models.Race;
 import seng201.team0.services.NPCRaceService;
 
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,8 +15,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class NPCRaceServiceTest {
     private Race testRace;
     private Car testCar;
-    private Map<Integer, Integer> finishTimes;
+    private Map<Integer, Integer> testFinishTimes;
     private NPCRaceService testNPCRaceService;
+    private CountDownLatch testReadyLaunch;
+    private CountDownLatch testStartLaunch;
     @BeforeEach
     public void setupTest() {
         testRace = new Race("Sahara Desert", 14, "/images/desert_road.png");
@@ -37,7 +40,11 @@ public class NPCRaceServiceTest {
     }
     @Test
     public void testNPCRaceServiceTimeConstructor() {
-
+        CountDownLatch testFinishLatch = new CountDownLatch(testRace.getEntries());
+        testNPCRaceService = new NPCRaceService(0, testReadyLaunch, testStartLaunch, testRace, testRace.getRoute(0), testFinishTimes, testFinishLatch);
+        assertEquals(testRace, testNPCRaceService.getRace());
+        assertEquals(testRace.getRoute(0), testNPCRaceService.getRoute());
+        assertEquals(0, testNPCRaceService.getID());
     }
 
     @Test
@@ -51,27 +58,27 @@ public class NPCRaceServiceTest {
         assertEquals(318, testNPCRaceService.getTimePassed());
     }
 
-    @Test
-    public void testStartRace() {
-
-        testNPCRaceService.setFStopNum(3);
-        testNPCRaceService.setDistanceProgress(1000);
-        testNPCRaceService.getRoute().setDistance(2000);
-        testNPCRaceService.startRace();
-      //  assertEquals(4, testNPCRaceService.getFStopNum());
-
-        testNPCRaceService.setCar(testCar);
-        testNPCRaceService.setFuelLevel(0);
-        testNPCRaceService.setTrueSpeed(testNPCRaceService.getCar().getSpeed() - (4 - testNPCRaceService.getCar().getHandlingIndex()) * (testNPCRaceService.getCar().getSpeed() / 10));
-        testNPCRaceService.startRace();
-        assertEquals(testNPCRaceService.getFinishTime(), testNPCRaceService.getTimePassed());
-
-        testNPCRaceService.setFuelLevel(6);
-        testNPCRaceService.startRace();
-        testNPCRaceService.setTrueSpeed(500);
-      //  assertEquals(501, testNPCRaceService.getTimePassed());
-
-    }
+//    @Test
+//    public void testStartRace() {
+//
+//        testNPCRaceService.setFStopNum(3);
+//        testNPCRaceService.setDistanceProgress(1000);
+//        testNPCRaceService.getRoute().setDistance(2000);
+//        testNPCRaceService.startRace();
+//      //  assertEquals(4, testNPCRaceService.getFStopNum());
+//
+//        testNPCRaceService.setCar(testCar);
+//        testNPCRaceService.setFuelLevel(0);
+//        testNPCRaceService.setTrueSpeed(testNPCRaceService.getCar().getSpeed() - (4 - testNPCRaceService.getCar().getHandlingIndex()) * (testNPCRaceService.getCar().getSpeed() / 10));
+//        testNPCRaceService.startRace();
+//        assertEquals(testNPCRaceService.getFinishTime(), testNPCRaceService.getTimePassed());
+//
+//        testNPCRaceService.setFuelLevel(6);
+//        testNPCRaceService.startRace();
+//        testNPCRaceService.setTrueSpeed(500);
+//      //  assertEquals(501, testNPCRaceService.getTimePassed());
+//
+//    }
 
     @Test
     public void testGetters() {

@@ -103,6 +103,7 @@ public class GarageController extends ScreenController {
      * sets the non-selected car buttons to have a default background colour
      *
      * @param carIndex - the index of the car that is clicked
+     * @author Katelyn
      */
     public void onCarButtonClicked(int carIndex) { /*tut 2 */
         selectedCar = ShopService.getOwnedCars().get(carIndex);
@@ -122,6 +123,7 @@ public class GarageController extends ScreenController {
      * sets the background colour of the selected part button to pink for better visibility
      * sets the non-selected part buttons to have a default background colour
      * @param partIndex - the index of the part that is clicked
+     * @author Katelyn
      */
     public void onPartButtonClicked(int partIndex) {
         selectedPart = ShopService.getAllParts().get(partIndex);
@@ -196,6 +198,7 @@ public class GarageController extends ScreenController {
      * calls updatePartButtons() to display the parts in the garage
      * sets the selected race car to be the first car that was purchased by default
      * calls onCarButtonClicked() with an index of 0 to update the screen with the selected car as the first owned car
+     * @author Katelyn
      */
     public void initialize() {
         backButton.setOnAction(event -> onBackClicked());
@@ -333,7 +336,7 @@ public class GarageController extends ScreenController {
      * else if upgrade returns a false value and a true handling error, the upgradesLabel's text is set to "Car already has max handling"
      * else the upgradesLabel's text is set to inform the user that the car feature that they are attempting to upgrade is already at it's max value
      * if the selected car is null or the ownedParts list does not contain any of the selected part, the upgradesLabel's text is set to "You don't own any of this part"
-     *
+     * @author Katelyn
      */
     public void onUpgradeCarClicked() {
         if (selectedCar != null && ShopService.getOwnedParts().contains(selectedPart)) { // move to car or upgradesService
@@ -365,6 +368,7 @@ public class GarageController extends ScreenController {
      * uses an image view  and a vbox to display the race car's image on the raceCarButton
      *
      * @param car - selected car
+     * @author Katelyn
      */
     public void setSelectedRaceCar(Car car){
         ImageView imageView = new ImageView(car.getImage());

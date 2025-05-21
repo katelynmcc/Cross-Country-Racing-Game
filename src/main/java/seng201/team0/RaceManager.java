@@ -42,6 +42,7 @@ public class RaceManager {
     private int totalPlace;
     private int totalPlacings;
     private boolean test = false;
+    private int numWorkingCars;
 
 
     /**
@@ -100,7 +101,6 @@ public class RaceManager {
                 new Part("Fuel Tank", "fuel economy", 100, "/images/fuel.png"),
                 new Part("Turbo Boost", "top speed", 60, "/images/turbo.png"),
                 new Part("Tires", "handling", 1, "/images/tire.png")));
-        navigator.launchCarSetupScreen(this);
         ShopService.setAllCars(defaultCars);
         ShopService.setAllParts(defaultParts);
         ShopService.initialize();
@@ -200,7 +200,7 @@ public class RaceManager {
             totalPlace += placing;
             totalPlacings += 1;
         }
-        int numWorkingCars = 0;
+        numWorkingCars = 0;
 
         for (Car car : ShopService.getOwnedCars()) {
             if (!car.getBroken()) {
@@ -275,4 +275,9 @@ public class RaceManager {
     public List<Car> getDefaultCars() { return defaultCars;}
     public void setTest(boolean t) {test = t;}
     public void setTotalPlace(int place) {this.totalPlace += place;}
+    public int getNumWorkingCars() {return numWorkingCars;}
+    public void setTotalPlacing(int i) {this.totalPlace = i;}
+    public void setTotalPlacings(int i) {this.totalPlacings = i;}
+    public int getTotalPlacing() {return totalPlace;}
+    public int getTotalPlacings() {return totalPlacings;}
 }

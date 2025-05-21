@@ -125,6 +125,7 @@ public class NPCRaceService implements Runnable{
     public void setTimePassed(int i) {this.timePassed = i;}
     public int getTimePassed() {return timePassed;}
     public void setDistanceProgress(int i) {this.distanceProgress = i;}
+    public int getID() {return id;}
 
     public void setFStopNum(int i) {this.fStopNum = i;}
     public void setTrueSpeed(int i) {this.trueSpeed = i;}
