@@ -71,8 +71,11 @@ public class UpgradesService {
             part.use();
         }
     }
-    /** gets upgraded and handlingError for use in GarageController */
+    /** gets upgraded boolean
+     * @return upgraded */
     public boolean getUpgraded(){return upgraded;}
+    /**gets handlingError boolean
+     * @return handlingError*/
     public boolean getHandlingError(){return handlingError;}
 
 }
