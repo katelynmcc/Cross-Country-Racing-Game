@@ -207,6 +207,17 @@
                   <Insets left="5.0" right="5.0" />
                </padding>
             </GridPane>
+            <Label fx:id="brokenCarLabel" style="-fx-background-color: #FFFFFFB3; -fx-background-radius: 3;" textFill="INDIANRED" visible="false" GridPane.columnIndex="2" GridPane.rowSpan="2" GridPane.valignment="TOP">
+               <padding>
+                  <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <GridPane.margin>
+                  <Insets top="20.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
       <Button fx:id="backButton" mnemonicParsing="false" style="-fx-background-color: tan;" text="BACK" GridPane.halignment="CENTER" />
