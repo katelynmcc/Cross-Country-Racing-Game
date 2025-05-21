@@ -19,6 +19,7 @@ public class RaceManagerTest {
     private final List<Car> testDefaultCars = new ArrayList<>();
     private final List<Part> testDefaultParts = new ArrayList<>();
     private final List<Race> testDefaultRaces = new ArrayList<>();
+
     @BeforeEach
     public void setupTest() {
         testRaceManager = new RaceManager();
