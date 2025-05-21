@@ -40,7 +40,7 @@ public class Race { /* change based on UML */
         this.duration = duration;
         this.prizeMoney = (random.nextInt(1000) + 1500);
         this.roadImage = imageURL;
-        routes.addAll(List.of(new Route(duration, random.nextInt(4), "Option 1"), new Route(duration, random.nextInt(4), "Option 2")));
+        routes.addAll(List.of(new Route(duration, random.nextInt(4), "Option One"), new Route(duration, random.nextInt(4), "Option Two")));
     }
 
     /**
