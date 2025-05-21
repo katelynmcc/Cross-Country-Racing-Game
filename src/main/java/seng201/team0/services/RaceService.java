@@ -136,9 +136,7 @@ public class RaceService implements Runnable{
         listener.showStartMessage(trueSpeed);
     };
 
-    Runnable notifyNoTime = () -> {
-        listener.noTimeLeft();
-    };
+    Runnable notifyNoTime = () -> listener.noTimeLeft();
 
     Runnable completeRace = () -> listener.onRaceEnded();
 
@@ -259,7 +257,7 @@ public class RaceService implements Runnable{
                 if (!hasBrokenDown && (distanceProgress > ((double) route.getDistance() / car.getReliability()) * numBreakChances)
                         && (route.getDistance() - distanceProgress) > 50) {
                     numBreakChances++;
-                    if (random.nextInt(11) <= 10) {
+                    if (random.nextInt(11) <= 4) {
                         car.setBroken(true); //car breaks down
                         Platform.runLater(() -> carBreaksDown.run());
                     }
