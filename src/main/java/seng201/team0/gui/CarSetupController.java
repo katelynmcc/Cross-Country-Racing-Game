@@ -66,7 +66,6 @@ public class CarSetupController extends ScreenController {
         int money = ShopService.getMoney();
         /// if player has selected a car they don't own and has enough money, it will be bought
         if (selectedCar != null && !selectedCar.isOwned() && money >= selectedCar.getCost()) {
-            ShopService.setMoney(money - selectedCar.getCost());
             selectedCar.buy();
             buyButton.setDisable(true);
             continueButton.setDisable(false); ///buying at least 1 car is required to continue
