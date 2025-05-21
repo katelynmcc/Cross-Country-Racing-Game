@@ -201,10 +201,10 @@ public class RaceManager {
             totalPlacings += 1;
         }
         numWorkingCars = 0;
-
         for (Car car : ShopService.getOwnedCars()) {
             if (!car.getBroken()) {
                 numWorkingCars++;
+                setRaceCar(car);
             }
             System.out.println(numWorkingCars);
         }
@@ -224,13 +224,6 @@ public class RaceManager {
     public void onQuitRequested() {
         System.exit(0);
     }
-
-    public void onPlayAgainRequested() {
-        System.exit(0);
-        String[] args = {};
-        App.main(args);
-    }
-
 
     public String formatTime(int time) {
         return String.format("Time Passed: %d:%02d hours%n", time / 60, time% 60);
