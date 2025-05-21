@@ -50,6 +50,12 @@ public class NPCRaceService implements Runnable{
     int trueSpeed;
 
 
+    /**
+     * The RaceService Constructor
+     *
+     * @param race Race being driven
+     * @param route Route being driven
+     */
     public NPCRaceService(Race race, Route route) {
         this.race = race;
         this.route = route;
@@ -59,6 +65,17 @@ public class NPCRaceService implements Runnable{
         fStopNum = 1;
     }
 
+    /**
+     * A RaceService Constructor that is introducing the CountDownLatches from the RaceManager
+     *
+     * @param id the id number of the NPC
+     * @param readyLaunch a countdownLatch signal the raceService will activate when running
+     * @param startLaunch a countDownLatch signal that the raceService will wait for.
+     * @param race the race chosen by the player
+     * @param route the route chosen by the player
+     * @param finishTimes a map of finish times for the NPC to add itself to when done
+     * @param finishLatch a countdownLatch signal the NPCRaceService will activate when running
+     */
     public NPCRaceService(int id, CountDownLatch readyLaunch, CountDownLatch startLaunch, Race race, Route route, Map<Integer, Integer> finishTimes, CountDownLatch finishLatch) {
         this.id = id;
         this.readyLaunch = readyLaunch;
@@ -69,12 +86,18 @@ public class NPCRaceService implements Runnable{
         this.finishLatch = finishLatch;
     }
 
-
+    /**
+     * updates the car fuel level and adds some time passed
+     */
     public void refuel() {
         fuelLevel = car.getFuelEconomy();
         timePassed += 18;
     }
 
+    /**
+     * startRace() starts a new thread that performs a while loop to slowly progress the NPC's progress in the race.
+     * It tracks the distance progress, time, fuel levels, and initiates random events.
+     */
     public synchronized void startRace() {
         new Thread(() -> {
             int raceDuration = race.getDuration() * 60;
@@ -120,11 +143,23 @@ public class NPCRaceService implements Runnable{
             }
         }, "NPCRaceThread").start();
     }
-    
+
+    /**
+     * Takes the time passed and sets it as the finished time at the end f a players race (natural or because of external circumstances).
+     * @param timePassed int - the players time progression in the race
+     */
     public void setFinishTime(int timePassed){this.finishTime = timePassed;}
+
+    /**
+     * getter for the int parameter finishTime
+     * @return the int finishTime
+     */
     public int getFinishTime(){return finishTime;}
 
 
+    /**
+     * runs wait and activation of CountDownLatch and starts the NPC's race
+     */
     @Override
     public void run() {
         readyLaunch.countDown();
@@ -134,8 +169,8 @@ public class NPCRaceService implements Runnable{
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-
     }
+
     /**getter for race
      * @return race*/
     public Race getRace() {return race;}
