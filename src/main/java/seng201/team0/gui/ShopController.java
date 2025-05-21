@@ -47,6 +47,8 @@ public class ShopController extends ScreenController {
     private Label trait3Label;
     @FXML
     private Label trait4Label;
+    @FXML
+    private Label trait5Label;
 
     /** ListViews for the shop screen*/
     @FXML
@@ -149,6 +151,7 @@ public class ShopController extends ScreenController {
         trait2Label.setText(String.format("Handling: %s", car.getHandling()));
         trait3Label.setText(String.format("Fuel Economy: %skm/tank", car.getFuelEconomy()));
         trait4Label.setText(String.format("Reliability: %s", car.getReliabilityString()));
+        trait5Label.setText(String.format("Car Status: %s", car.getBroken() ? "Broken" : "Functional"));
     }
 
     /**

@@ -13,7 +13,8 @@ import seng201.team0.models.Route;
 import seng201.team0.services.NameService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
-//import seng201.team0.services.RacerThread;
+
+import java.util.Objects;
 
 /**
  * The controller class for the RaceScreen, manages the different elements of the screen and links it with necessary behaviours.
@@ -36,6 +37,7 @@ public class RaceController extends ScreenController implements RaceListener{
     private int fuelStopsPassed = 1;
     /// fxml elements of the screen
     @FXML
+    /// the grid pane of the screen that the race image is planted on
     public GridPane background;
     @FXML
     public ProgressBar raceProgressBar;
@@ -65,7 +67,7 @@ public class RaceController extends ScreenController implements RaceListener{
     private Label detailLabel;
 
     /**
-     * Constructs the controller and links it with the race manager. Also receive information about the route & car
+     * Constructs the controller and links it with the race manager. Also receive information about the route and car
      *
      * @param raceManager - the games hub of player and game flow information
      * @param race - the race the player is competing in, used for info like duration
@@ -124,7 +126,7 @@ public class RaceController extends ScreenController implements RaceListener{
     @Override
     public void onTimePassed(int timePassed) {
         timeLabel.setText(String.format("Time Passed: %d:%02d hours%n", timePassed / 60, timePassed % 60));
-        timeLeftLabel.setText(String.format("Time Left: %d:%02d hours%n", race.getDuration() - (timePassed / 60), (race.getDuration() * 60 - timePassed) % 60));
+        timeLeftLabel.setText(String.format("Time Left: %.0f:%02d hours%n", Math.floor(race.getDuration() - ((double) timePassed / 60)), (race.getDuration() * 60 - timePassed) % 60));
     }
 
     /**
@@ -144,17 +146,22 @@ public class RaceController extends ScreenController implements RaceListener{
         }
         detailLabel.setText("Fuel up [ Cost: $50\tTime: 18 minutes ]");
         yesButton.setText("Fill me up!");
-        yesButton.setOnAction(event -> {
-            getRaceService().refuel();
-            moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
-            hideNotifications();
-        });
+        yesButton.setOnAction(event -> getRaceService().refuel());
         noButton.setText("No thanks");
         noButton.setOnAction(event -> {
             getRaceService().noAction();
             hideNotifications();
         });
         fuelStopsPassed++;
+    }
+
+    /**
+     *
+     */
+    @Override
+    public void refueledCar() {
+        moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
+        hideNotifications();
     }
 
     /**
@@ -185,15 +192,19 @@ public class RaceController extends ScreenController implements RaceListener{
         detailLabel.setText("Repairs [ Cost: $500\tTime: 30 minutes ]");
         noButton.setText("Give up");
         noButton.setOnAction(event -> {
-            raceService.dontFixCar();
+            getRaceService().noAction();
             getRaceManager().onRaceComplete(race, route, "You forfeited this race because you chose not to fix your car after it broke down.");});
         yesButton.setText("Fix my car");
-        yesButton.setOnAction(event -> {
-            getRaceService().fixCar();
-            moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
-            hideNotifications();
-        });
+        yesButton.setOnAction(event -> getRaceService().fixCar());
+    }
 
+    /**
+     * updates the money label and takes away notification
+     */
+    @Override
+    public void fixedCar() {
+        moneyLabel.setText(String.format("Money: $%,d", ShopService.getMoney()));
+        hideNotifications();
     }
 
     /**
@@ -204,24 +215,26 @@ public class RaceController extends ScreenController implements RaceListener{
      */
     @Override
     public void insufficientFunds(String cause) {
-        showNotifications();
-        switch (cause) {
-            case "break":
-                notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
-                noButton.setVisible(false);
-                detailLabel.setVisible(false);
-                yesButton.setText("OK");
-                yesButton.setOnAction(event -> getRaceManager().onRaceComplete(race, route,
-                            "You forfeited this race because you couldn't afford to fix your car after it broke down."));
-                break;
-            case "fuel":
-                notificationLabel.setText("You don't have enough money to refuel your car...");
-                noButton.setVisible(false);
-                detailLabel.setVisible(false);
-                yesButton.setText("OK");
-                yesButton.setOnAction(event -> raceService.noAction());
-            }
+        System.out.println("insufficient funds because : " + cause);
+        if (Objects.equals(cause, "break")) {
+            System.out.println("made it inside if statement");
+            noButton.setVisible(false);
+            detailLabel.setVisible(false);
+            notificationLabel.setText("You don't have enough money to repair you car...\nSorry, you have to forfeit this race.");
+            yesButton.setText("OK");
+            yesButton.setOnAction(event -> {
+                //raceService.dontFixCar();
+                getRaceManager().onRaceComplete(race, route,
+                        "You forfeited this race because you couldn't afford to fix your car after it broke down.");
+            });
+        } else if (Objects.equals(cause, "fuel")) {
+            notificationLabel.setText("You don't have enough money to refuel your car...");
+            noButton.setVisible(false);
+            detailLabel.setVisible(false);
+            yesButton.setText("OK");
+            yesButton.setOnAction(event -> raceService.noAction());
         }
+    }
 
     /**
      * alerts the player when a stranded traveller has appeared. Gives them option to either take the traveller
@@ -272,7 +285,8 @@ public class RaceController extends ScreenController implements RaceListener{
     public void showStartMessage(int speed) {
         showNotifications();
         noButton.setVisible(false);
-        notificationLabel.setText(String.format("Because this route is %s, you cannot drive at full speed.\nYour car's handling can mitigate this."
+        notificationLabel.setText(String.format("Because this route is %s, or your car does not have excellent " +
+                        "handling, you cannot drive at full speed."
                 , route.getTerrainName()));
         detailLabel.setText(String.format("[ New Top Speed: %s km/hr ]", speed));
         yesButton.setText("OK");

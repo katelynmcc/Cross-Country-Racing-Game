@@ -7,7 +7,9 @@ public interface RaceListener {
     void onTimePassed(int timePassed);
     void askForRefuel(double distanceProgress);
     void notifyNoFuel();
+    void refueledCar();
     void carBreaksDown();
+    void fixedCar();
     void insufficientFunds(String cause);
     void travellerAppears();
     void badWeatherEvent();

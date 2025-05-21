@@ -72,7 +72,7 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
     private static Label getDetailsLabel(Part part) {
         Label detailsLabel = new Label();
         if (ShopService.getOwnedParts().contains(part)) {
-            detailsLabel.setText(String.format("$%,d\tYou own one or more of these", part.getCost()));
+            detailsLabel.setText(String.format("$%,d\tOwned", part.getCost()));
         } else if (!ShopService.getUnownedParts().contains(part)) {
             detailsLabel.setText("You have bought out all stock of this part");
         } else {

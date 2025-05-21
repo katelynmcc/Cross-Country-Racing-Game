@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 /**
  * checks name and modifies its capitalization
  *
- * @author Katelyn & Hannah
+ * @author Katelyn and Hannah
  */
 public class NameService {
 

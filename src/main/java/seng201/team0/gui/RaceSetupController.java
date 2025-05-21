@@ -165,7 +165,7 @@ public class RaceSetupController extends ScreenController {
             if (button == raceButtons.get(raceIndex)) {
                 button.setStyle("-fx-border-color: black; -fx-border-radius: 3; -fx-background-color: lightskyblue; -fx-text-fill: black");
             } else {
-                button.setStyle("-fx-background-color: grey; -fx-font-style: white");
+                button.setStyle("-fx-background-color: grey; -fx-text-fill: white");
             }
         });
         route1Button.setDisable(false);

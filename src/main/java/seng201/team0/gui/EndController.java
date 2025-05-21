@@ -46,6 +46,7 @@ public class EndController extends ScreenController {
      */
     public void setPlacing(int placing) {
         String placingString = switch (placing) {
+            case 0 -> "no complete races";
             case 1, 21, 31 -> String.format("%sst place", placing);
             case 2, 22, 32 -> String.format("%snd place", placing);
             case 3, 33, 34 -> String.format("%srd place", placing);

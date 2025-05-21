@@ -59,7 +59,7 @@ public class NPCRaceService implements Runnable{
             int i = 1;
             while (i <= raceDuration && distanceProgress/route.getDistance() < 1) {
                 distanceProgress += (double) trueSpeed / 60; // route.getDistance(); // controller needs this info for progress bar
-                if (distanceProgress > 300 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
+                if (distanceProgress > 350 * fStopNum && (route.getDistance() - distanceProgress) > 50) { //fuel stops
                     refuel();
                     fStopNum++;
                 }

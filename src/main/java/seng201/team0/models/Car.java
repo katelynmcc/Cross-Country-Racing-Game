@@ -6,6 +6,11 @@ import seng201.team0.services.ShopService;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * a car that has speed, fuel capacity, and other attributes. Can be bought and sold
+ *
+ * @author Katelyn and Hannah
+ */
 public class Car implements Purchasable {
     /** variables for each of the car stats, speed, handling, reliability and fuel economy*/
     private int speed;  private String handling;  private int reliability; private int fuelEconomy;
@@ -44,7 +49,7 @@ public class Car implements Purchasable {
         this.reliability = reliability;
         this.fuelEconomy = fuelEconomy;
         this.buyPrice = buyPrice;
-        this.carImage = "/images/car.png";
+        this.carImage = "/images/ford.png";
     }
     /** Non-Player Car Constructor*/
     public Car() {
@@ -66,7 +71,7 @@ public class Car implements Purchasable {
         this.description = String.format("%s is a racing car with a top speed of %s, %s handling, and a fuel efficiency of %skm per tank. Oosh! What a car..."
                 , name, speed, handling, fuelEconomy);
         this.isBroken = false;
-        this.carImage = "/images/car.png";
+        this.carImage = "/images/ford.png";
     }
     /**
      * Player Car Constructor
@@ -185,6 +190,7 @@ public class Car implements Purchasable {
     public boolean getFuelIsMax(){return fuelIsMax;}
     public void setFuelIsMax(int fuelIndex){this.fuelIsMax = fuelIndex == 8;}
     public void setBroken(boolean broken) {this.isBroken = broken;}
+    public boolean getBroken() {return this.isBroken;}
     public int getCost() {return buyPrice;}
     public String getName() {return name;}
     public void setName(String name) {this.name = name;}

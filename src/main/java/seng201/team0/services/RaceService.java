@@ -130,6 +130,7 @@ public class RaceService implements Runnable{
             ShopService.setMoney(ShopService.getMoney() - 50);
             fuelLevel = car.getFuelEconomy();
             timePassed += 18;
+            listener.refueledCar();
             listener.onFuelChange(fuelLevel);
             listener.onTimePassed(timePassed);
         }
@@ -142,22 +143,13 @@ public class RaceService implements Runnable{
      */
     public void fixCar() {
         if (ShopService.getMoney() < 500) {
+            System.out.println("not enough money to fix car");
             listener.insufficientFunds("break");
-            setFinishTime(race.getDuration() * 60);
         } else {
             ShopService.setMoney(ShopService.getMoney() - 500);
+            listener.fixedCar();
             car.setBroken(false);
-            isPaused.getAndSet(false);
         }
-    }
-
-    /**
-     * dontFixCar() sets the finishTime of the player when they chose to or cannot repair their car during a race.
-     */
-
-    public void dontFixCar() {
-        setFinishTime(race.getDuration() * 60);
-        loopControlNum = race.getDuration() * 60;
         isPaused.getAndSet(false);
     }
 
@@ -217,11 +209,17 @@ public class RaceService implements Runnable{
                 /// checks whether car has enough fuel to drive
                 if (fuelLevel < (double) trueSpeed / 60) { //if run out of fuel
                     Platform.runLater(() -> notifyNoFuel.run());
-                    setFinishTime(raceDuration);
+                    setFinishTime(1);
                     break; ///ends the race if no fuel
                 } else {
                     fuelLevel -= ((double) trueSpeed / 60);
                     timePassed += 1;
+                }
+                //if (timePassed == raceDuration) {} tell player if they haven't finished the race in time
+                /// checks whether car is broken
+                if (car.getBroken()) { // car is broken
+                    setFinishTime(1);
+                    break; ///ends the race if no fuel
                 }
                 /// random events are called here
                 Random random = new Random();
@@ -248,20 +246,20 @@ public class RaceService implements Runnable{
                     numWeatherChances++;
                     if (random.nextInt(11) <= 1) {
                         Platform.runLater(() -> badWeather.run());
-                        setFinishTime(raceDuration);
+                        setFinishTime(1);
                         break;
                     }
                 }
                 Platform.runLater(() -> updateScreenState.run());
                 /// adds the tangible progression of time for user
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(50);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
                 loopControlNum++;
             }
-        }, "RacerThread").start();
+        }, "PlayerThread").start();
     }
 
     /**
