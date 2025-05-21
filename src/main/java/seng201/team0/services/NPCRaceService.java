@@ -16,22 +16,37 @@ import java.util.concurrent.CountDownLatch;
  * @author Hannah and Katelyn
  */
 public class NPCRaceService implements Runnable{
+    /** a CountDownLatch to keep track of whether the cars have finished*/
     private CountDownLatch finishLatch;
-    /// the race chosen to
+    /** calls an instance of race*/
     private final Race race;
+    /** calls an instance of route*/
     private final Route route;
+    /** sets a new car*/
     private Car car = new Car();
+    /** integer timePassed stores the time passed*/
     private int timePassed;
+    /** double distanceProgress */
     private double distanceProgress;
+    /** integer fuelLevel stores the cars fuel level*/
     private double fuelLevel;
+    /** integer fStopNUm stores the number of fuel stops*/
     int fStopNum;
+    /** integer numBreakChances stores the number of chance a car has to break down */
     int numBreakChances = 1;
+    /** integer numHitchChances stores the number of chance for a hitchhiker to be picked up*/
     int numHitchChances = 1;
+    /** integer id stores a cars id number*/
     private int id;
+    /** a CountDownLatch to keep track of whether the cars are ready to start*/
     private CountDownLatch readyLaunch;
+    /** a CountDownLatch to keep track of whether the cars have started*/
     private CountDownLatch startLaunch;
+    /** a map that stores the finish times for all the cars*/
     private Map<Integer, Integer> finishTimes;
+    /** integer finishTime stores a cars finish time*/
     private int finishTime;
+    /** integer trueSpeed stores a cars true speed*/
     int trueSpeed;
 
 
@@ -121,21 +136,49 @@ public class NPCRaceService implements Runnable{
         }
 
     }
-
+    /**getter for race
+     * @return race*/
     public Race getRace() {return race;}
+    /**getter for route
+     * @return route*/
     public Route getRoute() {return route;}
-    public void setCar(Car testCar) {this.car = testCar;}
+    /**setter for car
+     * @param car - a car */
+    public void setCar(Car car) {this.car = car;}
+    /**getter for car
+     * @return car*/
     public Car getCar() {return car;}
+    /**getter for fuel Level
+     * @return fuelLevel*/
     public double getFuelLevel() {return fuelLevel;}
+    /**getter for  the distance Progress
+     * @return distanceProgress*/
     public double getDistanceProgress() {return distanceProgress;}
+    /**getter for the number of fuel stops
+     * @return FStopNum*/
     public int getFStopNum() {return fStopNum;}
-    public void setFuelLevel(int i) {this.fuelLevel = i;}
-    public void setTimePassed(int i) {this.timePassed = i;}
+    /**setter for fuel level
+     * @param fuel - used to set fuel level*/
+    public void setFuelLevel(int fuel) {this.fuelLevel = fuel;}
+    /**setter for time passed
+     * @param timePassed - used to set time passed*/
+    public void setTimePassed(int timePassed) {this.timePassed = timePassed;}
+    /**getter for time passed
+     * @return TimePassed*/
     public int getTimePassed() {return timePassed;}
-    public void setDistanceProgress(int i) {this.distanceProgress = i;}
+    /**setter for distance progress
+     * @param distanceProgress - used to set distance progress*/
+    public void setDistanceProgress(int distanceProgress) {this.distanceProgress = distanceProgress;}
+    /**getter for id
+     * @return id*/
     public int getID() {return id;}
-
-    public void setFStopNum(int i) {this.fStopNum = i;}
-    public void setTrueSpeed(int i) {this.trueSpeed = i;}
+    /**setter for fuel stops
+     * @param FStopNum - used to set fuel stops*/
+    public void setFStopNum(int FStopNum) {this.fStopNum = FStopNum;}
+    /**setter for true speed
+     * @param trueSpeed - used to set true speed*/
+    public void setTrueSpeed(int trueSpeed) {this.trueSpeed = trueSpeed;}
+    /**getter for true speed
+     * @return trueSpeed*/
     public int getTrueSpeed() {return trueSpeed;}
 }
