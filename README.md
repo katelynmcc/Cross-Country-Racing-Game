@@ -13,6 +13,9 @@
 2. Navigate to the build/libs/ directory (you can do this with `cd build/libs`)
 3. Run the command `java -jar seng201_team0-1.0-SNAPSHOT.jar` to open the application.
 
+## Running our Jar from the submission
+1. Open the terminal and navigate to the directory you have stored the Jar
+2. Run the command `java -jar kmc313_hpa107_CrossCountryRacing.jar` to open the application.
 
 ## Importing Project (Using IntelliJ)
 IntelliJ has built-in support for Gradle. To import this project:
